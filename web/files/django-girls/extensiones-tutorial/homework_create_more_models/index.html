@@ -1,0 +1,553 @@
+
+<!DOCTYPE HTML>
+<html lang="" >
+    <head>
+        <meta charset="UTF-8">
+        <meta content="text/html; charset=utf-8" http-equiv="Content-Type">
+        <title>Deberes: crear el model comentario · GitBook</title>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="description" content="">
+        <meta name="generator" content="GitBook 3.2.3">
+        
+        
+        
+    
+    <link rel="stylesheet" href="../gitbook/style.css">
+
+    
+            
+                
+                <link rel="stylesheet" href="../gitbook/gitbook-plugin-richquotes/plugin.css">
+                
+            
+                
+                <link rel="stylesheet" href="../gitbook/gitbook-plugin-codeblock-label/block.css">
+                
+            
+                
+                <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+                
+            
+                
+                <link rel="stylesheet" href="../gitbook/gitbook-plugin-sectionx/sectionx.css">
+                
+            
+                
+                <link rel="stylesheet" href="../gitbook/gitbook-plugin-highlight/website.css">
+                
+            
+                
+                <link rel="stylesheet" href="../gitbook/gitbook-plugin-search/search.css">
+                
+            
+                
+                <link rel="stylesheet" href="../gitbook/gitbook-plugin-fontsettings/website.css">
+                
+            
+        
+
+    
+
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+
+        
+    
+    
+    <meta name="HandheldFriendly" content="true"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="../gitbook/images/apple-touch-icon-precomposed-152.png">
+    <link rel="shortcut icon" href="../gitbook/images/favicon.ico" type="image/x-icon">
+
+    
+    <link rel="next" href="../optional_postgresql_installation/" />
+    
+    
+    <link rel="prev" href="../authentication_authorization/" />
+    
+
+    </head>
+    <body>
+        
+<div class="book">
+    <div class="book-summary">
+        
+            
+<div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search" />
+</div>
+
+            
+                <nav role="navigation">
+                
+
+
+<ul class="summary">
+    
+    
+
+    
+
+    
+        
+        
+    
+        <li class="chapter " data-level="1.1" data-path="../">
+            
+                <a href="../">
+            
+                    
+                    Introducción
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.2" data-path="../homework/README.md">
+            
+                <span>
+            
+                    
+                    Deberes: ¡agrega más a tu sitio web!
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.3" data-path="../authentication_authorization/">
+            
+                <a href="../authentication_authorization/">
+            
+                    
+                    Deberes: asegurar tu sitio web
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter active" data-level="1.4" data-path="./">
+            
+                <a href="./">
+            
+                    
+                    Deberes: crear el model comentario
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.5" data-path="../optional_postgresql_installation/">
+            
+                <a href="../optional_postgresql_installation/">
+            
+                    
+                    Opcional: installación de PostgreSQL
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.6" data-path="../domain/README.md">
+            
+                <span>
+            
+                    
+                    Opcional: Dominio
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.7" data-path="../heroku/">
+            
+                <a href="../heroku/">
+            
+                    
+                    Desplegar tu sitio web en Heroku
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+    
+
+    <li class="divider"></li>
+
+    <li>
+        <a href="https://www.gitbook.com" target="blank" class="gitbook-link">
+            Published with GitBook
+        </a>
+    </li>
+</ul>
+
+
+                </nav>
+            
+        
+    </div>
+
+    <div class="book-body">
+        
+            <div class="body-inner">
+                
+                    
+
+<div class="book-header" role="navigation">
+    
+
+    <!-- Title -->
+    <h1>
+        <i class="fa fa-circle-o-notch fa-spin"></i>
+        <a href=".." >Deberes: crear el model comentario</a>
+    </h1>
+</div>
+
+
+
+
+                    <div class="page-wrapper" tabindex="-1" role="main">
+                        <div class="page-inner">
+                            
+<div id="book-search-results">
+    <div class="search-noresults">
+    
+                                <section class="normal markdown-section">
+                                
+                                <h1 id="deberes-crear-el-modelo-comment">Deberes: crear el modelo Comment</h1>
+<p>Hasta aqu&#xED; solo tenemos un modelo Post, pero &#xBF;qu&#xE9; hay de recibir algunos comentarios de tus lectores?</p>
+<h2 id="creando-el-modelo-de-comentarios-del-blog">Creando el modelo de comentarios del blog</h2>
+<p>Vamos a abrir <code>blog/models.py</code> y agregar este fragmento de c&#xF3;digo al final del archivo:</p>
+<pre><code class="lang-python"><span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">Comment</span><span class="hljs-params">(models.Model)</span>:</span>
+    post = models.ForeignKey(<span class="hljs-string">&apos;blog.Post&apos;</span>, related_name=<span class="hljs-string">&apos;comments&apos;</span>)
+    author = models.CharField(max_length=<span class="hljs-number">200</span>)
+    text = models.TextField()
+    created_date = models.DateTimeField(default=timezone.now)
+    approved_comment = models.BooleanField(default=<span class="hljs-keyword">False</span>)
+
+    <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">approve</span><span class="hljs-params">(self)</span>:</span>
+        self.approved_comment = <span class="hljs-keyword">True</span>
+        self.save()
+
+    <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">__str__</span><span class="hljs-params">(self)</span>:</span>
+        <span class="hljs-keyword">return</span> self.text
+</code></pre>
+<p>Puedes volver al cap&#xED;tulo <strong>Modelos en Django</strong> si necesitas recordar lo que significa cada tipo de campo.</p>
+<p>En este cap&#xED;tulo tenemos un nuevo tipo de campo:</p>
+<ul>
+<li><code>models.BooleanField</code> - este es un campo verdadero/falso.</li>
+</ul>
+<p>Adem&#xE1;s la opci&#xF3;n <code>related_name</code> en <code>models.ForeignKey</code> nos permite tener acceso a los comentarios desde el modelo post.</p>
+<h2 id="crear-tablas-para-los-modelos-en-tu-base-de-datos">Crear tablas para los modelos en tu base de datos</h2>
+<p>Ahora es momento de agregar el modelo de comentarios a la base de datos. Para esto tenemos que hacerle conocer a Django que hicimos cambios en nuestro modelo. Escribe <code>python manage.py makemigrations blog</code>. De esta forma:</p>
+<pre><code>(myvenv) ~/djangogirls$ python manage.py makemigrations blog
+Migrations for &apos;blog&apos;:
+  0002_comment.py:
+    - Create model Comment
+</code></pre><p>Puedes ver que este comando crea por nosotros otro archivo de migraci&#xF3;n en el directorio <code>blog/migrations/</code>. Ahora necesitamos aplicar estos cambios con <code>python manage.py migrate blog</code>. Deber&#xED;a verse as&#xED;:</p>
+<pre><code>(myvenv) ~/djangogirls$ python manage.py migrate blog
+Operations to perform:
+  Apply all migrations: blog
+Running migrations:
+  Rendering model states... DONE
+  Applying blog.0002_comment... OK
+</code></pre><p>Nuestro modelo Comment ahora existe en la base de datos. Ser&#xED;a lindo si tenemos acceso a &#xE9;l en nuestro panel de administraci&#xF3;n.</p>
+<h2 id="registrar-el-modelo-comment-en-el-panel-de-administraci&#xF3;n">Registrar el modelo comment en el panel de administraci&#xF3;n</h2>
+<p>Para registrar el modelo en el panel de administraci&#xF3;n ve a <code>blog/admin.py</code> y agrega la l&#xED;nea:</p>
+<pre><code class="lang-python">admin.site.register(Comment)
+</code></pre>
+<p>No olvides de importar el modelo Comment, el archivo deber&#xED;a verse como esto:</p>
+<pre><code class="lang-python"><span class="hljs-keyword">from</span> django.contrib <span class="hljs-keyword">import</span> admin
+<span class="hljs-keyword">from</span> .models <span class="hljs-keyword">import</span> Post, Comment
+
+admin.site.register(Post)
+admin.site.register(Comment)
+</code></pre>
+<p>Si escribes <code>python manage.py runserver</code> en el s&#xED;mbolo de sistema y vas con el navegador a <a href="http://127.0.0.1:8000/admin/" target="_blank">http://127.0.0.1:8000/admin/</a> deber&#xED;as tener acceso a listar, agregar y eliminar comentarios. No dudes en jugar con esto.</p>
+<h2 id="hacer-visible-nuestros-comentarios">Hacer visible nuestros comentarios</h2>
+<p>Ve al archivo <code>blog/templates/blog/post_detail.html</code> y agrega las l&#xED;neas previas al tag <code>{% endblock %}</code>:</p>
+<pre><code class="lang-django"><span class="xml"><span class="hljs-tag">&lt;<span class="hljs-name">hr</span>&gt;</span>
+</span><span class="hljs-template-tag">{% <span class="hljs-name"><span class="hljs-name">for</span></span> comment <span class="hljs-keyword">in</span> post.comments.all %}</span><span class="xml">
+    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;comment&quot;</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;date&quot;</span>&gt;</span></span><span class="hljs-template-variable">{{ comment.created_date }}</span><span class="xml"><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">strong</span>&gt;</span></span><span class="hljs-template-variable">{{ comment.author }}</span><span class="xml"><span class="hljs-tag">&lt;/<span class="hljs-name">strong</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span></span><span class="hljs-template-variable">{{ comment.text|<span class="hljs-name">linebreaks</span> }}</span><span class="xml"><span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+</span><span class="hljs-template-tag">{% <span class="hljs-name"><span class="hljs-name">empty</span></span> %}</span><span class="xml">
+    <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>No comments here yet :(<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+</span><span class="hljs-template-tag">{% <span class="hljs-name"><span class="hljs-name">endfor</span></span> %}</span><span class="xml">
+</span></code></pre>
+<p>Ahora podremos ver la secci&#xF3;n de comentarios en las p&#xE1;ginas con detalles del post.</p>
+<p>Pero esto puede verse algo mejor, agrega algo de css a <code>static/css/blog.css</code>:</p>
+<pre><code class="lang-css"><span class="hljs-selector-class">.comment</span> {
+    <span class="hljs-attribute">margin</span>: <span class="hljs-number">20px</span> <span class="hljs-number">0px</span> <span class="hljs-number">20px</span> <span class="hljs-number">20px</span>;
+}
+</code></pre>
+<p>Podemos tambi&#xE9;n permitir a los visitantes conocer sobre los comentarios en la p&#xE1;gina de listado de publicaciones. Vea al archivo <code>blog/templates/blog/post_list.html</code> y agrega la l&#xED;nea:</p>
+<pre><code class="lang-django"><span class="xml"><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;</span></span></span><span class="hljs-template-tag">{% <span class="hljs-name"><span class="hljs-name">url</span></span> &apos;blog.views.post_detail&apos; pk=post.pk %}</span><span class="xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span>&gt;</span>Comments: </span><span class="hljs-template-variable">{{ post.comments.count }}</span><span class="xml"><span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+</span></code></pre>
+<p>Luego de esto nuestra plantilla deber&#xED;a verse as&#xED;:</p>
+<pre><code class="lang-django"><span class="xml"></span><span class="hljs-template-tag">{% <span class="hljs-name"><span class="hljs-name">extends</span></span> &apos;blog/base.html&apos; %}</span><span class="xml">
+
+</span><span class="hljs-template-tag">{% <span class="hljs-name"><span class="hljs-name">block</span></span> content %}</span><span class="xml">
+    </span><span class="hljs-template-tag">{% <span class="hljs-name"><span class="hljs-name">for</span></span> post <span class="hljs-keyword">in</span> posts %}</span><span class="xml">
+        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;post&quot;</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;date&quot;</span>&gt;</span>
+                </span><span class="hljs-template-variable">{{ post.published_date }}</span><span class="xml">
+            <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;</span></span></span><span class="hljs-template-tag">{% <span class="hljs-name"><span class="hljs-name">url</span></span> &apos;blog.views.post_detail&apos; pk=post.pk %}</span><span class="xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span>&gt;</span></span><span class="hljs-template-variable">{{ post.title }}</span><span class="xml"><span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span></span><span class="hljs-template-variable">{{ post.text|<span class="hljs-name">linebreaks</span> }}</span><span class="xml"><span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;</span></span></span><span class="hljs-template-tag">{% <span class="hljs-name"><span class="hljs-name">url</span></span> &apos;blog.views.post_detail&apos; pk=post.pk %}</span><span class="xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span>&gt;</span>Comments: </span><span class="hljs-template-variable">{{ post.comments.count }}</span><span class="xml"><span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+    </span><span class="hljs-template-tag">{% <span class="hljs-name"><span class="hljs-name">endfor</span></span> %}</span><span class="xml">
+</span><span class="hljs-template-tag">{% <span class="hljs-name"><span class="hljs-name">endblock</span></span> content %}</span><span class="xml">
+</span></code></pre>
+<h2 id="deja-que-tus-lectores-escriban-comentarios">Deja que tus lectores escriban comentarios</h2>
+<p>Ahora mismo podemos ver comentarios en nuestro blog pero no podemos agregarlos, &#xA1;vamos a cambiar esto!</p>
+<p>Ve a <code>blog/forms.py</code> y agrega estas l&#xED;neas al final del archivo:</p>
+<pre><code class="lang-python"><span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">CommentForm</span><span class="hljs-params">(forms.ModelForm)</span>:</span>
+
+    <span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">Meta</span>:</span>
+        model = Comment
+        fields = (<span class="hljs-string">&apos;author&apos;</span>, <span class="hljs-string">&apos;text&apos;</span>,)
+</code></pre>
+<p>No olvides importar el modelo Comment, cambia la l&#xED;nea:</p>
+<pre><code class="lang-python"><span class="hljs-keyword">from</span> .models <span class="hljs-keyword">import</span> Post
+</code></pre>
+<p>por:</p>
+<pre><code class="lang-python"><span class="hljs-keyword">from</span> .models <span class="hljs-keyword">import</span> Post, Comment
+</code></pre>
+<p>Ahora ve a <code>blog/templates/blog/post_detail.html</code> y antes de la l&#xED;nea <code>{% for comment in post.comments.all %}</code> agrega:</p>
+<pre><code class="lang-django"><span class="xml"><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-default&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;</span></span></span><span class="hljs-template-tag">{% <span class="hljs-name"><span class="hljs-name">url</span></span> &apos;add_comment_to_post&apos; pk=post.pk %}</span><span class="xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span>&gt;</span>Add comment<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+</span></code></pre>
+<p>Ve a la p&#xE1;gina de detalles del post y deber&#xED;as ver el error:</p>
+<p><img src="images/url_error.png" alt="NoReverseMatch"></p>
+<p>Vamos a solucionarlo. Ve a <code>blog/urls.py</code> y agrega este patr&#xF3;n a <code>urlpatterns</code>:</p>
+<pre><code class="lang-python">url(<span class="hljs-string">r&apos;^post/(?P&lt;pk&gt;[0-9]+)/comment/$&apos;</span>, views.add_comment_to_post, name=<span class="hljs-string">&apos;add_comment_to_post&apos;</span>),
+</code></pre>
+<p>Ahora deber&#xED;as ver este error:</p>
+<p><img src="images/views_error.png" alt="AttributeError"></p>
+<p>Para arreglarlo, agrega este fragmento de c&#xF3;digo a <code>blog/views.py</code>:</p>
+<pre><code class="lang-python"><span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">add_comment_to_post</span><span class="hljs-params">(request, pk)</span>:</span>
+    post = get_object_or_404(Post, pk=pk)
+    <span class="hljs-keyword">if</span> request.method == <span class="hljs-string">&quot;POST&quot;</span>:
+        form = CommentForm(request.POST)
+        <span class="hljs-keyword">if</span> form.is_valid():
+            comment = form.save(commit=<span class="hljs-keyword">False</span>)
+            comment.post = post
+            comment.save()
+            <span class="hljs-keyword">return</span> redirect(<span class="hljs-string">&apos;blog.views.post_detail&apos;</span>, pk=post.pk)
+    <span class="hljs-keyword">else</span>:
+        form = CommentForm()
+    <span class="hljs-keyword">return</span> render(request, <span class="hljs-string">&apos;blog/add_comment_to_post.html&apos;</span>, {<span class="hljs-string">&apos;form&apos;</span>: form})
+</code></pre>
+<p>No olvides los imports al comienzo del archivo:</p>
+<pre><code class="lang-python"><span class="hljs-keyword">from</span> .forms <span class="hljs-keyword">import</span> PostForm, CommentForm
+</code></pre>
+<p>Ahora, en la p&#xE1;gina de detalles de la publicaci&#xF3;n, deber&#xED;as ver el bot&#xF3;n &quot;Agregar Comentario&quot;</p>
+<p><img src="images/add_comment_button.png" alt="AddComment"></p>
+<p>Sin embargo, cuando hagas click en el bot&#xF3;n deber&#xED;as ver:</p>
+<p><img src="images/template_error.png" alt="TemplateDoesNotExist"></p>
+<p>Tal como menciona el error, la plantilla no existe, crea una como <code>blog/templates/blog/add_comment_to_post.html</code> y agrega estas l&#xED;neas:</p>
+<pre><code class="lang-django"><span class="xml"></span><span class="hljs-template-tag">{% <span class="hljs-name"><span class="hljs-name">extends</span></span> &apos;blog/base.html&apos; %}</span><span class="xml">
+
+</span><span class="hljs-template-tag">{% <span class="hljs-name"><span class="hljs-name">block</span></span> content %}</span><span class="xml">
+    <span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>New comment<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">form</span> <span class="hljs-attr">method</span>=<span class="hljs-string">&quot;POST&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;post-form&quot;</span>&gt;</span></span><span class="hljs-template-tag">{% <span class="hljs-name"><span class="hljs-name">csrf_token</span></span> %}</span><span class="xml">
+        </span><span class="hljs-template-variable">{{ form.as_p }}</span><span class="xml">
+        <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;submit&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;save btn btn-default&quot;</span>&gt;</span>Send<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">form</span>&gt;</span>
+</span><span class="hljs-template-tag">{% <span class="hljs-name"><span class="hljs-name">endblock</span></span> %}</span><span class="xml">
+</span></code></pre>
+<p>&#xA1;S&#xED;! &#xA1;Ahora tus lectores pueden hacerte saber qu&#xE9; es lo que piensan de tus publicaciones!</p>
+<h2 id="moderar-tus-comentarios">Moderar tus comentarios</h2>
+<p>No todos los comentarios deber&#xED;an ser mostrados. El due&#xF1;o del blog deber&#xED;a tener la opci&#xF3;n de aprobar o eliminar comentarios. Vamos a hacer algo sobre esto.</p>
+<p>Ve a <code>blog/templates/blog/post_detail.html</code> y cambia las l&#xED;neas:</p>
+<pre><code class="lang-django"><span class="xml"></span><span class="hljs-template-tag">{% <span class="hljs-name"><span class="hljs-name">for</span></span> comment <span class="hljs-keyword">in</span> post.comments.all %}</span><span class="xml">
+    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;comment&quot;</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;date&quot;</span>&gt;</span></span><span class="hljs-template-variable">{{ comment.created_date }}</span><span class="xml"><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">strong</span>&gt;</span></span><span class="hljs-template-variable">{{ comment.author }}</span><span class="xml"><span class="hljs-tag">&lt;/<span class="hljs-name">strong</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span></span><span class="hljs-template-variable">{{ comment.text|<span class="hljs-name">linebreaks</span> }}</span><span class="xml"><span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+</span><span class="hljs-template-tag">{% <span class="hljs-name"><span class="hljs-name">empty</span></span> %}</span><span class="xml">
+    <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>No comments here yet :(<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+</span><span class="hljs-template-tag">{% <span class="hljs-name"><span class="hljs-name">endfor</span></span> %}</span><span class="xml">
+</span></code></pre>
+<p>por:</p>
+<pre><code class="lang-django"><span class="xml"></span><span class="hljs-template-tag">{% <span class="hljs-name"><span class="hljs-name">for</span></span> comment <span class="hljs-keyword">in</span> post.comments.all %}</span><span class="xml">
+    </span><span class="hljs-template-tag">{% <span class="hljs-name"><span class="hljs-name">if</span></span> user.is_authenticated or comment.approved_comment %}</span><span class="xml">
+    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;comment&quot;</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;date&quot;</span>&gt;</span>
+            </span><span class="hljs-template-variable">{{ comment.created_date }}</span><span class="xml">
+            </span><span class="hljs-template-tag">{% <span class="hljs-name"><span class="hljs-name">if</span></span> not comment.approved_comment %}</span><span class="xml">
+                <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-default&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;</span></span></span><span class="hljs-template-tag">{% <span class="hljs-name"><span class="hljs-name">url</span></span> &apos;comment_remove&apos; pk=comment.pk %}</span><span class="xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;glyphicon glyphicon-remove&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+                <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-default&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;</span></span></span><span class="hljs-template-tag">{% <span class="hljs-name"><span class="hljs-name">url</span></span> &apos;comment_approve&apos; pk=comment.pk %}</span><span class="xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;glyphicon glyphicon-ok&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+            </span><span class="hljs-template-tag">{% <span class="hljs-name"><span class="hljs-name">endif</span></span> %}</span><span class="xml">
+        <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">strong</span>&gt;</span></span><span class="hljs-template-variable">{{ comment.author }}</span><span class="xml"><span class="hljs-tag">&lt;/<span class="hljs-name">strong</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span></span><span class="hljs-template-variable">{{ comment.text|<span class="hljs-name">linebreaks</span> }}</span><span class="xml"><span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+    </span><span class="hljs-template-tag">{% <span class="hljs-name"><span class="hljs-name">endif</span></span> %}</span><span class="xml">
+</span><span class="hljs-template-tag">{% <span class="hljs-name"><span class="hljs-name">empty</span></span> %}</span><span class="xml">
+    <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>No comments here yet :(<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+</span><span class="hljs-template-tag">{% <span class="hljs-name"><span class="hljs-name">endfor</span></span> %}</span><span class="xml">
+</span></code></pre>
+<p>Deber&#xED;as ver <code>NoReverseMatch</code>, porque no existe una url que coincida con el patr&#xF3;n <code>comment_remove</code>y <code>comment_approve</code></p>
+<p>Agrega el patr&#xF3;n de url a <code>blog/urls.py</code>:</p>
+<pre><code class="lang-python">url(<span class="hljs-string">r&apos;^comment/(?P&lt;pk&gt;[0-9]+)/approve/$&apos;</span>, views.comment_approve, name=<span class="hljs-string">&apos;comment_approve&apos;</span>),
+url(<span class="hljs-string">r&apos;^comment/(?P&lt;pk&gt;[0-9]+)/remove/$&apos;</span>, views.comment_remove, name=<span class="hljs-string">&apos;comment_remove&apos;</span>),
+</code></pre>
+<p>Ahora deber&#xED;as ver <code>AttributeError</code>. Para deshacerte de esto, crea mas vistas en <code>blog/views.py</code>:</p>
+<pre><code class="lang-python"><span class="hljs-meta">@login_required</span>
+<span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">comment_approve</span><span class="hljs-params">(request, pk)</span>:</span>
+    comment = get_object_or_404(Comment, pk=pk)
+    comment.approve()
+    <span class="hljs-keyword">return</span> redirect(<span class="hljs-string">&apos;blog.views.post_detail&apos;</span>, pk=comment.post.pk)
+
+<span class="hljs-meta">@login_required</span>
+<span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">comment_remove</span><span class="hljs-params">(request, pk)</span>:</span>
+    comment = get_object_or_404(Comment, pk=pk)
+    post_pk = comment.post.pk
+    comment.delete()
+    <span class="hljs-keyword">return</span> redirect(<span class="hljs-string">&apos;blog.views.post_detail&apos;</span>, pk=post_pk)
+</code></pre>
+<p>Y por supuesto arregla los imports.</p>
+<p>Todo funciona, pero hay un error. En nuestra p&#xE1;gina de listado de publicaciones bajo la publicaci&#xF3;n podemos ver el n&#xFA;mero de todos los comentarios agregados, pero ah&#xED; queremos tener el n&#xFA;mero de comentarios aprobados.</p>
+<p>Ve a <code>blog/templates/blog/post_list.html</code> y modifica la l&#xED;nea:</p>
+<pre><code class="lang-django"><span class="xml"><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;</span></span></span><span class="hljs-template-tag">{% <span class="hljs-name"><span class="hljs-name">url</span></span> &apos;blog.views.post_detail&apos; pk=post.pk %}</span><span class="xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span>&gt;</span>Comments: </span><span class="hljs-template-variable">{{ post.comments.count }}</span><span class="xml"><span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+</span></code></pre>
+<p>por:</p>
+<pre><code class="lang-django"><span class="xml"><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;</span></span></span><span class="hljs-template-tag">{% <span class="hljs-name"><span class="hljs-name">url</span></span> &apos;blog.views.post_detail&apos; pk=post.pk %}</span><span class="xml"><span class="hljs-tag"><span class="hljs-string">&quot;</span>&gt;</span>Comments: </span><span class="hljs-template-variable">{{ post.approved_comments.count }}</span><span class="xml"><span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+</span></code></pre>
+<p>Y tambi&#xE9;n agrega este m&#xE9;todo al modelo Post en <code>blog/models.py</code>:</p>
+<pre><code class="lang-python"><span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">approved_comments</span><span class="hljs-params">(self)</span>:</span>
+    <span class="hljs-keyword">return</span> self.comments.filter(approved_comment=<span class="hljs-keyword">True</span>)
+</code></pre>
+<p>Ahora la funcionalidad sobre comentarios est&#xE1; finalizada! Felicitaciones :-)</p>
+
+                                
+                                </section>
+                            
+    </div>
+    <div class="search-results">
+        <div class="has-results">
+            
+            <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+            <ul class="search-results-list"></ul>
+            
+        </div>
+        <div class="no-results">
+            
+            <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+            
+        </div>
+    </div>
+</div>
+
+                        </div>
+                    </div>
+                
+            </div>
+
+            
+                
+                <a href="../authentication_authorization/" class="navigation navigation-prev " aria-label="Previous page: Deberes: asegurar tu sitio web">
+                    <i class="fa fa-angle-left"></i>
+                </a>
+                
+                
+                <a href="../optional_postgresql_installation/" class="navigation navigation-next " aria-label="Next page: Opcional: installación de PostgreSQL">
+                    <i class="fa fa-angle-right"></i>
+                </a>
+                
+            
+        
+    </div>
+
+    <script>
+        var gitbook = gitbook || [];
+        gitbook.push(function() {
+            gitbook.page.hasChanged({"page":{"title":"Deberes: crear el model comentario","level":"1.4","depth":1,"next":{"title":"Opcional: installación de PostgreSQL","level":"1.5","depth":1,"path":"optional_postgresql_installation/README.md","ref":"optional_postgresql_installation/README.md","articles":[]},"previous":{"title":"Deberes: asegurar tu sitio web","level":"1.3","depth":1,"path":"authentication_authorization/README.md","ref":"authentication_authorization/README.md","articles":[]},"dir":"ltr"},"config":{"gitbook":">=3.2.0","theme":"default","variables":{},"plugins":["heading-anchors@1.0.3","richquotes@0.0.7","github@2.0.0","codeblock-label","sectionx"],"pluginsConfig":{"github":{"url":"https://github.com/PyAr/djangogirls-tutorial-extensions-es"},"codeblock-label":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"richquotes":{"default":false},"sectionx":{},"heading-anchors":{},"highlight":{},"sharing":{"facebook":true,"twitter":true,"google":false,"weibo":false,"instapaper":false,"vk":false,"all":["facebook","google","twitter","weibo","instapaper"]},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"pdf":{"pageNumbers":true,"fontSize":14,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56}},"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"}},"file":{"path":"homework_create_more_models/README.md","mtime":"2017-04-23T03:34:48.000Z","type":"markdown"},"gitbook":{"version":"3.2.3","time":"2019-12-29T11:44:42.335Z"},"basePath":"..","book":{"language":""}});
+        });
+    </script>
+</div>
+
+        
+    <script src="../gitbook/gitbook.js"></script>
+    <script src="../gitbook/theme.js"></script>
+    
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/1.2.1/anchor.min.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-heading-anchors/anchor-style.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-github/plugin.js"></script>
+        
+    
+        
+        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-sectionx/sectionx.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-search/search-engine.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-search/search.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-lunr/lunr.min.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-lunr/search-lunr.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-sharing/buttons.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-fontsettings/fontsettings.js"></script>
+        
+    
+
+    </body>
+</html>
+

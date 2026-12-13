@@ -349,6 +349,10 @@ LOCALES = {
 # FILES_FOLDERS = {'files': ''}
 # Which means copy 'files' into 'output'
 
+# geodata/ se publica en assets/data/ (lo usan los mapas de "¿Dónde está
+# humitos?" y "Historia / Etapas"). Antes lo hacía geolocation.py con symlinks.
+FILES_FOLDERS = {'files': '', 'geodata': 'assets/data'}
+
 # One or more folders containing code listings to be processed and published on
 # the site. The format is a dictionary of {source: relative destination}.
 # Default is:
@@ -748,6 +752,32 @@ REDIRECTIONS = [
     ('django-girls/index.html', 'tutorial/'),
     ('django-girls-tutorial-es/index.html', '../django-girls/tutorial/'),
     ('django-girls-tutorial-es_v2/index.html', '../django-girls/tutorial/'),
+
+    # "Medios disponibles" se sacó en 2019 (351aa73), pero seguía en S3 y hay
+    # páginas que la enlazan.
+    ('donaciones/medios/index.html', '../'),
+    ('pt/donaciones/medios/index.html', '../'),
+    ('en/donations/payment-methods/index.html', '../'),
+
+    # URLs con un espacio al final que quedaron publicadas en S3.
+    ('django-girls/2017/04/bucaramanga /index.html', '../bucaramanga/'),
+    ('django-girls/2017/06/medellin /index.html', '../medellin/'),
+    ('django-girls/2017/07/barranquilla /index.html', '../barranquilla/'),
+    ('django-girls/2017/10/cartagena /index.html', '../cartagena/'),
+    ('django-girls/2018/07/barranquilla /index.html', '../barranquilla/'),
+    ('django-girls/2018/10/cartagena /index.html', '../cartagena/'),
+    ('en/django-girls/2017/04/bucaramanga /index.html', '../bucaramanga/'),
+    ('en/django-girls/2017/06/medellin /index.html', '../medellin/'),
+    ('en/django-girls/2017/07/barranquilla /index.html', '../barranquilla/'),
+    ('en/django-girls/2017/10/cartagena /index.html', '../cartagena/'),
+    ('en/django-girls/2018/07/barranquilla /index.html', '../barranquilla/'),
+    ('en/django-girls/2018/10/cartagena /index.html', '../cartagena/'),
+    ('pt/django-girls/2017/04/bucaramanga /index.html', '../bucaramanga/'),
+    ('pt/django-girls/2017/06/medellin /index.html', '../medellin/'),
+    ('pt/django-girls/2017/07/barranquilla /index.html', '../barranquilla/'),
+    ('pt/django-girls/2017/10/cartagena /index.html', '../cartagena/'),
+    ('pt/django-girls/2018/07/barranquilla /index.html', '../barranquilla/'),
+    ('pt/django-girls/2018/10/cartagena /index.html', '../cartagena/'),
 ]  # yapf: disable
 
 # Presets of commands to execute to deploy. Can be anything, for

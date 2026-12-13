@@ -4,6 +4,7 @@ from __future__ import division, print_function, unicode_literals
 
 import os
 import time
+from urllib.parse import urlsplit
 
 from nikola import filters
 
@@ -27,7 +28,17 @@ BLOG_TITLE = {
 }
 # This is the main URL for your site. It will be used
 # in a prominent link
-SITE_URL = 'https://argentinaenpython.com/'
+#
+# En Read the Docs se usa la URL canónica del build (por ejemplo la del
+# preview de un PR, que vive bajo /es/<pr>/). Como USE_BASE_TAG está activo,
+# si SITE_URL quedara fijo en producción el preview pediría todos los assets
+# a argentinaenpython.com.
+SITE_URL = os.environ.get('READTHEDOCS_CANONICAL_URL', 'https://argentinaenpython.com/')
+if not SITE_URL.endswith('/'):
+    SITE_URL += '/'
+# Path donde se sirve el sitio ("/" en producción, "/es/<pr>/" en un preview).
+# Sirve para armar links absolutos a mano que funcionen en ambos casos.
+SITE_PATH = urlsplit(SITE_URL).path
 # This is the URL where Nikola's output will be deployed.
 # If not set, defaults to SITE_URL
 # BASE_URL = "http://argentinaenpython.com/"
@@ -1377,8 +1388,8 @@ GENERATE_RSS = False
 # before </head>
 # (translatable)
 EXTRA_HEAD_DATA = """
-   <link rel="stylesheet" href="/assets/css/font-awesome.min.css">
-"""
+   <link rel="stylesheet" href="{0}assets/css/font-awesome.min.css">
+""".format(SITE_PATH)
 
 # Google Analytics or whatever else you use. Added to the bottom of <body>
 # in the default template (base.tmpl).

@@ -894,7 +894,10 @@ GALLERY_SORT_BY_DATE = True
 
 # If set to True, EXIF data will be copied when an image is thumbnailed or
 # resized.
-PRESERVE_EXIF_DATA = True
+# Desactivado: con piexif, copiar el EXIF de las fotos WebP falla y Nikola
+# termina usando la foto entera como thumbnail. El orden por fecha de las
+# galerías se calcula con el EXIF de las fotos fuente, así que no se pierde.
+PRESERVE_EXIF_DATA = False
 
 # If you have enabled PRESERVE_EXIF_DATA, this option lets you choose EXIF
 # fields you want to keep in images. (See also PRESERVE_EXIF_DATA)
@@ -911,7 +914,7 @@ PRESERVE_EXIF_DATA = True
 # PRESERVE_EXIF_DATA is set to True
 # To preserve ALL EXIF data, set EXIF_WHITELIST to {"*": "*"}
 
-EXIF_WHITELIST = {'*': '*'}
+EXIF_WHITELIST = {}
 
 # Some examples of EXIF_WHITELIST settings:
 

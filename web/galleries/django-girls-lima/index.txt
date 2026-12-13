@@ -5,4 +5,4 @@
 :Fecha: 9 de Enero de 2016
 :Lugar: Lima, Lima, Perú
 :Descripción: Taller de programación para mujeres/chicas
-:Web: http://argentinaenpython.com/django-girls-lima
+:Web: `argentinaenpython.com/django-girls-lima </django-girls-lima>`__

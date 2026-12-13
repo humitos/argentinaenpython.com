@@ -5,7 +5,7 @@
 :Fecha: 6 de Junio de 2015
 :Lugar: Posadas, Misiones, Argentina
 :Descripción: Curso/Taller de programación básica para mujeres/chicas
-:Web: http://argentinaenpython.com/python-for-ladies/
+:Web: `argentinaenpython.com/python-for-ladies </python-for-ladies/>`__
 :Blog Post: http://elblogdehumitos.com/posts/python-for-ladies/
 
 

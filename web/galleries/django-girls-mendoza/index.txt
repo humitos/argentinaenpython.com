@@ -4,8 +4,8 @@
 
 :Fecha: 12 de Noviembre de 2015
 :Lugar: Mendoza, Mendoza, Argentina
-:Descripción: Taller de programación para mujeres/chicas con Django Girls organizado por `Argentina en Python <http://argentinaenpython.com/>`_ y `LinuxChix Argentina <http://www.linuxchixar.org/>`_ en el marco de `PyCon Argentina <http://ar.pycon.org/>`_ Mendoza 2015
-:Web: http://argentinaenpython.com/django-girls-en-pyconar-mdz/
+:Descripción: Taller de programación para mujeres/chicas con Django Girls organizado por `Argentina en Python </>`_ y `LinuxChix Argentina <http://www.linuxchixar.org/>`_ en el marco de `PyCon Argentina <http://ar.pycon.org/>`_ Mendoza 2015
+:Web: `argentinaenpython.com/django-girls-en-pyconar-mdz </django-girls-en-pyconar-mdz/>`__
 :Fotos PyCon Argentina Mendoza 2015: https://goo.gl/photos/9TxXuis5KVms8ML47
 
 .. Escalar todas las imágenes a máximo 1024 en cualquiera de sus dimensiones (se conserva el aspecto)

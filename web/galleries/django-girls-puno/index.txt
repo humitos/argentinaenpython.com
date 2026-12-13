@@ -5,4 +5,4 @@
 :Fecha: 3 de Octubre de 2015
 :Lugar: Puno, Puno, Perú
 :Descripción: Taller de programación para mujeres/chicas
-:Web: http://argentinaenpython.com/django-girls-puno
+:Web: `argentinaenpython.com/django-girls-puno </django-girls-puno>`__

@@ -5,4 +5,4 @@
 :Fecha: 8 de Abril de 2017
 :Lugar: Bucaramanga, Santander, Colombia
 :Descripción: Taller de programación para mujeres con Django Girls
-:Web: https://argentinaenpython.com/django-girls/2017/04/bucaramanga/
+:Web: `argentinaenpython.com/django-girls/2017/04/bucaramanga </django-girls/2017/04/bucaramanga/>`__

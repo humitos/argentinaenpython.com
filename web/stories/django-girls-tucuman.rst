@@ -47,7 +47,7 @@ cada uno de nuestros guías que nos van a ayudar durante todo el día
 con los problemas que se nos vayan presentando.
 
 Una vez que estamos listos, comenzamos leyendo el `tutorial
-<https://argentinaenpython.com/django-girls/tutorial/>`_
+</django-girls/tutorial/>`_
 *autoguiado* escrito especialmente para vos por `Django Girls
 <http://djangogirls.org/>`_ (una fundación sin fines de lucro que
 motiva a las mujeres a programar, organizando estos eventos en todo el

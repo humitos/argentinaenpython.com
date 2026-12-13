@@ -5,5 +5,5 @@
 :Fecha: 9 de Julio de 2016
 :Lugar: Guayaquil, Guayas, Ecuador
 :Descripción: Taller de programación para mujeres con Django Girls
-:Web: http://argentinaenpython.com/django-girls-guayaquil/
+:Web: `argentinaenpython.com/django-girls-guayaquil </django-girls-guayaquil/>`__
 

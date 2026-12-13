@@ -18,7 +18,7 @@
    carpeta SPAM / Correo no deseado) para verificar tu situación.
 
 ¡Queremos animar a más mujeres a dominar la web! Es por eso que desde
-`Argentina en Python <https://argentinaenpython.com>`_ en conjunto
+`Argentina en Python </>`_ en conjunto
 con `Django Girls Mendoza <https://twitter.com/djangogirlsmdz>`_ estamos
 organizando un taller en el cual podrás construir tu propio sitio web
 *desde cero* en un día. Además, vamos a utilizar todas las
@@ -42,7 +42,7 @@ ayudar durante todo el día con los problemas que se nos vayan
 presentando.
 
 Una vez que estamos listos, comenzamos leyendo el `tutorial
-<https://argentinaenpython.com/django-girls/tutorial/>`_
+</django-girls/tutorial/>`_
 *autoguiado* escrito especialmente para vos por `Django Girls
 <http://djangogirls.org/>`_ (una fundación sin fines de lucro que
 motiva a las mujeres a programar, organizando estos eventos en todo el

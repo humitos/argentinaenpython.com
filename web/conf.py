@@ -3,7 +3,6 @@
 from __future__ import division, print_function, unicode_literals
 
 import os
-import re
 import time
 from urllib.parse import urlsplit
 
@@ -728,25 +727,27 @@ USE_BASE_TAG = True
 # relative URL.
 #
 # If you don't need any of these, just set to []
+# Los destinos son relativos para que funcionen también en los previews de
+# Read the Docs, donde el sitio vive bajo /es/<pr>/.
 REDIRECTIONS = [
-    ('donaciones/misiones/index.html', '/donaciones/arreglo-de-vehiculo/'),
-    ('en/donaciones/index.html', '/en/donations/'),
-    ('en/donaciones/medios/index.html', '/en/donations/payment-methods/'),
-    ('en/donaciones/medios/ways/index.html', '/en/donations/payment-methods/'),
-    ('en/donde-esta-humitos/index.html', '/en/where-is-humitos/'),
-    ('en/nuestro-zen/index.html', '/en/our-zen/'),
-    ('en/eventos/index.html', '/en/events/'),
+    ('donaciones/misiones/index.html', '../arreglo-de-vehiculo/'),
+    ('en/donaciones/index.html', '../donations/'),
+    ('en/donaciones/medios/index.html', '../../donations/payment-methods/'),
+    ('en/donaciones/medios/ways/index.html', '../../../donations/payment-methods/'),
+    ('en/donde-esta-humitos/index.html', '../where-is-humitos/'),
+    ('en/nuestro-zen/index.html', '../our-zen/'),
+    ('en/eventos/index.html', '../events/'),
 
-    ('galeria/track-teen/index.html', '/galeria/track-teen-scipy-la-2015/'),
-    ('workshop-django-girls-cochabamba/index.html', '/django-girls-cochabamba/'),
-    ('django-girls-en-pyconar-2016/index.html', '/django-girls-pyconar-2016/'),
+    ('galeria/track-teen/index.html', '../track-teen-scipy-la-2015/'),
+    ('workshop-django-girls-cochabamba/index.html', '../django-girls-cochabamba/'),
+    ('django-girls-en-pyconar-2016/index.html', '../django-girls-pyconar-2016/'),
 
-    ('django-girls-cuenca/index.html', '/django-girls/2017/03/cuenca/'),
-    ('django-girls/2017/02/cuenca/index.html', '/django-girls/2017/03/cuenca/'),
+    ('django-girls-cuenca/index.html', '../django-girls/2017/03/cuenca/'),
+    ('django-girls/2017/02/cuenca/index.html', '../../03/cuenca/'),
 
-    ('django-girls/index.html', '/django-girls/tutorial/'),
-    ('django-girls-tutorial-es/index.html', '/django-girls/tutorial/'),
-    ('django-girls-tutorial-es_v2/index.html', '/django-girls/tutorial/'),
+    ('django-girls/index.html', 'tutorial/'),
+    ('django-girls-tutorial-es/index.html', '../django-girls/tutorial/'),
+    ('django-girls-tutorial-es_v2/index.html', '../django-girls/tutorial/'),
 ]  # yapf: disable
 
 # Presets of commands to execute to deploy. Can be anything, for
@@ -847,42 +848,6 @@ CACHE_FOLDER = '.cache'
 # (eg. 'output/index.html')
 # HEADER_PERMALINKS_FILE_BLACKLIST = []
 
-SITE_LINK_RE = re.compile(
-    r'(?P<attr>\b(?:href|src)=)(?P<q>["\'])'
-    r'(?:https?://(?:www\.)?argentinaenpython\.com(?:\.ar)?(?P<domain_path>/[^"\']*)?'
-    r'|(?P<path>/(?!/)[^"\']*))(?P=q)'
-)
-
-
-def relative_site_links(filename):
-    """Convierte los links al propio sitio en links relativos.
-
-    Muchas páginas tienen escritos a mano links como
-    ``https://argentinaenpython.com/galeria/`` o ``/galeria/``. Funcionan en
-    producción, pero no en Read the Docs, donde el sitio puede vivir bajo un
-    prefijo (por ejemplo ``/es/<pr>/`` en el preview de un PR). Este filtro
-    los reescribe relativos a cada página, así funcionan en los dos casos.
-    """
-    output_dir = os.path.abspath('output')
-    depth_prefix = os.path.relpath(output_dir, os.path.dirname(os.path.abspath(filename)))
-    depth_prefix = '' if depth_prefix == '.' else depth_prefix.replace(os.sep, '/') + '/'
-
-    def replace(match):
-        path = match.group('domain_path') or match.group('path') or '/'
-        # Links que ya incluyen el prefijo del sitio (por ejemplo SITE_PATH)
-        if SITE_PATH != '/' and path.startswith(SITE_PATH):
-            path = '/' + path[len(SITE_PATH):]
-        relative = depth_prefix + path.lstrip('/')
-        return '{0}{1}{2}{1}'.format(match.group('attr'), match.group('q'), relative or './')
-
-    with open(filename, 'r') as fh:
-        content = fh.read()
-    new_content = SITE_LINK_RE.sub(replace, content)
-    if new_content != content:
-        with open(filename, 'w') as fh:
-            fh.write(new_content)
-
-
 def rpl_email(filename):
     old_email = BLOG_EMAIL
     new_email = BLOG_EMAIL.replace('@', 'ð').replace('.', 'ø')
@@ -897,7 +862,7 @@ def rpl_email(filename):
 
 # from nikola import filters
 FILTERS = {
-    '.html': [rpl_email, relative_site_links, filters.typogrify],
+    '.html': [rpl_email, filters.typogrify],
     # ".js": [filters.closure_compiler],
     # ".jpg": ["jpegoptim --strip-all -m75 -v %s"],
     # ".html": ["rpl {old_email} {new_email} %s".format(

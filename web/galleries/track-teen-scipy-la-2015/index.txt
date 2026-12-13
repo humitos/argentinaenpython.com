@@ -5,7 +5,7 @@
 :Fecha: 21 de Mayo de 2015
 :Lugar: Universidad Gastón Dachary, Posadas, Misiones, Argentina
 :Descripción: Día dedicado a los alumnos de secundaria dentro de SciPyLA 2015
-:Web: http://argentinaenpython.com/track-teen-scipy-la-2015/
+:Web: `argentinaenpython.com/track-teen-scipy-la-2015 </track-teen-scipy-la-2015/>`__
 :Post: http://elblogdehumitos.com/posts/scipyla-2015/
 
 

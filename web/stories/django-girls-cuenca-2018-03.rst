@@ -25,7 +25,7 @@
 
 ¡Queremos animar a más mujeres a dominar la web! Es por eso que desde la 
 `Cátedra UNESCO Tecnologías de apoyo para la Inclusión Educativa <https://www.catedraunescoinclusion.org/>`_ y la `Universidad Politécnica Salesiana <https://www.ups.edu.ec/>`_ con el apoyo de la comunidad de `Python Ecuador- Cuenca <https://www.facebook.com/pythoncuenca/>`_ y el proyecto 
-`Argentina en Python <https://argentinaenpython.com>`_ estamos
+`Argentina en Python </>`_ estamos
 organizando un taller en el cual podrás construir tu propio sitio web
 *desde cero* en un día. Además, vamos a utilizar todas las
 herramientas que programadores profesionales utilizan diariamente. ¡Y
@@ -48,7 +48,7 @@ ayudar durante todo el día con los problemas que se nos vayan
 presentando.
 
 Una vez que estamos listos, comenzamos leyendo el `tutorial
-<https://argentinaenpython.com/django-girls/tutorial/>`_
+</django-girls/tutorial/>`_
 *autoguiado* escrito especialmente para vos por `Django Girls
 <http://djangogirls.org/>`_ (una fundación sin fines de lucro que
 motiva a las mujeres a programar, organizando estos eventos en todo el

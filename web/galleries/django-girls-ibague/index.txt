@@ -5,4 +5,4 @@
 :Fecha: 9 de Diciembre de 2017
 :Lugar: Ibague, Tolima, Colombia
 :Descripción: Taller de programación para mujeres con Django Girls
-:Web: https://argentinaenpython.com/django-girls/2017/12/ibague/
+:Web: `argentinaenpython.com/django-girls/2017/12/ibague </django-girls/2017/12/ibague/>`__

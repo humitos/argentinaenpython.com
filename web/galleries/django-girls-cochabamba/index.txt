@@ -5,5 +5,5 @@
 :Fecha: 22 de Agosto de 2015
 :Lugar: Cochabamba, Cochabamba, Bolivia
 :Descripción: Taller de programación para mujeres/chicas
-:Web: http://argentinaenpython.com/django-girls-cochabamba/
+:Web: `argentinaenpython.com/django-girls-cochabamba </django-girls-cochabamba/>`__
 :Blog Post: http://elblogdehumitos.com/posts/django-girls-tecnologia-python-mujeres/

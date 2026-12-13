@@ -5,4 +5,4 @@
 :Fecha: 29 de Agosto de 2015
 :Lugar: Santa Cruz, Santa Cruz, Bolivia
 :Descripción: Taller de programación para mujeres/chicas
-:Web: http://argentinaenpython.com/django-girls-santa-cruz
+:Web: `argentinaenpython.com/django-girls-santa-cruz </django-girls-santa-cruz>`__

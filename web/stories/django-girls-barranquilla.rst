@@ -24,7 +24,7 @@
 ----
 
 ¡Queremos animar a más mujeres a dominar la web! Es por eso que desde
-`Argentina en Python <https://argentinaenpython.com>`_ junto a `Python
+`Argentina en Python </>`_ junto a `Python
 Barranquilla <https://www.facebook.com/pybaq/>`_ y `Django Girls Colombia 
 <https://www.facebook.com/djangogirlscolombia/>`_ estamos
 organizando un taller en el cual podrás construir tu propio sitio web
@@ -49,7 +49,7 @@ ayudar durante todo el día con los problemas que se nos vayan
 presentando.
 
 Una vez que estamos listos, comenzamos leyendo el `tutorial
-<https://argentinaenpython.com/django-girls/tutorial/>`_
+</django-girls/tutorial/>`_
 *autoguiado* escrito especialmente para vos por `Django Girls
 <http://djangogirls.org/>`_ (una fundación sin fines de lucro que
 motiva a las mujeres a programar, organizando estos eventos en todo el
@@ -374,7 +374,7 @@ contigo para coordinar los detalles.
    :place: Armenia, Colombia
    :email: ellaquimica@gmail.com
    :community: Argentina en Python y Django Girls Colombia
-   :web: https://argentinaenpython.com/
+   :web: /
    :github: https://github.com/ellaquimica/
    :twitter: https://twitter.com/ellaquimica
    :facebook: https://www.facebook.com/argentinaenpython

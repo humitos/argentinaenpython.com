@@ -5,4 +5,4 @@
 :Fecha: 24 de Junio de 2017
 :Lugar: Medellín, Antioquia, Colombia
 :Descripción: Taller de programación para mujeres con Django Girls
-:Web: https://argentinaenpython.com/django-girls/2017/06/medellin/
+:Web: `argentinaenpython.com/django-girls/2017/06/medellin </django-girls/2017/06/medellin/>`__

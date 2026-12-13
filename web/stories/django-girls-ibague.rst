@@ -48,7 +48,7 @@ ayudar durante todo el día con los problemas que se nos vayan
 presentando.
 
 Una vez que estamos listos, comenzamos leyendo el `tutorial
-<https://argentinaenpython.com/django-girls/tutorial/>`_
+</django-girls/tutorial/>`_
 *autoguiado* escrito especialmente para ti por `Django Girls
 <http://djangogirls.org/>`_ (una fundación sin fines de lucro que
 motiva a las mujeres a programar, organizando estos eventos en todo el
@@ -359,7 +359,7 @@ contigo para coordinar los detalles.
   :place: Armenia, Colombia
   :email: ellaquimica@gmail.com
   :community: Argentina en Python | Django Girls Colombia
-  :web: https://argentinaenpython.com/
+  :web: /
   :github: https://github.com/ellaquimica/
   :twitter: https://twitter.com/ellaquimica
   :facebook: https://www.facebook.com/argentinaenpython

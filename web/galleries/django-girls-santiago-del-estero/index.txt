@@ -5,4 +5,4 @@
 :Fecha: 10 de Diciembre de 2016
 :Lugar: Santiago del Estero, Santiago del Estero, Argentina
 :Descripción: Taller de programación para mujeres con Django Girls
-:Web: https://argentinaenpython.com/django-girls-santiago-del-estero
+:Web: `argentinaenpython.com/django-girls-santiago-del-estero </django-girls-santiago-del-estero>`__

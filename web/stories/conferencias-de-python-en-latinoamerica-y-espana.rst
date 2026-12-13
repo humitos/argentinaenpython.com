@@ -9,7 +9,7 @@
 
 .. class:: align-right small
 
-   *Este post fue escrito por* `Johanna Sanchez <https://argentinaenpython.com/el-equipo/>`_, *Co-Equiper del proyecto Argentina en Python*.
+   *Este post fue escrito por* `Johanna Sanchez </el-equipo/>`_, *Co-Equiper del proyecto Argentina en Python*.
 
 
 .. raw:: html
@@ -229,11 +229,11 @@ Se realiza en el mes de **Mayo**, la idea es que cada país de Latinoamérica se
 * `2016 – Mayo 16 al 20 en Florianópolis, Brasil <http://scipyla.org/conf/2016/>`_
  
 
-En la versión de `SciPy Latin America de 2015 <http://scipyla.org/conf/2015/>`_, tuve la oportunidad de asistir y aportar a la conferencia de la mano con el proyecto Argentina en Python generando el espacio `Track Teen <https://argentinaenpython.com/track-teen-scipy-la-2015/>`_ en el marco de la conferencia
+En la versión de `SciPy Latin America de 2015 <http://scipyla.org/conf/2015/>`_, tuve la oportunidad de asistir y aportar a la conferencia de la mano con el proyecto Argentina en Python generando el espacio `Track Teen </track-teen-scipy-la-2015/>`_ en el marco de la conferencia
 
-`Track Teen <https://argentinaenpython.com/track-teen-scipy-la-2015/>`_: Es una jornada que se realiza con el propósito de introducir a un público de gran potencial creativo (como chicos y adolescentes) al mundo de la ciencia, la programación y en toda área que pueda contribuir a su creativo, a través de una didáctica divertida e interactiva que involucre al participante.
+`Track Teen </track-teen-scipy-la-2015/>`_: Es una jornada que se realiza con el propósito de introducir a un público de gran potencial creativo (como chicos y adolescentes) al mundo de la ciencia, la programación y en toda área que pueda contribuir a su creativo, a través de una didáctica divertida e interactiva que involucre al participante.
 
-* `Fotos del Track Teen en SciPy Latin America 2015 <https://argentinaenpython.com/galeria/track-teen-scipy-la-2015/>`_
+* `Fotos del Track Teen en SciPy Latin America 2015 </galeria/track-teen-scipy-la-2015/>`_
 
 ----
 
@@ -245,7 +245,7 @@ Otro rasgo general sobre las PyCon, es que en cada versión anual se define cual
 
 Una idea en proceso es PyCon Latam
 **********************************
-En el mes de octubre, *Manuel Kaufmann* quien es `Embajador de Python en Latinoamérica <https://www.python.org/psf/records/board/minutes/2016-02-25/#new-business>`_ y fundador del proyecto `Argentina en Python <https://argentinaenpython.com>`_, publico la idea para comenzar a hablar de la posibilidad de organizar una `PyCon Latam <https://argentinaenpython.com/pycon-latam/>`_ donde todas las comunidades de Python en Latinoamerica puedan participar.
+En el mes de octubre, *Manuel Kaufmann* quien es `Embajador de Python en Latinoamérica <https://www.python.org/psf/records/board/minutes/2016-02-25/#new-business>`_ y fundador del proyecto `Argentina en Python </>`_, publico la idea para comenzar a hablar de la posibilidad de organizar una `PyCon Latam </pycon-latam/>`_ donde todas las comunidades de Python en Latinoamerica puedan participar.
 
 
 Espero que después de haber leído esta post, te animes a participar de la conferencia que más te guste, sin importar si eres principiante en programación o tienes conocimiento avanzado.
@@ -262,7 +262,7 @@ Espero que después de haber leído esta post, te animes a participar de la conf
 
 .. [1] https://www.pycon.org/
 
-.. [2] https://argentinaenpython.com/eventos/#sprint
+.. [2] `argentinaenpython.com/eventos/#sprint </eventos/#sprint>`__
 
 .. [3] http://scipyla.org/es/
    

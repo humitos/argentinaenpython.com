@@ -1,4 +1,8 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.8"
+# dependencies = ["pillow>=10"]
+# ///
 """
 Genera las fotos de las galerías que se publican, a partir de los originales.
 
@@ -11,7 +15,7 @@ las fotos que se commitean y que Nikola publica.
 
 Uso:
 
-    python3 tools/optimize_images.py web/galleries-originals --web web/galleries
+    uv run tools/optimize_images.py web/galleries-originals --web web/galleries
 
 Los ``index.txt`` de cada galería se versionan aparte en ``web/galleries/``;
 el ``previewimage`` tiene que apuntar al ``.webp``. Los videos y otros
@@ -21,8 +25,7 @@ El script es incremental: no vuelve a procesar una foto si el destino es más
 nuevo que el original. Al final imprime cuánto ocupaban los originales y
 cuánto ocupan las versiones livianas.
 
-Requiere Pillow con soporte WebP (``python3 -c "from PIL import features;
-print(features.check('webp'))"``).
+uv instala Pillow (con soporte WebP) automáticamente.
 """
 
 import argparse

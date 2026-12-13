@@ -1,5 +1,5 @@
 .. title: HACKÁra Asuka Guaraní
-.. previewimage: IMG_20150411_163307.jpg
+.. previewimage: IMG_20150411_163307.webp
 .. description: Traducción de Sugar al Guaraní
 
 :Fecha: 11 de Abril de 2015

@@ -1,5 +1,5 @@
 .. title: Django Girls Cartagena
-.. previewimage: IMG_3848.jpg
+.. previewimage: IMG_3848.webp
 .. description: Workshop Django Girls
 
 :Fecha: 14 de Octubre de 2017

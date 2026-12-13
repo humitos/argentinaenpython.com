@@ -1,5 +1,5 @@
 .. title: Django Girls Pereira
-.. previewimage: 2017/_DSC0177.jpg
+.. previewimage: 2017/_DSC0177.webp
 .. description: Workshop Django Girls
 
 :Lugar: Pereira, Risaralda, Colombia

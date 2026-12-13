@@ -1,5 +1,5 @@
 .. title: Django Girls Barranquilla
-.. previewimage: 2017/IMG_2830.JPG
+.. previewimage: 2017/IMG_2830.webp
 .. description: Workshop Django Girls
 
 :Lugar: Barranquilla, Atlántico, Colombia

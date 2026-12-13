@@ -1,5 +1,5 @@
 .. title: Django Girls Ibague
-.. previewimage: taller vivelab-72.jpg
+.. previewimage: taller vivelab-72.webp
 .. description: Workshop Django Girls
 
 :Fecha: 9 de Diciembre de 2017

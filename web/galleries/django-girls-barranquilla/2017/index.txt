@@ -1,5 +1,5 @@
 .. title: 2017
-.. previewimage: IMG_2830.JPG
+.. previewimage: IMG_2830.webp
 .. description: Workshop Django Girls
 
 :Fecha: 1 de Julio de 2017

@@ -1,5 +1,5 @@
 .. title: OpenStreetMap: nuestros mapas
-.. previewimage: DSC_0385.JPG
+.. previewimage: DSC_0385.webp
 .. description: Charla de introducción a OpenStreetMap
 
 :Fecha: 19 de Diciembre de 2014

@@ -1,5 +1,5 @@
 .. title: Django Girls Piura
-.. previewimage: DSC_2518_01.jpg
+.. previewimage: DSC_2518_01.webp
 .. description: Workshop Django Girls
 
 :Fecha: 23 de Enero de 2016

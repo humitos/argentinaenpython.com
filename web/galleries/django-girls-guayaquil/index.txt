@@ -1,5 +1,5 @@
 .. title: Django Girls Guayaquil
-.. previewimage: IMG_20160709_141619.jpg
+.. previewimage: IMG_20160709_141619.webp
 .. description: Workshop Django Girls
 
 :Fecha: 9 de Julio de 2016

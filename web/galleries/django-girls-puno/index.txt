@@ -1,5 +1,5 @@
 .. title: Django Girls Puno
-.. previewimage: DSC_0740_01.jpg
+.. previewimage: DSC_0740_01.webp
 .. description: Workshop Django Girls
 
 :Fecha: 3 de Octubre de 2015

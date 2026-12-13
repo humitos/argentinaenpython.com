@@ -1,5 +1,5 @@
 .. title: Django Girls Bogotá
-.. previewimage: 2017/IMG_20170212_122818.jpg
+.. previewimage: 2017/IMG_20170212_122818.webp
 .. description: Workshop Django Girls
 
 :Lugar: Bogotá, Cundinamarca, Colombia

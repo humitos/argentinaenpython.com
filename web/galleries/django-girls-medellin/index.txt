@@ -1,5 +1,5 @@
 .. title: Django Girls Medellín
-.. previewimage: IMG_2243.JPG
+.. previewimage: IMG_2243.webp
 .. description: Workshop Django Girls
 
 :Fecha: 24 de Junio de 2017

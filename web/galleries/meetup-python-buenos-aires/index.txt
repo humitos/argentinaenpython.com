@@ -1,5 +1,5 @@
 .. title: Meetup Python Buenos Aires
-.. previewimage: photo5084854736158566385.jpg
+.. previewimage: photo5084854736158566385.webp
 .. description: Meetup en las oficinas de Onapsis
 
 :Fecha: 7 de Agosto de 2018

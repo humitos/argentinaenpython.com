@@ -1,5 +1,5 @@
 .. title: 2018
-.. previewimage: IMG_5333.JPG
+.. previewimage: IMG_5333.webp
 .. description: Workshop Django Girls
 
 :Fecha: 23 de Noviembre de 2018

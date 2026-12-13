@@ -1,5 +1,5 @@
 .. title: Django Girls PyCon Colombia 2018
-.. previewimage: DSCF4438.JPG
+.. previewimage: DSCF4438.webp
 .. description: Workshop Django Girls
 
 :Fecha: 8 de Febrero de 2018

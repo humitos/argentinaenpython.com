@@ -2,6 +2,17 @@
 <%inherit file="base.tmpl"/>
 <%namespace name="comments" file="comments_helper.tmpl"/>
 <%block name="sourcelink"></%block>
+<%!
+    def thumbnail_name(filename):
+        name, ext = filename.rsplit('.', 1)
+        return '{0}.thumbnail.{1}'.format(name, ext)
+
+    def originals_base(originals_url, permalink):
+        # /galeria/<galería>/ o /<idioma>/galeria/<galería>/
+        if '/galeria/' not in permalink:
+            return ''
+        return '{0}/galeria/{1}'.format(originals_url.rstrip('/'), permalink.split('/galeria/', 1)[1])
+%>
 
 <%block name="content">
     %if title:
@@ -20,7 +31,7 @@
 	    <div class="thumbnail">
 	      <a href="${folder}">
 		% if fpost and getattr(fpost, 'previewimage', None):
-		<img src="${folder}${fpost.previewimage}" style="width: 340px; height: 255px;" alt="${ftitle|h}">
+		<img src="${folder}${thumbnail_name(fpost.previewimage)}" loading="lazy" style="width: 340px; height: 255px;" alt="${ftitle|h}">
 		% elif galleries_default_thumbnail:
 		<img src="${galleries_default_thumbnail}" alt="${ftitle|h}">
 		% else:
@@ -51,7 +62,7 @@
 <noscript>
 <ul class="thumbnails">
     %for image in photo_array:
-        <li><a href="${image['url']}" class="thumbnail image-reference" title="${image['title']|h}">
+        <li><a href="${image['url']}" class="thumbnail image-reference" title="${image['title']|h}" data-original="${originals_base(ORIGINALS_URL, permalink)}${image['url'].rsplit('.', 1)[0]}.jpg">
             <img src="${image['url_thumb']}" alt="${image['title']|h}" /></a>
     %endfor
 </ul>
@@ -80,6 +91,10 @@ ${parent.extra_head()}
 <script src="/assets/js/flowr.plugin.js"></script>
 <script>
 jsonContent = ${photo_array_json};
+originalsBase = "${originals_base(ORIGINALS_URL, permalink)}";
+function originalUrl(url) {
+    return originalsBase ? originalsBase + url.replace(/\.[^.\/]+$/, '.jpg') : '';
+}
 $("#gallery_container").flowr({
         data : jsonContent,
         height : ${thumbnail_size}*.6,
@@ -89,12 +104,14 @@ $("#gallery_container").flowr({
             // Just return a div, string or a dom object, anything works fine
             img = $("<img />").attr({
                 'src': params.itemData.url_thumb,
+                'loading': 'lazy',
                 'width' : params.width,
                 'height' : params.height
             }).css('max-width', '100%');
             link = $( "<a></a>").attr({
                 'href': params.itemData.url,
-                'class': 'image-reference'
+                'class': 'image-reference',
+                'data-original': originalUrl(params.itemData.url)
             });
             div = $("<div />").addClass('image-block').attr({
                 'title': params.itemData.title,
@@ -113,7 +130,17 @@ $("#gallery_container").flowr({
             }
         }
     });
-$("a.image-reference").colorbox({rel:"gal", maxWidth:"100%",maxHeight:"100%",scalePhotos:true});
+$("a.image-reference").colorbox({
+    rel: "gal", maxWidth: "100%", maxHeight: "100%", scalePhotos: true,
+    title: function() {
+        var title = $(this).attr('title') || $(this).parent().attr('title') || '';
+        var original = $(this).data('original');
+        if (original) {
+            title += ' <a href="' + original + '" target="_blank" rel="noopener">Ver original en alta</a>';
+        }
+        return title;
+    }
+});
 $('a.image-reference[href="'+window.location.hash.substring(1,1000)+'"]').click();
 </script>
 </%block>

@@ -1,5 +1,5 @@
 .. title: Django Girls Bucaramanga
-.. previewimage: IMG_1593.JPG
+.. previewimage: IMG_1593.webp
 .. description: Workshop Django Girls
 
 :Fecha: 8 de Abril de 2017

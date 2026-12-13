@@ -1,5 +1,5 @@
 .. title: 2016
-.. previewimage: DSC_2576_01.jpg
+.. previewimage: DSC_2576_01.webp
 .. description: Workshop Django Girls
 
 :Fecha: 30 de Abril de 2016

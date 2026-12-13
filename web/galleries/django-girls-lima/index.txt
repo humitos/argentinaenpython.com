@@ -1,5 +1,5 @@
 .. title: Django Girls Lima
-.. previewimage: DSC_2140_01.jpg
+.. previewimage: DSC_2140_01.webp
 .. description: Workshop Django Girls
 
 :Fecha: 9 de Enero de 2016

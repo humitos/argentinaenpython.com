@@ -1,5 +1,5 @@
 .. title: Track Teen SciPyLA 2015
-.. previewimage: IMG_20150522_094407.jpg
+.. previewimage: IMG_20150522_094407.webp
 .. description: Ciencia y programación para alumnos de secundario
 
 :Fecha: 21 de Mayo de 2015

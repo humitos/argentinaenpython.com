@@ -1,5 +1,5 @@
 .. title: Python for Ladies
-.. previewimage: IMG_20150606_154349.jpg
+.. previewimage: IMG_20150606_154349.webp
 .. description: Curso/Taller para mujeres
 
 :Fecha: 6 de Junio de 2015

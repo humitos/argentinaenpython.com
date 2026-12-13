@@ -1,5 +1,5 @@
 .. title: Django Girls Bahía Blanca - PyConAR 2016
-.. previewimage: IMG_20161125_184517.jpg
+.. previewimage: IMG_20161125_184517.webp
 .. description: Workshop Django Girls
 
 :Fecha: 25 de Noviembre de 2016

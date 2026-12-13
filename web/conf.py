@@ -847,19 +847,6 @@ def rpl_email(filename):
         fh.write(content)
 
 
-def resize_historia_prensa_images(filename):
-    abspath = os.path.abspath(filename)
-    # TODO: improve the path check
-    if 'historia/prensa' in abspath:
-        # from doit import tools
-        # tools.set_trace()
-        # TODO: use the OUTPUT variable here
-        _, ext = os.path.splitext(filename)
-        cmd = "convert -resize 340x -crop 340x255+0 '{}' output/historia/prensa/`basename '{}' {}`-340x255{}"
-        cmd = cmd.format(abspath, abspath, ext, ext)
-        os.system(cmd)
-
-
 # from nikola import filters
 FILTERS = {
     '.html': [rpl_email, filters.typogrify],
@@ -869,9 +856,6 @@ FILTERS = {
     #     old_email=BLOG_EMAIL,
     #     new_email=BLOG_EMAIL.replace('@', 'ð').replace('.', 'ø')
     # )],
-    '.png': [resize_historia_prensa_images],
-    '.jpeg': [resize_historia_prensa_images],
-    '.jpg': [resize_historia_prensa_images],
 }
 
 # Expert setting! Create a gzipped copy of each generated file. Cheap server-
@@ -902,6 +886,8 @@ GALLERY_FOLDERS = {'galleries': 'galeria'}
 # MAX_IMAGE_SIZE = 1280
 USE_FILENAME_AS_TITLE = False
 # EXTRA_IMAGE_EXTENSIONS = []
+# Las galerías se publican en WebP (ver tools/optimize_images.py)
+EXTRA_IMAGE_EXTENSIONS = ['.webp']
 #
 # If set to False, it will sort by filename instead. Defaults to True
 GALLERY_SORT_BY_DATE = True
@@ -1561,7 +1547,14 @@ FILE_METADATA_UNSLUGIFY_TITLES = True
 
 # Put in global_context things you want available on all your templates.
 # It can be anything, data, functions, modules, etc.
-GLOBAL_CONTEXT = {}
+GLOBAL_CONTEXT = {
+    # Fotos originales (en alta) de las galerías. No están en el repositorio
+    # ni en el sitio de Read the Docs: se suben al bucket con
+    # tools/publish-photos.sh y la galería enlaza a
+    # ORIGINALS_URL/galeria/<galería>/<foto>.jpg
+    'ORIGINALS_URL': os.environ.get(
+        'ORIGINALS_URL', 'https://fotos.argentinaenpython.com/originales'),
+}
 
 # Add functions here and they will be called with template
 # GLOBAL_CONTEXT as parameter when the template is about to be

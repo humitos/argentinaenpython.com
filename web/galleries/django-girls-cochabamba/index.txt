@@ -1,5 +1,5 @@
 .. title: Django Girls Cochabamba
-.. previewimage: DSC_9433_01.jpg
+.. previewimage: DSC_9433_01.webp
 .. description: Workshop Django Girls
 
 :Fecha: 22 de Agosto de 2015

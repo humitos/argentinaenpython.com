@@ -1,5 +1,5 @@
 .. title: 2017
-.. previewimage: _DSC0177.jpg
+.. previewimage: _DSC0177.webp
 .. description: Workshop Django Girls
 
 :Fecha: 9 de Diciembre de 2017

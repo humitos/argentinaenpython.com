@@ -1,5 +1,5 @@
 .. title: Django Girls Santa Cruz
-.. previewimage: IMG_20150829_104112.jpg
+.. previewimage: IMG_20150829_104112.webp
 .. description: Workshop Django Girls
 
 :Fecha: 29 de Agosto de 2015

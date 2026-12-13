@@ -1,5 +1,5 @@
 .. title: #1 Meetup Python Paraguay
-.. previewimage: IMG_20150620_122325.jpg
+.. previewimage: IMG_20150620_122325.webp
 .. description: #1 Meetup de Python Paraguay
 
 :Fecha: 20 de Junio de 2015

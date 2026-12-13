@@ -3,6 +3,7 @@
 from __future__ import division, print_function, unicode_literals
 
 import os
+import re
 import time
 from urllib.parse import urlsplit
 
@@ -846,6 +847,42 @@ CACHE_FOLDER = '.cache'
 # (eg. 'output/index.html')
 # HEADER_PERMALINKS_FILE_BLACKLIST = []
 
+SITE_LINK_RE = re.compile(
+    r'(?P<attr>\b(?:href|src)=)(?P<q>["\'])'
+    r'(?:https?://(?:www\.)?argentinaenpython\.com(?:\.ar)?(?P<domain_path>/[^"\']*)?'
+    r'|(?P<path>/(?!/)[^"\']*))(?P=q)'
+)
+
+
+def relative_site_links(filename):
+    """Convierte los links al propio sitio en links relativos.
+
+    Muchas páginas tienen escritos a mano links como
+    ``https://argentinaenpython.com/galeria/`` o ``/galeria/``. Funcionan en
+    producción, pero no en Read the Docs, donde el sitio puede vivir bajo un
+    prefijo (por ejemplo ``/es/<pr>/`` en el preview de un PR). Este filtro
+    los reescribe relativos a cada página, así funcionan en los dos casos.
+    """
+    output_dir = os.path.abspath('output')
+    depth_prefix = os.path.relpath(output_dir, os.path.dirname(os.path.abspath(filename)))
+    depth_prefix = '' if depth_prefix == '.' else depth_prefix.replace(os.sep, '/') + '/'
+
+    def replace(match):
+        path = match.group('domain_path') or match.group('path') or '/'
+        # Links que ya incluyen el prefijo del sitio (por ejemplo SITE_PATH)
+        if SITE_PATH != '/' and path.startswith(SITE_PATH):
+            path = '/' + path[len(SITE_PATH):]
+        relative = depth_prefix + path.lstrip('/')
+        return '{0}{1}{2}{1}'.format(match.group('attr'), match.group('q'), relative or './')
+
+    with open(filename, 'r') as fh:
+        content = fh.read()
+    new_content = SITE_LINK_RE.sub(replace, content)
+    if new_content != content:
+        with open(filename, 'w') as fh:
+            fh.write(new_content)
+
+
 def rpl_email(filename):
     old_email = BLOG_EMAIL
     new_email = BLOG_EMAIL.replace('@', 'ð').replace('.', 'ø')
@@ -860,7 +897,7 @@ def rpl_email(filename):
 
 # from nikola import filters
 FILTERS = {
-    '.html': [rpl_email, filters.typogrify],
+    '.html': [rpl_email, relative_site_links, filters.typogrify],
     # ".js": [filters.closure_compiler],
     # ".jpg": ["jpegoptim --strip-all -m75 -v %s"],
     # ".html": ["rpl {old_email} {new_email} %s".format(
@@ -1387,9 +1424,11 @@ GENERATE_RSS = False
 # Extra things you want in the pages HEAD tag. This will be added right
 # before </head>
 # (translatable)
+# Nikola convierte en relativos los links que empiezan con "/", así que no hay
+# que agregarle SITE_PATH (quedaría duplicado en el preview).
 EXTRA_HEAD_DATA = """
-   <link rel="stylesheet" href="{0}assets/css/font-awesome.min.css">
-""".format(SITE_PATH)
+   <link rel="stylesheet" href="/assets/css/font-awesome.min.css">
+"""
 
 # Google Analytics or whatever else you use. Added to the bottom of <body>
 # in the default template (base.tmpl).

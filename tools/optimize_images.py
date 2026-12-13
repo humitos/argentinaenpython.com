@@ -1,24 +1,21 @@
 #!/usr/bin/env python3
 """
-Prepara las fotos de las galerías para publicar el sitio en Read the Docs.
+Genera las fotos de las galerías que se publican, a partir de los originales.
 
-Las fotos originales (en alta) NO están en el repositorio: viven en tu disco
-y en el bucket. Este script toma esa carpeta de originales y genera dos cosas:
-
-1. ``--web``: versiones livianas en WebP (por defecto, máximo 1280px, que es
-   el ``MAX_IMAGE_SIZE`` de Nikola) con los datos EXIF conservados, para que
-   ``GALLERY_SORT_BY_DATE`` siga funcionando. Esta carpeta se empaqueta en un
-   ``.tar`` que el build de Read the Docs descarga en ``web/galleries/``.
-
-2. ``--originals``: una copia de los originales con nombres normalizados a
-   ``<nombre>.jpg``, que es lo que se sube al bucket. La galería enlaza cada
-   foto a ``ORIGINALS_URL/galeria/<galería>/<nombre>.jpg``. Los JPEG se copian
-   tal cual (byte a byte); otros formatos se convierten a JPEG de calidad 95.
+Los originales (en alta) no se versionan: quedan como backup local en
+``web/galleries-originales/``, que está en el ``.gitignore``. Este script
+genera en ``web/galleries/`` una versión liviana de cada foto en WebP (por
+defecto, máximo 1280px, que es el ``MAX_IMAGE_SIZE`` de Nikola), conservando
+los datos EXIF para que ``GALLERY_SORT_BY_DATE`` siga funcionando. Esas son
+las fotos que se commitean y que Nikola publica.
 
 Uso:
 
-    python3 tools/optimize_images.py ~/fotos/galleries \\
-        --web build/galleries-web --originals build/originales/galeria
+    python3 tools/optimize_images.py web/galleries-originales --web web/galleries
+
+Los ``index.txt`` de cada galería se versionan aparte en ``web/galleries/``;
+el ``previewimage`` tiene que apuntar al ``.webp``. Los videos y otros
+archivos que no son imágenes se ignoran.
 
 El script es incremental: no vuelve a procesar una foto si el destino es más
 nuevo que el original. Al final imprime cuánto ocupaban los originales y
@@ -30,7 +27,6 @@ print(features.check('webp'))"``).
 
 import argparse
 import os
-import shutil
 import sys
 
 from PIL import Image, ImageOps, features
@@ -64,21 +60,10 @@ def make_web_version(src, dst, max_size, quality):
         im.save(dst, 'WEBP', quality=quality, method=6, exif=exif.tobytes())
 
 
-def make_original_copy(src, dst):
-    ext = os.path.splitext(src)[1].lower()
-    if ext in ('.jpg', '.jpeg'):
-        shutil.copy2(src, dst)
-    else:
-        with Image.open(src) as im:
-            exif = im.getexif()
-            im.convert('RGB').save(dst, 'JPEG', quality=95, exif=exif.tobytes())
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     parser.add_argument('source', help='carpeta con una subcarpeta por galería, con los originales')
     parser.add_argument('--web', required=True, help='destino de las versiones livianas (WebP)')
-    parser.add_argument('--originals', help='destino de los originales normalizados a .jpg para subir al bucket')
     parser.add_argument('--max-size', type=int, default=1280, help='lado mayor de la versión liviana (default: 1280)')
     parser.add_argument('--quality', type=int, default=85,
                         help='calidad WebP (default: 85; Nikola la vuelve a guardar a 80)')
@@ -112,13 +97,6 @@ def main():
                 except OSError as exc:
                     print('ERROR procesando {}: {}'.format(src, exc))
                     continue
-
-            if args.originals:
-                orig_dir = os.path.join(args.originals, rel_dir)
-                os.makedirs(orig_dir, exist_ok=True)
-                orig_dst = os.path.join(orig_dir, stem + '.jpg')
-                if not is_fresh(src, orig_dst):
-                    make_original_copy(src, orig_dst)
 
             count += 1
             total_src += os.path.getsize(src)

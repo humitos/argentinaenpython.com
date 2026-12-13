@@ -1,9 +1,7 @@
 # Build del sitio con Nikola en Read the Docs.
 #
-# Las fotos de las galerías no están en el repositorio: el build descarga las
-# versiones livianas (WebP) desde el bucket con tools/fetch-galleries.sh. Los
-# originales en alta quedan solo en el bucket y la galería los enlaza
-# (ORIGINALS_URL en web/conf.py). Para actualizar las fotos: tools/publish-photos.sh
+# Las fotos de las galerías se versionan en web/galleries/ ya optimizadas
+# (WebP, 1280px). Se generan desde los originales con tools/optimize_images.py.
 version: 2
 
 build:
@@ -15,7 +13,6 @@ build:
     - imagemagick
   commands:
     - pip install -r requirements.rtd.txt
-    - tools/fetch-galleries.sh
     # Sin -n: el build en paralelo de Nikola 7.8 falla en las galerías
     - cd web && PYTHONUTF8=1 nikola build
     - mkdir -p $READTHEDOCS_OUTPUT

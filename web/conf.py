@@ -1547,14 +1547,7 @@ FILE_METADATA_UNSLUGIFY_TITLES = True
 
 # Put in global_context things you want available on all your templates.
 # It can be anything, data, functions, modules, etc.
-GLOBAL_CONTEXT = {
-    # Fotos originales (en alta) de las galerías. No están en el repositorio
-    # ni en el sitio de Read the Docs: se suben al bucket con
-    # tools/publish-photos.sh y la galería enlaza a
-    # ORIGINALS_URL/galeria/<galería>/<foto>.jpg
-    'ORIGINALS_URL': os.environ.get(
-        'ORIGINALS_URL', 'https://fotos.argentinaenpython.com/originales'),
-}
+GLOBAL_CONTEXT = {}
 
 # Add functions here and they will be called with template
 # GLOBAL_CONTEXT as parameter when the template is about to be

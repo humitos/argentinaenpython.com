@@ -75,7 +75,7 @@ web/.doit.db.dir
 web/django-girls-recursos.zip
 web/files/django-girls/django-girls-recursos.zip
 # Fotos originales de las galerías (backup local, no se publican)
-web/galleries-originales
+web/galleries-originals
 web/@djangogirls
 
 # OSX specific

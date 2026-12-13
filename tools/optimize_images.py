@@ -3,7 +3,7 @@
 Genera las fotos de las galerías que se publican, a partir de los originales.
 
 Los originales (en alta) no se versionan: quedan como backup local en
-``web/galleries-originales/``, que está en el ``.gitignore``. Este script
+``web/galleries-originals/``, que está en el ``.gitignore``. Este script
 genera en ``web/galleries/`` una versión liviana de cada foto en WebP (por
 defecto, máximo 1280px, que es el ``MAX_IMAGE_SIZE`` de Nikola), conservando
 los datos EXIF para que ``GALLERY_SORT_BY_DATE`` siga funcionando. Esas son
@@ -11,7 +11,7 @@ las fotos que se commitean y que Nikola publica.
 
 Uso:
 
-    python3 tools/optimize_images.py web/galleries-originales --web web/galleries
+    python3 tools/optimize_images.py web/galleries-originals --web web/galleries
 
 Los ``index.txt`` de cada galería se versionan aparte en ``web/galleries/``;
 el ``previewimage`` tiene que apuntar al ``.webp``. Los videos y otros

@@ -29,7 +29,9 @@ to make all of you to communicate each other."
 
 A couple of days after this, *Vandy BoBandy* tweeted this and exploded:
 
-.. media:: https://twitter.com/argentinomota/status/917442410568998912
+.. raw:: html
+
+   <a href="https://twitter.com/argentinomota/status/917442410568998912">https://twitter.com/argentinomota/status/917442410568998912</a>
 
 Finally, I asked Ewa (director of operations at PSF) and she gave me
 green light to create this Slack channel under the official PSF
@@ -38,7 +40,12 @@ people interested on make this amazing idea happen to send her the
 list in the next week(s) to open this channel and finally make it
 happen :)
 
-.. media:: https://twitter.com/argenpython/status/918205682926653440
+.. raw:: html
+
+   <blockquote class="twitter-tweet">
+   <p lang="en" dir="ltr">For those who don&#8217;t know, we are collecting emails to open an slack channel inside <a href="https://twitter.com/ThePSF?ref_src=twsrc%5Etfw">@ThePSF</a> to organize PyCon Latam. Want to join&nbsp;us?</p>— Argentina en Python (@argenpython) <a href="https://twitter.com/argenpython/status/918205682926653440?ref_src=twsrc%5Etfw">October 11, 2017</a>
+   </blockquote>
+   <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
            
 I hope you join us (by sending an email to argentinaenpython@gmail.com
 or Twitter Direct Message to @argenpython) and we can work together to

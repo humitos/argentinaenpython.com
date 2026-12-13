@@ -33,7 +33,9 @@ comunicar todas vocês".
 
 Alguns dias depois disso, um twite do *Vandy BoBandy* explodiu:
 
-.. media:: https://twitter.com/argentinomota/status/917442410568998912
+.. raw:: html
+
+   <a href="https://twitter.com/argentinomota/status/917442410568998912">https://twitter.com/argentinomota/status/917442410568998912</a>
 
 Finalmente, perguntei a Ewa (diretor de operações da PSF) e ela me deu
 luz verde para criar o canal no Slack oficial da PSF. Então, neste
@@ -41,7 +43,12 @@ momento eu estou coletando a lista de emails da pessoas interessadas
 nesta incrível ideia na próxima semanas para então conectar todo mundo
 e enfim dar os primeiros passos da PyCon Latam!
 
-.. media:: https://twitter.com/argenpython/status/918206197337149442
+.. raw:: html
+
+   <blockquote class="twitter-tweet">
+   <p lang="pt" dir="ltr">Para aqueles que não sabem estamos juntando e-mails para abrir um canal lento no <a href="https://twitter.com/ThePSF?ref_src=twsrc%5Etfw">@ThePSF</a> para organizar um PyCon Latam. Você quer se juntar? <a href="https://t.co/nNAkI6yxtT">https://t.co/nNAkI6yxtT</a></p>— Argentina en Python (@argenpython) <a href="https://twitter.com/argenpython/status/918206197337149442?ref_src=twsrc%5Etfw">October 11, 2017</a>
+   </blockquote>
+   <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
            
 Espero que você se junte a nós (enviando um e-mail para
 argentinaenpython@gmail.com ou uma mensagem direta no Twitter para

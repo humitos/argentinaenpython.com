@@ -31,6 +31,7 @@ uv instala Pillow (con soporte WebP) automáticamente.
 import argparse
 import os
 import sys
+from concurrent.futures import ProcessPoolExecutor, as_completed
 
 from PIL import Image, ImageOps, features
 
@@ -60,7 +61,17 @@ def make_web_version(src, dst, max_size, quality):
         if im.mode not in ('RGB', 'RGBA'):
             im = im.convert('RGB')
         im.thumbnail((max_size, max_size), Image.LANCZOS)
-        im.save(dst, 'WEBP', quality=quality, method=6, exif=exif.tobytes())
+        # Escribimos a un temporal y lo renombramos, para que una ejecución
+        # cortada a la mitad no deje un .webp roto que después se saltee.
+        tmp = dst + '.tmp'
+        im.save(tmp, 'WEBP', quality=quality, method=6, exif=exif.tobytes())
+        os.replace(tmp, dst)
+
+
+def process(src, dst, max_size, quality):
+    if not is_fresh(src, dst):
+        make_web_version(src, dst, max_size, quality)
+    return os.path.getsize(src), os.path.getsize(dst)
 
 
 def main():
@@ -70,12 +81,14 @@ def main():
     parser.add_argument('--max-size', type=int, default=1280, help='lado mayor de la versión liviana (default: 1280)')
     parser.add_argument('--quality', type=int, default=85,
                         help='calidad WebP (default: 85; Nikola la vuelve a guardar a 80)')
+    parser.add_argument('-j', '--jobs', type=int, default=os.cpu_count(),
+                        help='procesos en paralelo (default: cantidad de CPUs)')
     args = parser.parse_args()
 
     if not features.check('webp'):
         sys.exit('Pillow no tiene soporte WebP.')
 
-    total_src = total_web = count = 0
+    tasks = []
     seen = {}
     for root, _, files in os.walk(args.source):
         for name in sorted(files):
@@ -93,17 +106,25 @@ def main():
 
             web_dir = os.path.join(args.web, rel_dir)
             os.makedirs(web_dir, exist_ok=True)
-            web_dst = os.path.join(web_dir, stem + '.webp')
-            if not is_fresh(src, web_dst):
-                try:
-                    make_web_version(src, web_dst, args.max_size, args.quality)
-                except OSError as exc:
-                    print('ERROR procesando {}: {}'.format(src, exc))
-                    continue
+            tasks.append((src, os.path.join(web_dir, stem + '.webp')))
 
+    total_src = total_web = count = 0
+    with ProcessPoolExecutor(max_workers=args.jobs) as executor:
+        futures = {
+            executor.submit(process, src, dst, args.max_size, args.quality): src
+            for src, dst in tasks
+        }
+        for future in as_completed(futures):
+            try:
+                src_size, web_size = future.result()
+            except Exception as exc:
+                print('ERROR procesando {}: {}'.format(futures[future], exc))
+                continue
             count += 1
-            total_src += os.path.getsize(src)
-            total_web += os.path.getsize(web_dst)
+            total_src += src_size
+            total_web += web_size
+            if count % 100 == 0:
+                print('{}/{} fotos'.format(count, len(tasks)), flush=True)
 
     print('{} fotos'.format(count))
     print('Originales:        {}'.format(human(total_src)))

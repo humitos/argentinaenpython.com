@@ -144,7 +144,7 @@ El pasado 8 de Abril, Johanna organizó en conjunto con Python Bucaramanga  el `
      <div class="row">
        <div class="col-sm-4"> 
          <p class="text-center"><strong>Argentina</strong></p>
-         <img src="https://argentinaenpython.com/galeria/django-girls-mendoza/IMG_20151112_162414.jpg" alt="Image" width="350" height="200">
+         <img src="https://argentinaenpython.com/galeria/django-girls-mendoza/IMG_20151112_162414.webp" alt="Image" width="350" height="200">
          <p><a class="text-center" href="https://argentinaenpython.com/galeria/django-girls-mendoza">Django Girls Mendoza</a></p>
          <p><a class="text-center" href="https://argentinaenpython.com/galeria/django-girls-pyconar-2016/">Django Girls Bahía Blanca</a></p>
          <p><a class="text-center" href="https://argentinaenpython.com/galeria/django-girls-santiago-del-estero/">Django Girls Santiado del Estero</a></p>
@@ -157,21 +157,21 @@ El pasado 8 de Abril, Johanna organizó en conjunto con Python Bucaramanga  el `
        </div>
        <div class="col-sm-4">
          <p class="text-center"><strong>Ecuador</strong></p>
-         <img src="https://argentinaenpython.com/galeria/django-girls-cuenca/2017/IMG_4712.jpg" alt="Image" width="350" height="200">
+         <img src="https://argentinaenpython.com/galeria/django-girls-cuenca/2017/IMG_4712.webp" alt="Image" width="350" height="200">
          <p><a class="text-center" href="https://argentinaenpython.com/galeria/django-girls-cuenca">Django Girls Cuenca 2016</a></p>
          <p><a class="text-center" href="https://argentinaenpython.com/galeria/django-girls-Guayaquil">Django Girls Guayaquil</a></p>
          <p><a class="text-center" href="https://argentinaenpython.com/galeria/django-girls-cuenca">Django Girls Cuenca 2017</a></p>
        </div>
        <div class="col-sm-4"> 
          <p class="text-center"><strong>Perú</strong></p>
-         <img src="https://argentinaenpython.com/galeria/django-girls-lima/DSC_2209_01.jpg" alt="Image" width="350" height="200">
+         <img src="https://argentinaenpython.com/galeria/django-girls-lima/DSC_2209_01.webp" alt="Image" width="350" height="200">
          <p><a class="text-center" href="https://argentinaenpython.com/galeria/django-girls-lima">Django Girls Lima</a></p>
          <p><a class="text-center" href="https://argentinaenpython.com/galeria/django-girls-puni">Django Girls Puno</a></p>
          <p><a class="text-center" href="https://argentinaenpython.com/galeria/django-girls-piura">Django Girls Piura</a></p>
        </div>
        <div class="col-sm-4"> 
          <p class="text-center"><strong>Colombia</strong></p>
-         <img src="https://argentinaenpython.com/galeria/django-girls-bucaramanga/IMG_1603.JPG" alt="Image" width="350" height="200">
+         <img src="https://argentinaenpython.com/galeria/django-girls-bucaramanga/IMG_1603.webp" alt="Image" width="350" height="200">
          <p><a class="text-center" href="https://argentinaenpython.com/galeria/django-girls-bucaramanga">Django Girls Bucaramanga</a></p>
          <p><a class="text-center" href="/django-girls/2017/06/medellin/">Django Girls Medellín - <small>24 Junio, 2017</small></a></p>
          <p><a class="text-center" href="/django-girls/2017/07/Barranquilla/">Django Girls Barranquilla - <small>1 Julio, 2017</small></a></p>

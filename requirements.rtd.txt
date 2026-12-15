@@ -21,7 +21,7 @@ MarkupSafe==2.0.1
 micawber==0.3.3
 natsort==7.1.1
 piexif==1.0.12
-Pillow==9.5.0
+Pillow==13.0.0
 Pygments==2.5.2
 PyRSS2Gen==1.1
 python-dateutil==2.8.2

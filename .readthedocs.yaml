@@ -21,8 +21,8 @@ build:
         # Show the resources of the builder, to tune the parallel build
         - nproc && free -m
         # Parallel build with at most 4 processes: with one process per CPU
-        # (nproc) the build ran out of time or memory without any output
-        - cd web && PYTHONUTF8=1 nikola build -n $(( $(nproc) < 4 ? $(nproc) : 4 ))
+        # (nproc) the build hit the time limit
+        - 'cd web && PYTHONUTF8=1 nikola build -n $(( $(nproc) < 4 ? $(nproc) : 4 ))'
         - mkdir -p $READTHEDOCS_OUTPUT && rm -rf $READTHEDOCS_OUTPUT/html
         - mv web/output $READTHEDOCS_OUTPUT/html
 

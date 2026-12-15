@@ -57,6 +57,8 @@ target/
 web/cache
 web/output
 web/.doit.db
+web/.doit.db-shm
+web/.doit.db-wal
 *~
 *#
 *.#*

@@ -23,8 +23,8 @@
 	  <div class="col-md-4 col-sm-6 col-xs-12" style="min-height: 425px;">
 	    <div class="thumbnail">
 	      <a href="${folder}">
-		% if fpost and getattr(fpost, 'previewimage', None):
-		<img src="${folder}${thumbnail_name(fpost.previewimage)}" loading="lazy" style="width: 340px; height: 255px; object-fit: cover;" alt="${ftitle|h}">
+		% if fpost and fpost.meta('previewimage'):
+		<img src="${folder}${thumbnail_name(fpost.meta('previewimage'))}" loading="lazy" style="width: 340px; height: 255px; object-fit: cover;" alt="${ftitle|h}">
 		% elif galleries_default_thumbnail:
 		<img src="${galleries_default_thumbnail}" alt="${ftitle|h}">
 		% else:
@@ -67,56 +67,36 @@
 ${parent.extra_head()}
 <link rel="alternate" type="application/rss+xml" title="RSS" href="rss.xml">
 <style type="text/css">
-    .image-block {
-        display: inline-block;
+    #gallery_container {
+        position: relative;
     }
-    .flowr_row {
-        width: 100%;
+    .image-block {
+        position: absolute;
     }
     </style>
 </%block>
 
 
 <%block name="extra_js">
-<script src="/assets/js/flowr.plugin.js"></script>
+## Nikola 8 replaced flowr with justified-layout (and colorbox with baguetteBox)
+<script src="/assets/js/justified-layout.min.js"></script>
+<script src="/assets/js/gallery.min.js"></script>
 <script>
-jsonContent = ${photo_array_json};
-$("#gallery_container").flowr({
-        data : jsonContent,
-        // Fixed row height (previously 180*.6), independent of THUMBNAIL_SIZE
-        height : 108,
-        padding: 5,
-        rows: -1,
-        render : function(params) {
-            // Just return a div, string or a dom object, anything works fine
-            img = $("<img />").attr({
-                'src': params.itemData.url_thumb,
-                'loading': 'lazy',
-                'width' : params.width,
-                'height' : params.height
-            }).css('max-width', '100%');
-            link = $( "<a></a>").attr({
-                'href': params.itemData.url,
-                'class': 'image-reference'
-            });
-            div = $("<div />").addClass('image-block').attr({
-                'title': params.itemData.title,
-                'data-toggle': "tooltip",
-            });
-            link.append(img);
-            div.append(link);
-            div.hover(div.tooltip());
-            return div;
-        },
-        itemWidth : function(data) { return data.size.w; },
-        itemHeight : function(data) { return data.size.h; },
-        complete : function(params) {
-            if( jsonContent.length > params.renderedItems ) {
-                nextRenderList = jsonContent.slice( params.renderedItems );
-            }
-        }
-    });
-$("a.image-reference").colorbox({rel:"gal", maxWidth:"100%",maxHeight:"100%",scalePhotos:true});
-$('a.image-reference[href="'+window.location.hash.substring(1,1000)+'"]').click();
+var jsonContent = ${photo_array_json};
+// Row height is thumbnailSize * 0.6: keep the 108px rows of the Nikola 7 site,
+// independent of THUMBNAIL_SIZE
+var thumbnailSize = 180;
+renderGallery(jsonContent, thumbnailSize);
+// Render again only when the width changes: a resize that only changes the
+// height (for example, the address bar of a mobile browser while scrolling)
+// would empty the gallery until the photos load again
+var galleryWidth = document.getElementById('gallery_container').offsetWidth;
+window.addEventListener('resize', function() {
+    var width = document.getElementById('gallery_container').offsetWidth;
+    if (width !== galleryWidth) {
+        galleryWidth = width;
+        renderGallery(jsonContent, thumbnailSize);
+    }
+});
 </script>
 </%block>

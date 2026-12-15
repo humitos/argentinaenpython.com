@@ -3,7 +3,9 @@ Name = nanogallery_directive
 Module = nanogallery_directive
 
 [Nikola]
-MinVersion = 7.6.3
+PluginCategory = CompilerExtension
+compiler = rest
+MinVersion = 8.0.0
 
 [Documentation]
 Author = Manuel Kaufmann

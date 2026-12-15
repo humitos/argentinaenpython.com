@@ -1,5 +1,5 @@
 .. title: Taller Django Girls en Medellín
-.. slug: django-girls/2017/06/medellin 
+.. slug: django-girls/2017/06/medellin
 .. date: 2017-04-24 00:16:45 UTC-05:00
 .. tags: eventos, django girls, django, taller, python, medellín, programación, colombia
 .. category: 

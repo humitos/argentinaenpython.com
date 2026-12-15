@@ -427,7 +427,8 @@ WRITE_TAG_CLOUD = False
 
 # Generate pages for each section. The site must have at least two sections
 # for this option to take effect. It wouldn't build for just one section.
-POSTS_SECTIONS = True
+# Nikola 8 removed sections (they were merged into categories).
+# POSTS_SECTIONS = True
 
 # Setting this to False generates a list page instead of an index. Indexes
 # are the default and will apply GENERATE_ATOM if set.
@@ -1191,8 +1192,7 @@ GALLERIES_USE_THUMBNAIL = True
 # '/url/to/file': show the image in that url
 GALLERIES_DEFAULT_THUMBNAIL = None
 
-# HTML title for /GALLERY_FOLDERS/index.html (translatable)
-GALLERY_INDEX_TITLE = 'Galería'
+# The title of the gallery index (/galeria/) comes from galleries/index.txt.
 
 # What file should be used for directory indexes?
 # Defaults to index.html

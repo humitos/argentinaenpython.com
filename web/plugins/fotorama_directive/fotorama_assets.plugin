@@ -1,0 +1,12 @@
+[Core]
+Name = fotorama_assets
+Module = fotorama_assets
+
+[Nikola]
+PluginCategory = LateTask
+MinVersion = 8.0.0
+
+[Documentation]
+Author = Manuel Kaufmann
+Version = 0.2
+Description = Copy the Fotorama assets to the output folder

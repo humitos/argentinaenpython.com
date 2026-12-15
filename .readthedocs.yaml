@@ -5,15 +5,34 @@
 version: 2
 
 build:
-  os: ubuntu-22.04
+  os: ubuntu-24.04
   tools:
-    # Nikola 7.8 does not work with Python >= 3.10
-    python: "3.8"
+    python: "3.13"
   apt_packages:
     - imagemagick
-  commands:
-    - pip install -r requirements.rtd.txt
-    # No -n: Nikola 7.8's parallel build fails on the galleries
-    - cd web && PYTHONUTF8=1 nikola build
-    - mkdir -p $READTHEDOCS_OUTPUT
-    - mv web/output $READTHEDOCS_OUTPUT/html
+  jobs:
+    pre_build:
+      # Nikola 8 no longer ships bootstrap3 (the parent of the custom theme):
+      # install it from the Nikola themes repository. `nikola theme -i` has no
+      # option to pin a version; as of 2026-12-15 it installs v8/bootstrap3
+      # from getnikola/nikola-themes at commit 69b751f (2026-10-11).
+      - cd web && nikola theme -i bootstrap3
+      # Nikola 8 does not create the gallery output folders before resizing
+      # the photos: some thumbnails fail and fall back to the full size image
+      # (39 in a sequential build). Creating the folders first avoids it.
+      - cd web/galleries && find . -type d -exec mkdir -p ../output/galeria/{} \;
+    build:
+      html:
+        # No parallel build (-n): on RTD it is not reliable, some builds
+        # hung until the time limit and others were cancelled midway.
+        # `timeout` stops it before the RTD time limit, so the log is kept.
+        - cd web && PYTHONUTF8=1 timeout 1080 nikola build
+        - mkdir -p $READTHEDOCS_OUTPUT && rm -rf $READTHEDOCS_OUTPUT/html
+        - mv web/output $READTHEDOCS_OUTPUT/html
+
+python:
+  install:
+    # uv pip install -r requirements.txt
+    - method: uv
+      command: pip
+      requirements: requirements.txt

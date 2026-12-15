@@ -13,7 +13,9 @@ build:
   jobs:
     pre_build:
       # Nikola 8 no longer ships bootstrap3 (the parent of the custom theme):
-      # install it from the Nikola themes repository
+      # install it from the Nikola themes repository. `nikola theme -i` has no
+      # option to pin a version; as of 2026-12-15 it installs v8/bootstrap3
+      # from getnikola/nikola-themes at commit 69b751f (2026-10-11).
       - cd web && nikola theme -i bootstrap3
       # Nikola does not create the gallery output folders before resizing the
       # photos, so in a parallel build some thumbnails fail and fall back to

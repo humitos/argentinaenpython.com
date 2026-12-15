@@ -7,7 +7,6 @@
 .. description: ¡Estamos llegando a Ecuador y necesitamos tu ayuda!
 .. type: text
 .. previewimage: mapa.jpg
-.. template: storycomments.tmpl
 
 Luego de nuestro *excelentísimo* paso por Perú y la cantidad de gente
 maravillosa que conocimos, ¡queremos más! Seguiremos viaje hacia

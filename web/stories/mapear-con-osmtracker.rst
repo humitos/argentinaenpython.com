@@ -6,8 +6,6 @@
 .. link: 
 .. description: Datos abiertos (.gpx) para agregar a OpenStreetMap
 .. type: text
-.. template: storycomments.tmpl
-.. nocomments: False
 
 Desde el inicio del proyecto he estado utilizando `OpenStreetMap
 <http://osm.org>`_ para casi todas las actividades que realizamos. Y

@@ -5,7 +5,6 @@
 .. link: 
 .. description: 
 .. type: text
-.. nocomments: True
 
 This page shows a list of all the economic collaborations we have
 received for this project since it started (in decendent

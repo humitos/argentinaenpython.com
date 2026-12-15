@@ -1,6 +1,5 @@
 ## -*- coding: utf-8 -*-
 <%inherit file="base.tmpl"/>
-<%namespace name="comments" file="comments_helper.tmpl"/>
 <%block name="sourcelink"></%block>
 <%!
     def thumbnail_name(filename):
@@ -61,9 +60,6 @@
     %endfor
 </ul>
 </noscript>
-%endif
-%if site_has_comments and enable_comments:
-${comments.comment_form(None, permalink, title)}
 %endif
 </%block>
 

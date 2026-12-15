@@ -5,7 +5,6 @@
 .. link: 
 .. description: 
 .. type: text
-.. nocomments: True
 
 Como último favor, te pido que me envíes un `email`_ adjuntando el
 comprobante de la transacción para así a futuro recibir comentarios

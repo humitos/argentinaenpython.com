@@ -42,14 +42,12 @@ overridden in each directive. All of them are passed to Fotorama as
 
 from __future__ import division, print_function, unicode_literals
 
-import os
 from collections import OrderedDict
 
 from docutils import nodes
 from docutils.parsers.rst import Directive, directives
 
-from nikola.plugin_categories import LateTask, RestExtension
-from nikola.utils import copy_tree
+from nikola.plugin_categories import RestExtension
 
 try:
     from html import escape
@@ -62,36 +60,21 @@ def flag_to_boolean(value):
     return 'true'
 
 
-class Plugin(RestExtension, LateTask):
+class Plugin(RestExtension):
 
     name = 'fotorama_directive'
 
     def set_site(self, site):
         self.site = site
-        # Nikola calls set_site once per plugin category
-        # (RestExtension and LateTask): add the hooks only once.
-        if not getattr(site, '_fotorama_hooks_added', False):
-            site._fotorama_hooks_added = True
-            site.template_hooks['extra_head'].append(
-                '<link href="/assets/css/fotorama.css" rel="stylesheet" type="text/css">'
-            )
-            site.template_hooks['body_end'].append(
-                '<script src="/assets/js/fotorama.js"></script>'
-            )
+        site.template_hooks['extra_head'].append(
+            '<link href="/assets/css/fotorama.css" rel="stylesheet" type="text/css">'
+        )
+        site.template_hooks['body_end'].append(
+            '<script src="/assets/js/fotorama.js"></script>'
+        )
         Fotorama.site = site
         directives.register_directive('fotorama', Fotorama)
         return super(Plugin, self).set_site(site)
-
-    def gen_tasks(self):
-        kw = {
-            'output_folder': self.site.config['OUTPUT_FOLDER'],
-        }
-
-        # Copy the Fotorama assets (JS, CSS and sprites) to the output
-        asset_folder = os.path.join(os.path.dirname(__file__), 'files')
-        for task in copy_tree(asset_folder, kw['output_folder']):
-            task['basename'] = str(self.name)
-            yield task
 
 
 class Fotorama(Directive):

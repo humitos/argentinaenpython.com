@@ -3,7 +3,9 @@ Name = meta_template
 Module = meta_template
 
 [Nikola]
-MinVersion = 7.7.4
+PluginCategory = CompilerExtension
+compiler = rest
+MinVersion = 8.0.0
 
 [Documentation]
 Author = Manuel Kaufmann

@@ -32,8 +32,7 @@ from collections import OrderedDict
 from docutils import nodes
 from docutils.parsers.rst import Directive, directives
 
-from nikola.plugin_categories import LateTask, RestExtension
-from nikola.utils import copy_tree
+from nikola.plugin_categories import RestExtension
 
 
 def flag_to_boolean(value):
@@ -41,7 +40,7 @@ def flag_to_boolean(value):
     return 'true'
 
 
-class Plugin(RestExtension, LateTask):
+class Plugin(RestExtension):
 
     name = 'nanogallery_directive'
 
@@ -55,17 +54,6 @@ class Plugin(RestExtension, LateTask):
         )
         NanoGallery.site = site
         return super(Plugin, self).set_site(site)
-
-    def gen_tasks(self):
-        kw = {
-            'output_folder': self.site.config['OUTPUT_FOLDER'],
-        }
-
-        # Copy all the assets to the right places
-        asset_folder = os.path.join(os.path.dirname(__file__), 'files')
-        for task in copy_tree(asset_folder, kw['output_folder']):
-            task['basename'] = str(self.name)
-            yield task
 
 
 class NanoGallery(Directive):

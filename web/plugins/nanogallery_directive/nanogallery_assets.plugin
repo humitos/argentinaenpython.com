@@ -1,0 +1,12 @@
+[Core]
+Name = nanogallery_assets
+Module = nanogallery_assets
+
+[Nikola]
+PluginCategory = LateTask
+MinVersion = 8.0.0
+
+[Documentation]
+Author = Manuel Kaufmann
+Version = 0.2
+Description = Copy the nanoGALLERY assets to the output folder

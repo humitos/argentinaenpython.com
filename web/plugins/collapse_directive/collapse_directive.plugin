@@ -3,7 +3,9 @@ Name = collapse_directive
 Module = collapse_directive
 
 [Nikola]
-MinVersion = 7.4.0
+PluginCategory = CompilerExtension
+compiler = rest
+MinVersion = 8.0.0
 
 [Documentation]
 Author = Manuel Kaufmann

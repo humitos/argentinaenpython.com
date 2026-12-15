@@ -6,8 +6,6 @@
 .. link:
 .. description: Material para aprender Python desde lo básico
 .. type: text
-.. nocomments: False
-.. template: storycomments.tmpl
 
 .. Colaboradores en este sitio:
 ..  Agustín Ferrario - https://github.com/py-crash

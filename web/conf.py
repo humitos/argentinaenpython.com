@@ -1166,16 +1166,11 @@ RSS_COPYRIGHT = 'Contents © {date} <a href="mailto:{email}">{author}</a> {licen
 RSS_COPYRIGHT_PLAIN = 'Contents © {date} {author} {license}'
 RSS_COPYRIGHT_FORMATS = CONTENT_FOOTER_FORMATS
 
-# To use comments, you can choose between different third party comment
-# systems.  The following comment systems are supported by Nikola:
-#   disqus, facebook, intensedebate, isso, livefyre, muut
-# You can leave this option blank to disable comments.
-COMMENT_SYSTEM = 'disqus'
-# And you also need to add your COMMENT_SYSTEM_ID which
-# depends on what comment system you use. The default is
-# "nikolademo" which is a test account for Disqus. More information
-# is in the manual.
-COMMENT_SYSTEM_ID = 'argentinaenpython'
+# Comments are disabled. The site used Disqus while it was hosted on S3; it was
+# removed after the migration to Read the Docs.
+# Supported systems: disqus, facebook, intensedebate, isso, livefyre, muut.
+COMMENT_SYSTEM = ''
+COMMENT_SYSTEM_ID = ''
 
 # Create index.html for page folders?
 # WARNING: if a page would conflict with the index file (usually
@@ -1443,22 +1438,6 @@ EXTRA_HEAD_DATA = """
 # in the default template (base.tmpl).
 # (translatable)
 BODY_END = """
-   <!-- Piwik -->
-   <script type="text/javascript">
-      var _paq = _paq || [];
-      _paq.push(['trackPageView']);
-      _paq.push(['enableLinkTracking']);
-      (function() {
-        var u="//elblogdehumitos.com/piwik/";
-        _paq.push(['setTrackerUrl', u+'piwik.php']);
-        _paq.push(['setSiteId', 3]);
-        var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
-        g.type='text/javascript'; g.async=true; g.defer=true; g.src=u+'piwik.js'; s.parentNode.insertBefore(g,s);
-      })();
-   </script>
-   <noscript><p><img src="//elblogdehumitos.com/piwik/piwik.php?idsite=3" style="border:0;" alt="" /></p></noscript>
-   <!-- End Piwik Code -->
-
    <script type="application/javascript">
       // de-obfuscate emails
       window.onload = function() {

@@ -5,7 +5,6 @@
 .. link: 
 .. description: 
 .. type: text
-.. nocomments: True
 
 Esta página lista las colaboraciones económicas que hemos recibido
 para el proyecto desde que ha iniciado (en orden descendente). Además,

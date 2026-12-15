@@ -6,8 +6,6 @@
 .. link: 
 .. description: 
 .. type: text
-.. nocomments: False
-.. template: storycomments.tmpl
 
 .. raw:: html
 

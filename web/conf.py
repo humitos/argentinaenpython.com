@@ -736,8 +736,8 @@ USE_BASE_TAG = True
 REDIRECTIONS = [
     ('donaciones/misiones/index.html', '../arreglo-de-vehiculo/'),
     ('en/donaciones/index.html', '../donations/'),
-    ('en/donaciones/medios/index.html', '../../donations/payment-methods/'),
-    ('en/donaciones/medios/ways/index.html', '../../../donations/payment-methods/'),
+    ('en/donaciones/medios/index.html', '../../donations/'),
+    ('en/donaciones/medios/ways/index.html', '../../../donations/'),
     ('en/donde-esta-humitos/index.html', '../where-is-humitos/'),
     ('en/nuestro-zen/index.html', '../our-zen/'),
     ('en/eventos/index.html', '../events/'),

@@ -12,6 +12,9 @@ build:
     - imagemagick
   jobs:
     pre_build:
+      # Nikola 8 no longer ships bootstrap3 (the parent of the custom theme):
+      # install it from the Nikola themes repository
+      - cd web && nikola theme -i bootstrap3
       # Nikola does not create the gallery output folders before resizing the
       # photos, so in a parallel build some thumbnails fail and fall back to
       # the full size image. Creating the folders first avoids that race.

@@ -22,7 +22,7 @@ micawber==0.3.3
 natsort==7.1.1
 piexif==1.0.12
 Pillow==9.5.0
-Pygments==2.5.2
+Pygments==2.20.0
 PyRSS2Gen==1.1
 python-dateutil==2.8.2
 PyYAML==6.0.1

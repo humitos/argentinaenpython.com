@@ -20,7 +20,7 @@ build:
       html:
         # Parallel build, one process per CPU
         - cd web && PYTHONUTF8=1 nikola build -n $(nproc)
-        - mkdir -p $READTHEDOCS_OUTPUT
+        - mkdir -p $READTHEDOCS_OUTPUT && rm -rf $READTHEDOCS_OUTPUT/html
         - mv web/output $READTHEDOCS_OUTPUT/html
 
 python:

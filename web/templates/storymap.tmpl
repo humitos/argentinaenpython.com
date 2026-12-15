@@ -12,9 +12,9 @@
 
 <%block name="extra_js">
    <%doc>
-   Raíz del sitio ("/" en producción, "/es/<pr>/" en un preview de Read the
-   Docs). Los .js de los mapas arman las URLs de assets/ con esto, porque
-   Nikola no reescribe las rutas "/..." que están dentro de los .js.
+   Site root ("/" in production, "/es/<pr>/" in a Read the Docs preview).
+   The map .js files build the assets/ URLs with it, because Nikola does not
+   rewrite "/..." paths inside .js files.
    </%doc>
    <script>var SITE_ROOT = "${abs_link('/')}";</script>
    <script src="${abs_link('/assets/js/leaflet.js')}"></script>

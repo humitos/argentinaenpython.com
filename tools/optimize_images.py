@@ -4,28 +4,28 @@
 # dependencies = ["pillow>=10"]
 # ///
 """
-Genera las fotos de las galerías que se publican, a partir de los originales.
+Generate the published gallery photos from the originals.
 
-Los originales (en alta) no se versionan: quedan como backup local en
-``web/galleries-originals/``, que está en el ``.gitignore``. Este script
-genera en ``web/galleries/`` una versión liviana de cada foto en WebP (por
-defecto, máximo 1280px, que es el ``MAX_IMAGE_SIZE`` de Nikola), conservando
-los datos EXIF para que ``GALLERY_SORT_BY_DATE`` siga funcionando. Esas son
-las fotos que se commitean y que Nikola publica.
+The (high resolution) originals are not versioned: they are kept as a local
+backup in ``web/galleries-originals/``, which is in ``.gitignore``. This
+script generates a lightweight WebP version of each photo in
+``web/galleries/`` (by default, at most 1280px, which is Nikola's
+``MAX_IMAGE_SIZE``), keeping the EXIF data so ``GALLERY_SORT_BY_DATE`` keeps
+working. Those are the photos that get committed and that Nikola publishes.
 
-Uso:
+Usage:
 
     uv run tools/optimize_images.py web/galleries-originals --web web/galleries
 
-Los ``index.txt`` de cada galería se versionan aparte en ``web/galleries/``;
-el ``previewimage`` tiene que apuntar al ``.webp``. Los videos y otros
-archivos que no son imágenes se ignoran.
+Each gallery's ``index.txt`` is versioned separately in ``web/galleries/``;
+its ``previewimage`` must point to the ``.webp`` file. Videos and other
+non-image files are ignored.
 
-El script es incremental: no vuelve a procesar una foto si el destino es más
-nuevo que el original. Al final imprime cuánto ocupaban los originales y
-cuánto ocupan las versiones livianas.
+The script is incremental: it does not process a photo again if the
+destination is newer than the original. At the end it prints the size of
+the originals and of the lightweight versions.
 
-uv instala Pillow (con soporte WebP) automáticamente.
+uv installs Pillow (with WebP support) automatically.
 """
 
 import argparse
@@ -53,16 +53,16 @@ def is_fresh(src, dst):
 def make_web_version(src, dst, max_size, quality):
     with Image.open(src) as im:
         exif = im.getexif()
-        # Rotamos los pixeles según la orientación EXIF y la reseteamos, para
-        # que ni Nikola ni el navegador la vuelvan a aplicar.
+        # Rotate the pixels according to the EXIF orientation and reset it,
+        # so neither Nikola nor the browser apply it again.
         im = ImageOps.exif_transpose(im)
         if EXIF_ORIENTATION in exif:
             exif[EXIF_ORIENTATION] = 1
         if im.mode not in ('RGB', 'RGBA'):
             im = im.convert('RGB')
         im.thumbnail((max_size, max_size), Image.LANCZOS)
-        # Escribimos a un temporal y lo renombramos, para que una ejecución
-        # cortada a la mitad no deje un .webp roto que después se saltee.
+        # Write to a temporary file and rename it, so an interrupted run does
+        # not leave a broken .webp behind that would be skipped later.
         tmp = dst + '.tmp'
         im.save(tmp, 'WEBP', quality=quality, method=6, exif=exif.tobytes())
         os.replace(tmp, dst)
@@ -76,17 +76,17 @@ def process(src, dst, max_size, quality):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
-    parser.add_argument('source', help='carpeta con una subcarpeta por galería, con los originales')
-    parser.add_argument('--web', required=True, help='destino de las versiones livianas (WebP)')
-    parser.add_argument('--max-size', type=int, default=1280, help='lado mayor de la versión liviana (default: 1280)')
+    parser.add_argument('source', help='folder with one subfolder per gallery, containing the originals')
+    parser.add_argument('--web', required=True, help='destination of the lightweight versions (WebP)')
+    parser.add_argument('--max-size', type=int, default=1280, help='longest side of the lightweight version (default: 1280)')
     parser.add_argument('--quality', type=int, default=85,
-                        help='calidad WebP (default: 85; Nikola la vuelve a guardar a 80)')
+                        help='WebP quality (default: 85; Nikola saves it again at 80)')
     parser.add_argument('-j', '--jobs', type=int, default=os.cpu_count(),
-                        help='procesos en paralelo (default: cantidad de CPUs)')
+                        help='parallel processes (default: number of CPUs)')
     args = parser.parse_args()
 
     if not features.check('webp'):
-        sys.exit('Pillow no tiene soporte WebP.')
+        sys.exit('Pillow has no WebP support.')
 
     tasks = []
     seen = {}
@@ -100,7 +100,7 @@ def main():
 
             key = os.path.join(rel_dir, stem)
             if key in seen:
-                print('AVISO: {} y {} generan el mismo nombre; salteo el segundo'.format(seen[key], src))
+                print('WARNING: {} and {} produce the same name; skipping the second one'.format(seen[key], src))
                 continue
             seen[key] = src
 
@@ -118,17 +118,17 @@ def main():
             try:
                 src_size, web_size = future.result()
             except Exception as exc:
-                print('ERROR procesando {}: {}'.format(futures[future], exc))
+                print('ERROR processing {}: {}'.format(futures[future], exc))
                 continue
             count += 1
             total_src += src_size
             total_web += web_size
             if count % 100 == 0:
-                print('{}/{} fotos'.format(count, len(tasks)), flush=True)
+                print('{}/{} photos'.format(count, len(tasks)), flush=True)
 
-    print('{} fotos'.format(count))
-    print('Originales:        {}'.format(human(total_src)))
-    print('Versiones livianas: {} ({:.0%} del original)'.format(
+    print('{} photos'.format(count))
+    print('Originals:              {}'.format(human(total_src)))
+    print('Lightweight versions:   {} ({:.0%} of the original)'.format(
         human(total_web), total_web / total_src if total_src else 0))
 
 

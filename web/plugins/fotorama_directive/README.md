@@ -1,14 +1,14 @@
-Directive `fotorama` para mostrar un slideshow de imágenes con
-[Fotorama](http://fotorama.io) 4.6.4 (licencia MIT).
+`fotorama` directive to show an image slideshow with
+[Fotorama](http://fotorama.io) 4.6.4 (MIT license).
 
 ```rst
 .. fotorama::
    :loop:
    :autoplay: 5000
 
-   imagen1.png
-   imagen2.png
+   image1.png
+   image2.png
 ```
 
-Las opciones por defecto van en `FOTORAMA_OPTIONS` en `conf.py`. Los archivos
-de Fotorama (`files/assets`) son los del paquete npm `fotorama@4.6.4`.
+Default options go in `FOTORAMA_OPTIONS` in `conf.py`. The Fotorama files
+(`files/assets`) come from the `fotorama@4.6.4` npm package.

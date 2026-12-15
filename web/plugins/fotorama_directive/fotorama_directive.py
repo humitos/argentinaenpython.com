@@ -24,20 +24,20 @@
 # OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 # SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-"""Directive ``fotorama``: muestra una lista de imágenes con Fotorama.
+"""Directive ``fotorama``: show a list of images with Fotorama.
 
-Uso::
+Usage::
 
     .. fotorama::
        :loop:
        :autoplay: 5000
 
-       imagen1.png
-       imagen2.png
+       image1.png
+       image2.png
 
-Las opciones por defecto se toman de ``FOTORAMA_OPTIONS`` en conf.py y se
-pueden pisar en cada directiva. Todas se pasan a Fotorama como atributos
-``data-*`` (ver http://fotorama.io/customize/options/).
+Default options are taken from ``FOTORAMA_OPTIONS`` in conf.py and can be
+overridden in each directive. All of them are passed to Fotorama as
+``data-*`` attributes (see http://fotorama.io/customize/options/).
 """
 
 from __future__ import division, print_function, unicode_literals
@@ -68,8 +68,8 @@ class Plugin(RestExtension, LateTask):
 
     def set_site(self, site):
         self.site = site
-        # Nikola llama a set_site una vez por cada categoría del plugin
-        # (RestExtension y LateTask): agregar los hooks una sola vez.
+        # Nikola calls set_site once per plugin category
+        # (RestExtension and LateTask): add the hooks only once.
         if not getattr(site, '_fotorama_hooks_added', False):
             site._fotorama_hooks_added = True
             site.template_hooks['extra_head'].append(

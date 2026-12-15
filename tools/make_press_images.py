@@ -4,28 +4,28 @@
 # dependencies = ["pillow>=10"]
 # ///
 """
-Genera las imágenes completas (sin recortar) de la página de prensa.
+Generate the full-size (uncropped) images of the press page.
 
-La página de prensa (``web/stories/historia-prensa.rst``) muestra miniaturas
-``<nombre>-340x255.webp`` y promete que quitando el ``-340x255`` del nombre se
-obtiene la imagen completa en su tamaño real. Los originales están en
-``web/originals/historia/prensa/`` (PNG/JPG, ~210MB, no se publican); este
-script genera en ``web/files/historia/prensa/`` una versión liviana de cada uno
-con el mismo tamaño en pixeles:
+The press page (``web/stories/historia-prensa.rst``) shows
+``<name>-340x255.webp`` thumbnails and promises that removing ``-340x255``
+from the name gives the full image at its real size. The originals live in
+``web/originals/historia/prensa/`` (PNG/JPG, ~210MB, not published); this
+script generates a lightweight version of each one in
+``web/files/historia/prensa/``, with the same size in pixels:
 
-- ``<nombre>.webp`` en general;
-- ``<nombre>.jpg`` (y su miniatura ``<nombre>-340x255.jpg``) para las capturas
-  más altas que 16383px, que es el máximo que admite WebP.
+- ``<name>.webp`` in general;
+- ``<name>.jpg`` (and its ``<name>-340x255.jpg`` thumbnail) for screenshots
+  taller than 16383px, which is the maximum WebP supports.
 
-``2018_enero_0.jpg`` se publica como ``2018_enero_0b`` para no pisarse con la
-PNG del mismo nombre (igual que su miniatura).
+``2018_enero_0.jpg`` is published as ``2018_enero_0b`` so it does not clash
+with the PNG of the same name (same for its thumbnail).
 
-Uso:
+Usage:
 
     uv run tools/make_press_images.py
 
-El script es incremental: no vuelve a procesar una imagen si el destino es más
-nuevo que el original.
+The script is incremental: it does not process an image again if the
+destination is newer than the original.
 """
 
 import argparse
@@ -53,7 +53,7 @@ def is_fresh(src, dst):
 
 
 def make_thumbnail(im):
-    # Igual que el ``convert -resize 340x -crop 340x255+0`` original.
+    # Same as the original ``convert -resize 340x -crop 340x255+0``.
     width, height = THUMBNAIL_SIZE
     resized = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
     return resized.crop((0, 0, width, min(height, resized.height)))
@@ -96,10 +96,10 @@ def main():
 
     created = [dst for dst, done in results if done]
     total = sum(os.path.getsize(dst) for dst, _ in results)
-    print('{} imágenes ({} nuevas), {:.1f}MB'.format(len(results), len(created), total / 2**20))
+    print('{} images ({} new), {:.1f}MB'.format(len(results), len(created), total / 2**20))
     for dst, _ in results:
         if dst.endswith('.jpg'):
-            print('  en JPEG por ser más alta que {}px: {}'.format(WEBP_MAX_SIZE, dst))
+            print('  as JPEG because it is taller than {}px: {}'.format(WEBP_MAX_SIZE, dst))
     return 0
 
 

@@ -1,11 +1,11 @@
-# Dependencias para el build en Read the Docs (Python 3.8, ver .readthedocs.yaml).
+# Dependencies for the Read the Docs build (Python 3.8, see .readthedocs.yaml).
 #
-# Son las de requirements.freeze.txt, actualizando solo lo necesario:
-# - Pillow, lxml, PyYAML, MarkupSafe: no tienen wheels para Python 3.8.
-# - docutils, Mako, natsort, Pygments, python-dateutil: las versiones viejas
-#   fallan con "generator raised StopIteration" (PEP 479) en Python >= 3.7.
-# Se saca lo que solo se usa con `nikola auto` (watchdog, ws4py, pyinotify).
-# Nikola 7.8 no funciona con Python >= 3.10 (usa collections.Callable).
+# Same as requirements.freeze.txt, upgrading only what is needed:
+# - Pillow, lxml, PyYAML, MarkupSafe: the old versions have no wheels for Python 3.8.
+# - docutils, Mako, natsort, Pygments, python-dateutil: the old versions
+#   fail with "generator raised StopIteration" (PEP 479) on Python >= 3.7.
+# Packages only used by `nikola auto` are removed (watchdog, ws4py, pyinotify).
+# Nikola 7.8 does not work with Python >= 3.10 (it uses collections.Callable).
 -e git+https://github.com/humitos/nikola@gallery-thumbnails-v7.8.8#egg=Nikola
 blinker==1.4
 cloudpickle==0.2.2

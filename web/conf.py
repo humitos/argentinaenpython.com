@@ -29,15 +29,15 @@ BLOG_TITLE = {
 # This is the main URL for your site. It will be used
 # in a prominent link
 #
-# En Read the Docs se usa la URL canónica del build (por ejemplo la del
-# preview de un PR, que vive bajo /es/<pr>/). Como USE_BASE_TAG está activo,
-# si SITE_URL quedara fijo en producción el preview pediría todos los assets
-# a argentinaenpython.com.
+# On Read the Docs, use the build's canonical URL (for example, a PR
+# preview's, which lives under /es/<pr>/). Since USE_BASE_TAG is enabled,
+# if SITE_URL were fixed to production the preview would request all the
+# assets from argentinaenpython.com.
 SITE_URL = os.environ.get('READTHEDOCS_CANONICAL_URL', 'https://argentinaenpython.com/')
 if not SITE_URL.endswith('/'):
     SITE_URL += '/'
-# Path donde se sirve el sitio ("/" en producción, "/es/<pr>/" en un preview).
-# Sirve para armar links absolutos a mano que funcionen en ambos casos.
+# Path where the site is served ("/" in production, "/es/<pr>/" in a preview).
+# Useful to build absolute links by hand that work in both cases.
 SITE_PATH = urlsplit(SITE_URL).path
 # This is the URL where Nikola's output will be deployed.
 # If not set, defaults to SITE_URL
@@ -349,8 +349,8 @@ LOCALES = {
 # FILES_FOLDERS = {'files': ''}
 # Which means copy 'files' into 'output'
 
-# geodata/ se publica en assets/data/ (lo usan los mapas de "¿Dónde está
-# humitos?" y "Historia / Etapas"). Antes lo hacía geolocation.py con symlinks.
+# geodata/ is published to assets/data/ (used by the "¿Dónde está humitos?"
+# and "Historia / Etapas" maps). geolocation.py used to do this with symlinks.
 FILES_FOLDERS = {'files': '', 'geodata': 'assets/data'}
 
 # One or more folders containing code listings to be processed and published on
@@ -731,8 +731,8 @@ USE_BASE_TAG = True
 # relative URL.
 #
 # If you don't need any of these, just set to []
-# Los destinos son relativos para que funcionen también en los previews de
-# Read the Docs, donde el sitio vive bajo /es/<pr>/.
+# Destinations are relative so they also work on Read the Docs previews,
+# where the site lives under /es/<pr>/.
 REDIRECTIONS = [
     ('donaciones/misiones/index.html', '../arreglo-de-vehiculo/'),
     ('en/donaciones/index.html', '../donations/'),
@@ -753,13 +753,13 @@ REDIRECTIONS = [
     ('django-girls-tutorial-es/index.html', '../django-girls/tutorial/'),
     ('django-girls-tutorial-es_v2/index.html', '../django-girls/tutorial/'),
 
-    # "Medios disponibles" se sacó en 2019 (351aa73), pero seguía en S3 y hay
-    # páginas que la enlazan.
+    # "Medios disponibles" was removed in 2019 (351aa73), but it was still on
+    # S3 and some pages link to it.
     ('donaciones/medios/index.html', '../'),
     ('pt/donaciones/medios/index.html', '../'),
     ('en/donations/payment-methods/index.html', '../'),
 
-    # URLs con un espacio al final que quedaron publicadas en S3.
+    # URLs with a trailing space that were published on S3.
     ('django-girls/2017/04/bucaramanga /index.html', '../bucaramanga/'),
     ('django-girls/2017/06/medellin /index.html', '../medellin/'),
     ('django-girls/2017/07/barranquilla /index.html', '../barranquilla/'),
@@ -929,7 +929,7 @@ GALLERY_FOLDERS = {'galleries': 'galeria'}
 # MAX_IMAGE_SIZE = 1280
 USE_FILENAME_AS_TITLE = False
 # EXTRA_IMAGE_EXTENSIONS = []
-# Las galerías se publican en WebP (ver tools/optimize_images.py)
+# Galleries are published as WebP (see tools/optimize_images.py)
 EXTRA_IMAGE_EXTENSIONS = ['.webp']
 #
 # If set to False, it will sort by filename instead. Defaults to True
@@ -937,9 +937,9 @@ GALLERY_SORT_BY_DATE = True
 
 # If set to True, EXIF data will be copied when an image is thumbnailed or
 # resized.
-# Desactivado: con piexif, copiar el EXIF de las fotos WebP falla y Nikola
-# termina usando la foto entera como thumbnail. El orden por fecha de las
-# galerías se calcula con el EXIF de las fotos fuente, así que no se pierde.
+# Disabled: with piexif, copying the EXIF data of WebP photos fails and Nikola
+# ends up using the full photo as the thumbnail. Galleries are sorted by date
+# using the EXIF data of the source photos, so that is not lost.
 PRESERVE_EXIF_DATA = False
 
 # If you have enabled PRESERVE_EXIF_DATA, this option lets you choose EXIF
@@ -1419,8 +1419,8 @@ GENERATE_RSS = False
 # Extra things you want in the pages HEAD tag. This will be added right
 # before </head>
 # (translatable)
-# Nikola convierte en relativos los links que empiezan con "/", así que no hay
-# que agregarle SITE_PATH (quedaría duplicado en el preview).
+# Nikola makes links starting with "/" relative, so SITE_PATH must not be
+# added here (it would end up duplicated in the preview).
 EXTRA_HEAD_DATA = """
    <link rel="stylesheet" href="/assets/css/font-awesome.min.css">
 """

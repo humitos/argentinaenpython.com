@@ -1,5 +1,5 @@
-// Raíz del sitio, definida en templates/storymap.tmpl (cambia en los
-// previews de Read the Docs, que viven bajo /es/<pr>/).
+// Site root, defined in templates/storymap.tmpl (it changes on
+// Read the Docs previews, which live under /es/<pr>/).
 var siteRoot = window.SITE_ROOT || '/';
 
 var map;

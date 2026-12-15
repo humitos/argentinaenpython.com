@@ -10,13 +10,22 @@ build:
     python: "3.13"
   apt_packages:
     - imagemagick
-  commands:
-    - pip install -r requirements.txt
-    # Nikola does not create the gallery output folders before resizing the
-    # photos, so in a parallel build some thumbnails fail and fall back to the
-    # full size image. Creating the folders first avoids that race.
-    - cd web/galleries && find . -type d -exec mkdir -p ../output/galeria/{} \;
-    # Parallel build, one process per CPU
-    - cd web && PYTHONUTF8=1 nikola build -n $(nproc)
-    - mkdir -p $READTHEDOCS_OUTPUT
-    - mv web/output $READTHEDOCS_OUTPUT/html
+  jobs:
+    pre_build:
+      # Nikola does not create the gallery output folders before resizing the
+      # photos, so in a parallel build some thumbnails fail and fall back to
+      # the full size image. Creating the folders first avoids that race.
+      - cd web/galleries && find . -type d -exec mkdir -p ../output/galeria/{} \;
+    build:
+      html:
+        # Parallel build, one process per CPU
+        - cd web && PYTHONUTF8=1 nikola build -n $(nproc)
+        - mkdir -p $READTHEDOCS_OUTPUT
+        - mv web/output $READTHEDOCS_OUTPUT/html
+
+python:
+  install:
+    # uv pip install -r requirements.txt
+    - method: uv
+      command: pip
+      requirements: requirements.txt

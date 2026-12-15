@@ -20,10 +20,9 @@ build:
       html:
         # Show the resources of the builder, to tune the parallel build
         - nproc && free -m
-        # Parallel build with at most 4 processes: with one process per CPU
-        # (nproc) the build hit the time limit
-        # TEMPORARY: stop before the RTD time limit so the log shows where
-        # the parallel build gets stuck (the last two builds timed out)
+        # Parallel build, one process per CPU (2 on RTD), at most 4.
+        # `timeout` stops it before the RTD time limit: two builds hung
+        # until RTD killed them, and then the log is empty.
         - 'cd web && PYTHONUTF8=1 timeout 1080 nikola build -n $(( $(nproc) < 4 ? $(nproc) : 4 ))'
         - mkdir -p $READTHEDOCS_OUTPUT && rm -rf $READTHEDOCS_OUTPUT/html
         - mv web/output $READTHEDOCS_OUTPUT/html

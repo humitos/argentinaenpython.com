@@ -90,7 +90,7 @@ Año 2018
 .. template:: prensa-image
    :title: Blog PyCon Colombia
    :description: PyCon Colombia 2018 - The Art of Coding
-   :src: 2018_abril_0-340x255.webp
+   :src: 2018_abril_0-340x255.jpg
    :href: https://medium.com/@pyconcolombia/pycon-colombia-2018-864c8dd05283
 
 .. template:: prensa-image
@@ -772,7 +772,7 @@ Año 2015
 .. template:: prensa-image
    :title: Proyectos Beta
    :description: Gran evento: PyDay Asunción 2015
-   :src: 2015_abril_0-340x255.webp
+   :src: 2015_abril_0-340x255.jpg
    :href: http://proyectosbeta.net/2015/04/gran-evento-pydayasuncion-2015/
 
 

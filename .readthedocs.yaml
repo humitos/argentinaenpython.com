@@ -17,6 +17,10 @@ build:
       # option to pin a version; as of 2026-12-15 it installs v8/bootstrap3
       # from getnikola/nikola-themes at commit 69b751f (2026-10-11).
       - cd web && nikola theme -i bootstrap3
+      # Nikola 8 does not create the gallery output folders before resizing
+      # the photos: some thumbnails fail and fall back to the full size image
+      # (39 in a sequential build). Creating the folders first avoids it.
+      - cd web/galleries && find . -type d -exec mkdir -p ../output/galeria/{} \;
     build:
       html:
         # No parallel build (-n): on RTD it is not reliable, some builds

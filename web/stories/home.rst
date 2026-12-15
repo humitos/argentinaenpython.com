@@ -19,9 +19,14 @@
    </style>
 
 
-.. class:: alert alert-success
+..
+   To announce news on the home page, add an alert block here, e.g.:
 
-    **NOVEDADES**: Vamos a estar participando en `PyCon Portugal  <https://www.pycamp.es>`_, el 24 de Septiembre y en `PyCon España  <https://www.pycamp.es>`_ del 30 de Septiembre al 2 de Octubre. Si coincidimos, no dudes en acercarte. Nos encanta conocer y reecontrarnos con las personas.
+   .. class:: alert alert-success
+
+       **NOVEDADES**: ...
+
+   Remove it once the event is over.
 
 
 .. image:: /index/logo.thumbnail.png

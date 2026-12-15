@@ -1155,16 +1155,11 @@ RSS_COPYRIGHT = 'Contents © {date} <a href="mailto:{email}">{author}</a> {licen
 RSS_COPYRIGHT_PLAIN = 'Contents © {date} {author} {license}'
 RSS_COPYRIGHT_FORMATS = CONTENT_FOOTER_FORMATS
 
-# To use comments, you can choose between different third party comment
-# systems.  The following comment systems are supported by Nikola:
-#   disqus, facebook, intensedebate, isso, livefyre, muut
-# You can leave this option blank to disable comments.
-COMMENT_SYSTEM = 'disqus'
-# And you also need to add your COMMENT_SYSTEM_ID which
-# depends on what comment system you use. The default is
-# "nikolademo" which is a test account for Disqus. More information
-# is in the manual.
-COMMENT_SYSTEM_ID = 'argentinaenpython'
+# Comments are disabled. The site used Disqus while it was hosted on S3; it was
+# removed after the migration to Read the Docs.
+# Supported systems: disqus, facebook, intensedebate, isso, livefyre, muut.
+COMMENT_SYSTEM = ''
+COMMENT_SYSTEM_ID = ''
 
 # Create index.html for page folders?
 # WARNING: if a page would conflict with the index file (usually

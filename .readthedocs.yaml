@@ -17,18 +17,12 @@ build:
       # option to pin a version; as of 2026-12-15 it installs v8/bootstrap3
       # from getnikola/nikola-themes at commit 69b751f (2026-10-11).
       - cd web && nikola theme -i bootstrap3
-      # Nikola does not create the gallery output folders before resizing the
-      # photos, so in a parallel build some thumbnails fail and fall back to
-      # the full size image. Creating the folders first avoids that race.
-      - cd web/galleries && find . -type d -exec mkdir -p ../output/galeria/{} \;
     build:
       html:
-        # Show the resources of the builder, to tune the parallel build
-        - nproc && free -m
-        # Parallel build, one process per CPU (2 on RTD), at most 4.
-        # `timeout` stops it before the RTD time limit: two builds hung
-        # until RTD killed them, and then the log is empty.
-        - 'cd web && PYTHONUTF8=1 timeout 1080 nikola build -n $(( $(nproc) < 4 ? $(nproc) : 4 ))'
+        # No parallel build (-n): on RTD it is not reliable, some builds
+        # hung until the time limit and others were cancelled midway.
+        # `timeout` stops it before the RTD time limit, so the log is kept.
+        - cd web && PYTHONUTF8=1 timeout 1080 nikola build
         - mkdir -p $READTHEDOCS_OUTPUT && rm -rf $READTHEDOCS_OUTPUT/html
         - mv web/output $READTHEDOCS_OUTPUT/html
 

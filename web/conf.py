@@ -926,6 +926,9 @@ FILTERS = {
 GALLERY_FOLDERS = {'galleries': 'galeria'}
 # More gallery options:
 # THUMBNAIL_SIZE = 180
+# Thumbnails are shown at 340x255 in the gallery index and in rows ~110px
+# tall (more on HiDPI screens): at 180px they looked pixelated.
+THUMBNAIL_SIZE = 400
 # MAX_IMAGE_SIZE = 1280
 USE_FILENAME_AS_TITLE = False
 # EXTRA_IMAGE_EXTENSIONS = []

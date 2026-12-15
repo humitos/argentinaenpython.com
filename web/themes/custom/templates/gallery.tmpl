@@ -25,7 +25,7 @@
 	    <div class="thumbnail">
 	      <a href="${folder}">
 		% if fpost and getattr(fpost, 'previewimage', None):
-		<img src="${folder}${thumbnail_name(fpost.previewimage)}" loading="lazy" style="width: 340px; height: 255px;" alt="${ftitle|h}">
+		<img src="${folder}${thumbnail_name(fpost.previewimage)}" loading="lazy" style="width: 340px; height: 255px; object-fit: cover;" alt="${ftitle|h}">
 		% elif galleries_default_thumbnail:
 		<img src="${galleries_default_thumbnail}" alt="${ftitle|h}">
 		% else:
@@ -87,7 +87,8 @@ ${parent.extra_head()}
 jsonContent = ${photo_array_json};
 $("#gallery_container").flowr({
         data : jsonContent,
-        height : ${thumbnail_size}*.6,
+        // Fixed row height (previously 180*.6), independent of THUMBNAIL_SIZE
+        height : 108,
         padding: 5,
         rows: -1,
         render : function(params) {

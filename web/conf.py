@@ -926,8 +926,8 @@ FILTERS = {
 GALLERY_FOLDERS = {'galleries': 'galeria'}
 # More gallery options:
 # THUMBNAIL_SIZE = 180
-# Las miniaturas se muestran a 340x255 en el índice de la galería y en filas de
-# ~110px de alto (más en pantallas HiDPI): con 180px se veían pixeladas.
+# Thumbnails are shown at 340x255 in the gallery index and in rows ~110px
+# tall (more on HiDPI screens): at 180px they looked pixelated.
 THUMBNAIL_SIZE = 400
 # MAX_IMAGE_SIZE = 1280
 USE_FILENAME_AS_TITLE = False

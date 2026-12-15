@@ -24,7 +24,6 @@ BLOG_AUTHOR = 'Manuel Kaufmann'  # (translatable)
 BLOG_TITLE = {
     'es': 'Argentina en Python',
     'en': 'Argentina in Python',
-    'pt': 'Argentina em Python',
 }
 # This is the main URL for your site. It will be used
 # in a prominent link
@@ -46,7 +45,6 @@ BLOG_EMAIL = 'argentinaenpython@openmailbox.org'
 BLOG_DESCRIPTION = {
     'es': 'Recorre latinoamerica y el mundo compartiendo conocimiento, Python y su filosofía',
     'en': 'Travel around latinamerica and the world sharing knowledge, Python and its philosophy',
-    'pt': 'Explore a América Latina e o mundo, compartilhando conhecimento, Python e sua filosofia',
 }  # yapf: disable
 
 # Nikola is multilingual!
@@ -118,8 +116,12 @@ TRANSLATIONS = {
     # Example for another language:
     # "es": "./es",
     'en': './en',
-    'pt': './pt',
 }
+
+# Languages that were published before and are not anymore. Their URLs
+# (e.g. /pt/historia/) redirect to the same page in DEFAULT_LANG
+# (see plugins/legacy_language_redirects).
+LEGACY_TRANSLATIONS = ['pt']
 
 # What will translated input files be named like?
 
@@ -756,7 +758,7 @@ REDIRECTIONS = [
     # "Medios disponibles" was removed in 2019 (351aa73), but it was still on
     # S3 and some pages link to it.
     ('donaciones/medios/index.html', '../'),
-    ('pt/donaciones/medios/index.html', '../'),
+    ('pt/donaciones/medios/index.html', '../../../donaciones/'),
     ('en/donations/payment-methods/index.html', '../'),
 
     # URLs with a trailing space that were published on S3.
@@ -772,12 +774,17 @@ REDIRECTIONS = [
     ('en/django-girls/2017/10/cartagena /index.html', '../cartagena/'),
     ('en/django-girls/2018/07/barranquilla /index.html', '../barranquilla/'),
     ('en/django-girls/2018/10/cartagena /index.html', '../cartagena/'),
-    ('pt/django-girls/2017/04/bucaramanga /index.html', '../bucaramanga/'),
-    ('pt/django-girls/2017/06/medellin /index.html', '../medellin/'),
-    ('pt/django-girls/2017/07/barranquilla /index.html', '../barranquilla/'),
-    ('pt/django-girls/2017/10/cartagena /index.html', '../cartagena/'),
-    ('pt/django-girls/2018/07/barranquilla /index.html', '../barranquilla/'),
-    ('pt/django-girls/2018/10/cartagena /index.html', '../cartagena/'),
+    ('pt/django-girls/2017/04/bucaramanga /index.html', '../../../../../django-girls/2017/04/bucaramanga/'),
+    ('pt/django-girls/2017/06/medellin /index.html', '../../../../../django-girls/2017/06/medellin/'),
+    ('pt/django-girls/2017/07/barranquilla /index.html', '../../../../../django-girls/2017/07/barranquilla/'),
+    ('pt/django-girls/2017/10/cartagena /index.html', '../../../../../django-girls/2017/10/cartagena/'),
+    ('pt/django-girls/2018/07/barranquilla /index.html', '../../../../../django-girls/2018/07/barranquilla/'),
+    ('pt/django-girls/2018/10/cartagena /index.html', '../../../../../django-girls/2018/10/cartagena/'),
+
+    # The Portuguese version was removed in 2026. These pages only existed as
+    # static HTML (files/), so they redirect to the English version.
+    ('pt/sponsorship/index.html', '../../en/sponsorship/'),
+    ('pt/taller-de-pilas-engine/index.html', '../../en/taller-de-pilas-engine/'),
 ]  # yapf: disable
 
 # Presets of commands to execute to deploy. Can be anything, for

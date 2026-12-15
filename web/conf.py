@@ -785,6 +785,10 @@ REDIRECTIONS = [
     # static HTML (files/), so they redirect to the English version.
     ('pt/sponsorship/index.html', '../../en/sponsorship/'),
     ('pt/taller-de-pilas-engine/index.html', '../../en/taller-de-pilas-engine/'),
+    # Generated indexes that are not pages (not covered by legacy_language_redirects).
+    ('pt/archive.html', '../archive.html'),
+    ('pt/blog/index.html', '../../blog/'),
+    ('pt/categories/index.html', '../../categories/'),
 ]  # yapf: disable
 
 # Presets of commands to execute to deploy. Can be anything, for

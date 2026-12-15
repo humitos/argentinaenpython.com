@@ -30,7 +30,9 @@ hablar."
 
 Unos días luego de esto, *Vandy BoBandy* tuitió esto y explotó:
 
-.. media:: https://twitter.com/argentinomota/status/917442410568998912
+.. raw:: html
+
+   <a href="https://twitter.com/argentinomota/status/917442410568998912">https://twitter.com/argentinomota/status/917442410568998912</a>
 
 Finalmente, le pregunté a Ewa (directoria de operaciones de la PSF) y
 ella me dió luz verde para crear este canal de Slack dentro del Slack
@@ -39,7 +41,12 @@ de emails de gente interesada en hacer que esta increíble idea sea un
 hecho, para enviársela a ella en las próximas semanas y así abrir este
 canal y finalmente hacer que suceda :)
 
-.. media:: https://twitter.com/argenpython/status/918206016558370818
+.. raw:: html
+
+   <blockquote class="twitter-tweet">
+   <p lang="es" dir="ltr">Para quienes no saben, estamos juntando emails para abrir un canal de slack en <a href="https://twitter.com/ThePSF?ref_src=twsrc%5Etfw">@ThePSF</a> para organizar un PyCon Latam. Querés unirte? <a href="https://t.co/nNAkI6yxtT">https://t.co/nNAkI6yxtT</a></p>— Argentina en Python (@argenpython) <a href="https://twitter.com/argenpython/status/918206016558370818?ref_src=twsrc%5Etfw">October 11, 2017</a>
+   </blockquote>
+   <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
 
 Espero que te unas a nosotros (enviando un email a
 argentinaenpython@gmail.com o un mensaje directo de Twitter a

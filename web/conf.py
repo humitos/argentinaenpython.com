@@ -4,6 +4,7 @@ from __future__ import division, print_function, unicode_literals
 
 import os
 import time
+from urllib.parse import urlsplit
 
 from nikola import filters
 
@@ -27,7 +28,17 @@ BLOG_TITLE = {
 }
 # This is the main URL for your site. It will be used
 # in a prominent link
-SITE_URL = 'https://argentinaenpython.com/'
+#
+# On Read the Docs, use the build's canonical URL (for example, a PR
+# preview's, which lives under /es/<pr>/). Since USE_BASE_TAG is enabled,
+# if SITE_URL were fixed to production the preview would request all the
+# assets from argentinaenpython.com.
+SITE_URL = os.environ.get('READTHEDOCS_CANONICAL_URL', 'https://argentinaenpython.com/')
+if not SITE_URL.endswith('/'):
+    SITE_URL += '/'
+# Path where the site is served ("/" in production, "/es/<pr>/" in a preview).
+# Useful to build absolute links by hand that work in both cases.
+SITE_PATH = urlsplit(SITE_URL).path
 # This is the URL where Nikola's output will be deployed.
 # If not set, defaults to SITE_URL
 # BASE_URL = "http://argentinaenpython.com/"
@@ -337,6 +348,10 @@ LOCALES = {
 # Default is:
 # FILES_FOLDERS = {'files': ''}
 # Which means copy 'files' into 'output'
+
+# geodata/ is published to assets/data/ (used by the "¿Dónde está humitos?"
+# and "Historia / Etapas" maps). geolocation.py used to do this with symlinks.
+FILES_FOLDERS = {'files': '', 'geodata': 'assets/data'}
 
 # One or more folders containing code listings to be processed and published on
 # the site. The format is a dictionary of {source: relative destination}.
@@ -716,25 +731,53 @@ USE_BASE_TAG = True
 # relative URL.
 #
 # If you don't need any of these, just set to []
+# Destinations are relative so they also work on Read the Docs previews,
+# where the site lives under /es/<pr>/.
 REDIRECTIONS = [
-    ('donaciones/misiones/index.html', '/donaciones/arreglo-de-vehiculo/'),
-    ('en/donaciones/index.html', '/en/donations/'),
-    ('en/donaciones/medios/index.html', '/en/donations/payment-methods/'),
-    ('en/donaciones/medios/ways/index.html', '/en/donations/payment-methods/'),
-    ('en/donde-esta-humitos/index.html', '/en/where-is-humitos/'),
-    ('en/nuestro-zen/index.html', '/en/our-zen/'),
-    ('en/eventos/index.html', '/en/events/'),
+    ('donaciones/misiones/index.html', '../arreglo-de-vehiculo/'),
+    ('en/donaciones/index.html', '../donations/'),
+    ('en/donaciones/medios/index.html', '../../donations/'),
+    ('en/donaciones/medios/ways/index.html', '../../../donations/'),
+    ('en/donde-esta-humitos/index.html', '../where-is-humitos/'),
+    ('en/nuestro-zen/index.html', '../our-zen/'),
+    ('en/eventos/index.html', '../events/'),
 
-    ('galeria/track-teen/index.html', '/galeria/track-teen-scipy-la-2015/'),
-    ('workshop-django-girls-cochabamba/index.html', '/django-girls-cochabamba/'),
-    ('django-girls-en-pyconar-2016/index.html', '/django-girls-pyconar-2016/'),
+    ('galeria/track-teen/index.html', '../track-teen-scipy-la-2015/'),
+    ('workshop-django-girls-cochabamba/index.html', '../django-girls-cochabamba/'),
+    ('django-girls-en-pyconar-2016/index.html', '../django-girls-pyconar-2016/'),
 
-    ('django-girls-cuenca/index.html', '/django-girls/2017/03/cuenca/'),
-    ('django-girls/2017/02/cuenca/index.html', '/django-girls/2017/03/cuenca/'),
+    ('django-girls-cuenca/index.html', '../django-girls/2017/03/cuenca/'),
+    ('django-girls/2017/02/cuenca/index.html', '../../03/cuenca/'),
 
-    ('django-girls/index.html', '/django-girls/tutorial/'),
-    ('django-girls-tutorial-es/index.html', '/django-girls/tutorial/'),
-    ('django-girls-tutorial-es_v2/index.html', '/django-girls/tutorial/'),
+    ('django-girls/index.html', 'tutorial/'),
+    ('django-girls-tutorial-es/index.html', '../django-girls/tutorial/'),
+    ('django-girls-tutorial-es_v2/index.html', '../django-girls/tutorial/'),
+
+    # "Medios disponibles" was removed in 2019 (351aa73), but it was still on
+    # S3 and some pages link to it.
+    ('donaciones/medios/index.html', '../'),
+    ('pt/donaciones/medios/index.html', '../'),
+    ('en/donations/payment-methods/index.html', '../'),
+
+    # URLs with a trailing space that were published on S3.
+    ('django-girls/2017/04/bucaramanga /index.html', '../bucaramanga/'),
+    ('django-girls/2017/06/medellin /index.html', '../medellin/'),
+    ('django-girls/2017/07/barranquilla /index.html', '../barranquilla/'),
+    ('django-girls/2017/10/cartagena /index.html', '../cartagena/'),
+    ('django-girls/2018/07/barranquilla /index.html', '../barranquilla/'),
+    ('django-girls/2018/10/cartagena /index.html', '../cartagena/'),
+    ('en/django-girls/2017/04/bucaramanga /index.html', '../bucaramanga/'),
+    ('en/django-girls/2017/06/medellin /index.html', '../medellin/'),
+    ('en/django-girls/2017/07/barranquilla /index.html', '../barranquilla/'),
+    ('en/django-girls/2017/10/cartagena /index.html', '../cartagena/'),
+    ('en/django-girls/2018/07/barranquilla /index.html', '../barranquilla/'),
+    ('en/django-girls/2018/10/cartagena /index.html', '../cartagena/'),
+    ('pt/django-girls/2017/04/bucaramanga /index.html', '../bucaramanga/'),
+    ('pt/django-girls/2017/06/medellin /index.html', '../medellin/'),
+    ('pt/django-girls/2017/07/barranquilla /index.html', '../barranquilla/'),
+    ('pt/django-girls/2017/10/cartagena /index.html', '../cartagena/'),
+    ('pt/django-girls/2018/07/barranquilla /index.html', '../barranquilla/'),
+    ('pt/django-girls/2018/10/cartagena /index.html', '../cartagena/'),
 ]  # yapf: disable
 
 # Presets of commands to execute to deploy. Can be anything, for
@@ -847,19 +890,6 @@ def rpl_email(filename):
         fh.write(content)
 
 
-def resize_historia_prensa_images(filename):
-    abspath = os.path.abspath(filename)
-    # TODO: improve the path check
-    if 'historia/prensa' in abspath:
-        # from doit import tools
-        # tools.set_trace()
-        # TODO: use the OUTPUT variable here
-        _, ext = os.path.splitext(filename)
-        cmd = "convert -resize 340x -crop 340x255+0 '{}' output/historia/prensa/`basename '{}' {}`-340x255{}"
-        cmd = cmd.format(abspath, abspath, ext, ext)
-        os.system(cmd)
-
-
 # from nikola import filters
 FILTERS = {
     '.html': [rpl_email, filters.typogrify],
@@ -869,9 +899,6 @@ FILTERS = {
     #     old_email=BLOG_EMAIL,
     #     new_email=BLOG_EMAIL.replace('@', 'ð').replace('.', 'ø')
     # )],
-    '.png': [resize_historia_prensa_images],
-    '.jpeg': [resize_historia_prensa_images],
-    '.jpg': [resize_historia_prensa_images],
 }
 
 # Expert setting! Create a gzipped copy of each generated file. Cheap server-
@@ -899,16 +926,24 @@ FILTERS = {
 GALLERY_FOLDERS = {'galleries': 'galeria'}
 # More gallery options:
 # THUMBNAIL_SIZE = 180
+# Thumbnails are shown at 340x255 in the gallery index and in rows ~110px
+# tall (more on HiDPI screens): at 180px they looked pixelated.
+THUMBNAIL_SIZE = 400
 # MAX_IMAGE_SIZE = 1280
 USE_FILENAME_AS_TITLE = False
 # EXTRA_IMAGE_EXTENSIONS = []
+# Galleries are published as WebP (see tools/optimize_images.py)
+EXTRA_IMAGE_EXTENSIONS = ['.webp']
 #
 # If set to False, it will sort by filename instead. Defaults to True
 GALLERY_SORT_BY_DATE = True
 
 # If set to True, EXIF data will be copied when an image is thumbnailed or
 # resized.
-PRESERVE_EXIF_DATA = True
+# Disabled: with piexif, copying the EXIF data of WebP photos fails and Nikola
+# ends up using the full photo as the thumbnail. Galleries are sorted by date
+# using the EXIF data of the source photos, so that is not lost.
+PRESERVE_EXIF_DATA = False
 
 # If you have enabled PRESERVE_EXIF_DATA, this option lets you choose EXIF
 # fields you want to keep in images. (See also PRESERVE_EXIF_DATA)
@@ -925,7 +960,7 @@ PRESERVE_EXIF_DATA = True
 # PRESERVE_EXIF_DATA is set to True
 # To preserve ALL EXIF data, set EXIF_WHITELIST to {"*": "*"}
 
-EXIF_WHITELIST = {'*': '*'}
+EXIF_WHITELIST = {}
 
 # Some examples of EXIF_WHITELIST settings:
 
@@ -1387,6 +1422,8 @@ GENERATE_RSS = False
 # Extra things you want in the pages HEAD tag. This will be added right
 # before </head>
 # (translatable)
+# Nikola makes links starting with "/" relative, so SITE_PATH must not be
+# added here (it would end up duplicated in the preview).
 EXTRA_HEAD_DATA = """
    <link rel="stylesheet" href="/assets/css/font-awesome.min.css">
 """

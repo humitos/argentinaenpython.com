@@ -1,0 +1,859 @@
+
+<!DOCTYPE HTML>
+<html lang="" >
+    <head>
+        <meta charset="UTF-8">
+        <meta content="text/html; charset=utf-8" http-equiv="Content-Type">
+        <title>Introducción a la línea de comandos · GitBook</title>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="description" content="">
+        <meta name="generator" content="GitBook 3.2.3">
+        
+        
+        
+    
+    <link rel="stylesheet" href="../gitbook/style.css">
+
+    
+            
+                
+                <link rel="stylesheet" href="../gitbook/gitbook-plugin-richquotes/plugin.css">
+                
+            
+                
+                <link rel="stylesheet" href="../gitbook/gitbook-plugin-codeblock-label/block.css">
+                
+            
+                
+                <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+                
+            
+                
+                <link rel="stylesheet" href="../gitbook/gitbook-plugin-sectionx/sectionx.css">
+                
+            
+                
+                <link rel="stylesheet" href="../gitbook/gitbook-plugin-highlight/website.css">
+                
+            
+                
+                <link rel="stylesheet" href="../gitbook/gitbook-plugin-search/search.css">
+                
+            
+                
+                <link rel="stylesheet" href="../gitbook/gitbook-plugin-fontsettings/website.css">
+                
+            
+        
+
+    
+
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+
+        
+    
+    
+    <meta name="HandheldFriendly" content="true"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="../gitbook/images/apple-touch-icon-precomposed-152.png">
+    <link rel="shortcut icon" href="../gitbook/images/favicon.ico" type="image/x-icon">
+
+    
+    <link rel="next" href="../python_installation/" />
+    
+    
+    <link rel="prev" href="../how_the_internet_works/" />
+    
+
+    </head>
+    <body>
+        
+<div class="book">
+    <div class="book-summary">
+        
+            
+<div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search" />
+</div>
+
+            
+                <nav role="navigation">
+                
+
+
+<ul class="summary">
+    
+    
+
+    
+
+    
+        
+        
+    
+        <li class="chapter " data-level="1.1" data-path="../">
+            
+                <a href="../">
+            
+                    
+                    Introducción
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.2" data-path="../how_the_internet_works/">
+            
+                <a href="../how_the_internet_works/">
+            
+                    
+                    ¿Cómo funciona Internet?
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter active" data-level="1.3" data-path="./">
+            
+                <a href="./">
+            
+                    
+                    Introducción a la línea de comandos
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.4" data-path="../python_installation/">
+            
+                <a href="../python_installation/">
+            
+                    
+                    Instalación de Python
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.5" data-path="../code_editor/">
+            
+                <a href="../code_editor/">
+            
+                    
+                    Editor de código
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.6" data-path="../python_introduction/">
+            
+                <a href="../python_introduction/">
+            
+                    
+                    Introducción a Python
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.7" data-path="../django/">
+            
+                <a href="../django/">
+            
+                    
+                    ¿Qué es Django?
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.8" data-path="../django_installation/">
+            
+                <a href="../django_installation/">
+            
+                    
+                    Instalación de Django
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.9" data-path="../django_start_project/">
+            
+                <a href="../django_start_project/">
+            
+                    
+                    ¡Tu primer proyecto en Django!
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.10" data-path="../django_models/">
+            
+                <a href="../django_models/">
+            
+                    
+                    Modelos en Django
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.11" data-path="../django_admin/">
+            
+                <a href="../django_admin/">
+            
+                    
+                    Administrador de Django
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.12" data-path="../deploy/">
+            
+                <a href="../deploy/">
+            
+                    
+                    ¡Desplegar!
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.13" data-path="../django_urls/">
+            
+                <a href="../django_urls/">
+            
+                    
+                    URLs en Django
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.14" data-path="../django_views/">
+            
+                <a href="../django_views/">
+            
+                    
+                    Vistas de Django - ¡Es hora de crear!
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.15" data-path="../html/">
+            
+                <a href="../html/">
+            
+                    
+                    Introducción a HTML
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.16" data-path="../django_orm/">
+            
+                <a href="../django_orm/">
+            
+                    
+                    ORM de Django (Querysets)
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.17" data-path="../dynamic_data_in_templates/">
+            
+                <a href="../dynamic_data_in_templates/">
+            
+                    
+                    Datos dinámicos en plantillas
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.18" data-path="../django_templates/">
+            
+                <a href="../django_templates/">
+            
+                    
+                    Plantillas de Django
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.19" data-path="../css/">
+            
+                <a href="../css/">
+            
+                    
+                    CSS – Hazlo bonito
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.20" data-path="../template_extending/">
+            
+                <a href="../template_extending/">
+            
+                    
+                    Extender plantillas
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.21" data-path="../extend_your_application/">
+            
+                <a href="../extend_your_application/">
+            
+                    
+                    Extiende tu aplicación
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.22" data-path="../django_forms/">
+            
+                <a href="../django_forms/">
+            
+                    
+                    Formularios en Django
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.23" data-path="../whats_next/">
+            
+                <a href="../whats_next/">
+            
+                    
+                    ¿Qué sigue?
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.24" data-path="../installation/">
+            
+                <a href="../installation/">
+            
+                    
+                    Instalación
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.25" data-path="../chromebook_setup/">
+            
+                <a href="../chromebook_setup/">
+            
+                    
+                    Instalación (chromebook)
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+    
+
+    <li class="divider"></li>
+
+    <li>
+        <a href="https://www.gitbook.com" target="blank" class="gitbook-link">
+            Published with GitBook
+        </a>
+    </li>
+</ul>
+
+
+                </nav>
+            
+        
+    </div>
+
+    <div class="book-body">
+        
+            <div class="body-inner">
+                
+                    
+
+<div class="book-header" role="navigation">
+    
+
+    <!-- Title -->
+    <h1>
+        <i class="fa fa-circle-o-notch fa-spin"></i>
+        <a href=".." >Introducción a la línea de comandos</a>
+    </h1>
+</div>
+
+
+
+
+                    <div class="page-wrapper" tabindex="-1" role="main">
+                        <div class="page-inner">
+                            
+<div id="book-search-results">
+    <div class="search-noresults">
+    
+                                <section class="normal markdown-section">
+                                
+                                <h1 id="introducci&#xF3;n-a-la-interfaz-de-l&#xED;nea-de-comandos">Introducci&#xF3;n a la interfaz de l&#xED;nea de comandos</h1>
+<blockquote>
+<p>Para los lectores en casa: este cap&#xED;tulo est&#xE1; cubierto en el video <a href="https://www.youtube.com/watch?v=jvZLWhkzX-8" target="_blank">Your new friend: Command Line</a> (en Ingl&#xE9;s).</p>
+</blockquote>
+<p>Es emocionante, &#xBF;verdad? Vas a escribir tu primera l&#xED;nea de c&#xF3;digo en pocos minutos :)</p>
+<p><strong>Perm&#xED;tenos presentarte a tu primer nuevo amigo: &#xA1;la l&#xED;nea de comandos!</strong></p>
+<p>Los siguientes pasos te mostrar&#xE1;n c&#xF3;mo usar aquella ventana negra que todos los hackers usan. Puede parecer un poco aterrador al principio pero es solo un mensaje en pantalla que espera a que le des &#xF3;rdenes.</p>
+<blockquote>
+<p><strong>Nota</strong> Ten en cuenta que a lo largo de este libro usamos los t&#xE9;rminos &apos;directorio&apos; y &apos;carpeta&apos; indistintamente pero son la misma cosa.</p>
+</blockquote>
+<h2 id="&#xBF;qu&#xE9;-es-la-l&#xED;nea-de-comandos">&#xBF;Qu&#xE9; es la l&#xED;nea de comandos?</h2>
+<p>La ventana que se llama generalmente la <strong>l&#xED;nea de comandos</strong> o la <strong>interfaz de l&#xED;nea de comandos</strong>, es una aplicaci&#xF3;n basada en texto para ver, manejar y manipular archivos en tu computadora. Al igual que Windows Explorer o Finder en Mac, pero sin la interfaz gr&#xE1;fica. Otros nombres para la l&#xED;nea de comandos son: <em>cmd</em>, <em>CLI</em>, <em>s&#xED;mbolo del sistema</em>, <em>consola</em> o <em>terminal</em>.</p>
+<h2 id="abrir-la-interfaz-de-l&#xED;nea-de-comandos">Abrir la interfaz de l&#xED;nea de comandos</h2>
+<p>Lo primero que debemos hacer para empezar a experimentar con nuestra interfaz de l&#xED;nea de comandos es abrirla.</p>
+<sec data-title="Opening: Windows" data-id="windows_prompt" data-collapse="true"><div class="panel panel-default"><div class="panel-heading"><b>Opening: Windows<a class="pull-right section atTitle btn btn-default" target="windows_prompt"><span class="fa fa-angle-up"></span></a></b></div><div class="panel-collapse in" id="windows_prompt"><div class="panel-body">
+<p>Ir al men&#xFA; Inicio &#x2192; Todos los programas &#x2192; Accesorios &#x2192; Command Prompt</p>
+</div></div></div></sec>
+<sec data-title="Opening: OS X" data-id="OSX_prompt" data-collapse="true"><div class="panel panel-default"><div class="panel-heading"><b>Opening: OS X<a class="pull-right section atTitle btn btn-default" target="OSX_prompt"><span class="fa fa-angle-up"></span></a></b></div><div class="panel-collapse in" id="OSX_prompt"><div class="panel-body">
+<p>Aplicaciones &#x2192; Servicios &#x2192; Terminal</p>
+</div></div></div></sec>
+<sec data-title="Opening: Linux" data-id="linux_prompt" data-collapse="true"><div class="panel panel-default"><div class="panel-heading"><b>Opening: Linux<a class="pull-right section atTitle btn btn-default" target="linux_prompt"><span class="fa fa-angle-up"></span></a></b></div><div class="panel-collapse in" id="linux_prompt"><div class="panel-body">
+<p>Est&#xE1; probablemente en Aplicaciones &#x2192; Accesorios &#x2192; Terminal, pero eso depende de tu distribuci&#xF3;n. Si no lo encuentras, Googlealo :)</p>
+</div></div></div></sec>
+<h2 id="prompt">Prompt</h2>
+<p>Ahora deber&#xED;as ver una ventana blanca o negra que est&#xE1; esperando tus &#xF3;rdenes.</p>
+<sec data-title="Prompt: OS X y Linux" data-id="OSX_Linux_prompt" data-collapse="true"><div class="panel panel-default"><div class="panel-heading"><b>Prompt: OS X y Linux<a class="pull-right section atTitle btn btn-default" target="OSX_Linux_prompt"><span class="fa fa-angle-up"></span></a></b></div><div class="panel-collapse in" id="OSX_Linux_prompt"><div class="panel-body">
+<p>Si est&#xE1;s en Mac o Linux, probablemente ver&#xE1;s <code>$</code>, as&#xED;:</p>
+<p></p><p class="code-label">Terminal</p><p></p>
+<pre><code>$
+</code></pre></div></div></div></sec>
+<sec data-title="Prompt: Windows" data-id="windows_prompt2" data-collapse="true"><div class="panel panel-default"><div class="panel-heading"><b>Prompt: Windows<a class="pull-right section atTitle btn btn-default" target="windows_prompt2"><span class="fa fa-angle-up"></span></a></b></div><div class="panel-collapse in" id="windows_prompt2"><div class="panel-body">
+<p>En Windows, es un signo as&#xED; <code>&gt;</code>, como este:</p>
+<p></p><p class="code-label">Terminal</p><p></p>
+<pre><code>&gt;
+</code></pre></div></div></div></sec>
+<p>Cada comando ser&#xE1; precedido por este signo y un espacio, pero no tienes que escribirlo. Tu computadora lo har&#xE1; por ti :)</p>
+<blockquote>
+<p>S&#xF3;lo una peque&#xF1;a nota: en tu caso puede que haya algo como <code>C:\Users\ola&gt;</code> o <code>Olas-MacBook-Air:~ ola$</code> antes del prompt y eso est&#xE1; perfecto. En este tutorial lo simplificaremos lo m&#xE1;s posible.</p>
+</blockquote>
+<p>La parte hasta e incluyendo el <code>$</code> o el <code>&gt;</code> se llama la <em>l&#xED;nea de comandos</em> o <em>prompt</em>. Est&#xE1; a la espera de que escribas algo ah&#xED;.</p>
+<p>En el tutorial, cuando queremos que escribas un comando, vamos a incluir el <code>$</code> o <code>&gt;</code>, y en algunas ocasiones, algo m&#xE1;s a la izquierda. Puedes ignorar la parte izquierda y solo escribir el comando que comienza despu&#xE9;s del prompt.</p>
+<h2 id="tu-primer-comando-&#xA1;yay">Tu primer comando (&#xA1;YAY!)</h2>
+<p>Vamos a empezar con algo simple. Escribe este comando:</p>
+<sec data-title="Your first command: OS X y Linux" data-id="OSX_Linux_whoami" data-collapse="true"><div class="panel panel-default"><div class="panel-heading"><b>Your first command: OS X y Linux<a class="pull-right section atTitle btn btn-default" target="OSX_Linux_whoami"><span class="fa fa-angle-up"></span></a></b></div><div class="panel-collapse in" id="OSX_Linux_whoami"><div class="panel-body">
+<p></p><p class="code-label">Terminal</p><p></p>
+<pre><code>$ whoami
+</code></pre></div></div></div></sec>
+<sec data-title="Your first command: Windows" data-id="windows_whoami" data-collapse="true"><div class="panel panel-default"><div class="panel-heading"><b>Your first command: Windows<a class="pull-right section atTitle btn btn-default" target="windows_whoami"><span class="fa fa-angle-up"></span></a></b></div><div class="panel-collapse in" id="windows_whoami"><div class="panel-body">
+<p></p><p class="code-label">Terminal</p><p></p>
+<pre><code>&gt; whoami
+</code></pre></div></div></div></sec>
+<p>Y pulsa <code>intro</code>. Este es nuestro resultado:</p>
+<p></p><p class="code-label">Terminal</p><p></p>
+<pre><code>$ whoami
+olasitarska
+</code></pre><p>Como puedes ver, la computadora s&#xF3;lo te present&#xF3; tu nombre de usuario. Bien, &#xBF;eh? :)</p>
+<blockquote>
+<p>Trata de escribir cada comando, no copies y pegues. &#xA1;Te acordar&#xE1;s m&#xE1;s de esta manera!</p>
+</blockquote>
+<h2 id="fundamentos">Fundamentos</h2>
+<p>Cada sistema operativo tiene un conjunto diferente de comandos para la l&#xED;nea de comandos, as&#xED; que aseg&#xFA;rate de seguir las instrucciones para tu sistema operativo. Vamos a intentarlo, &#xBF;de acuerdo?</p>
+<h3 id="directorio-actual">Directorio actual</h3>
+<p>Estar&#xED;a bien saber d&#xF3;nde estamos ahora, &#xBF;verdad? Vamos a ver. Escribe este comando y pulsa <code>intro</code>:</p>
+<sec data-title="Your first command: OS X y Linux" data-id="OSX_Linux_pwd" data-collapse="true"><div class="panel panel-default"><div class="panel-heading"><b>Your first command: OS X y Linux<a class="pull-right section atTitle btn btn-default" target="OSX_Linux_pwd"><span class="fa fa-angle-up"></span></a></b></div><div class="panel-collapse in" id="OSX_Linux_pwd"><div class="panel-body">
+<p></p><p class="code-label">Terminal</p><p></p>
+<pre><code>$ pwd
+/Users/olasitarska
+</code></pre><blockquote>
+<p>Nota: &apos;pwd&apos; significa &apos;print working directory&apos; - en espa&#xF1;ol, &apos;mostrar directorio de trabajo&apos;.</p>
+</blockquote>
+</div></div></div></sec>
+<sec data-title="Current directory: Windows" data-id="windows_cd" data-collapse="true"><div class="panel panel-default"><div class="panel-heading"><b>Current directory: Windows<a class="pull-right section atTitle btn btn-default" target="windows_cd"><span class="fa fa-angle-up"></span></a></b></div><div class="panel-collapse in" id="windows_cd"><div class="panel-body">
+<p></p><p class="code-label">Terminal</p><p></p>
+<pre><code>&gt; cd
+C:\Users\olasitarska
+</code></pre><blockquote>
+<p>Nota: &apos;cd&apos; significa &apos;current directory&apos; - en espa&#xF1;ol, &apos;directorio actual&apos;. En powershell, puedes usar <code>pwd</code> al igual que en Linux o Mac OS X.</p>
+</blockquote>
+</div></div></div></sec>
+<p>Probablemente ver&#xE1;s algo similar en tu m&#xE1;quina. Una vez que abres la l&#xED;nea de comandos generalmente empiezas en el directorio home de tu usuario.</p>
+<hr>
+<h3 id="listar-archivos-y-directorios">Listar archivos y directorios</h3>
+<p>&#xBF;Qu&#xE9; hay aqu&#xED;? Ser&#xED;a bueno saber. Veamos:</p>
+<sec data-title="List files and directories: OS X y Linux" data-id="OSX_Linux_ls" data-collapse="true"><div class="panel panel-default"><div class="panel-heading"><b>List files and directories: OS X y Linux<a class="pull-right section atTitle btn btn-default" target="OSX_Linux_ls"><span class="fa fa-angle-up"></span></a></b></div><div class="panel-collapse in" id="OSX_Linux_ls"><div class="panel-body">
+<p></p><p class="code-label">Terminal</p><p></p>
+<pre><code>$ ls
+Applications
+Desktop
+Downloads
+Music
+...
+</code></pre></div></div></div></sec>
+<sec data-title="List files and directories: Windows" data-id="windows_dir" data-collapse="true"><div class="panel panel-default"><div class="panel-heading"><b>List files and directories: Windows<a class="pull-right section atTitle btn btn-default" target="windows_dir"><span class="fa fa-angle-up"></span></a></b></div><div class="panel-collapse in" id="windows_dir"><div class="panel-body">
+<p></p><p class="code-label">Terminal</p><p></p>
+<pre><code>&gt; dir
+ Directory of C:\Users\olasitarska
+05/08/2014 07:28 PM &lt;DIR&gt;      Applications
+05/08/2014 07:28 PM &lt;DIR&gt;      Desktop
+05/08/2014 07:28 PM &lt;DIR&gt;      Downloads
+05/08/2014 07:28 PM &lt;DIR&gt;      Music
+...
+</code></pre><blockquote>
+<p><strong>Nota</strong>: En powershell puedes usar tambi&#xE9;n <code>ls</code> como en Linux y Mac OS X.
+</p></blockquote></div></div></div></sec><p></p>
+
+<hr>
+<h3 id="cambia-el-directorio-actual">Cambia el directorio actual</h3>
+<p>Ahora, vayamos a nuestro directorio Desktop, el escritorio:</p>
+<sec data-title="Change current directory: OS X y Linux" data-id="OSX_Linux_move_to" data-collapse="true"><div class="panel panel-default"><div class="panel-heading"><b>Change current directory: OS X y Linux<a class="pull-right section atTitle btn btn-default" target="OSX_Linux_move_to"><span class="fa fa-angle-up"></span></a></b></div><div class="panel-collapse in" id="OSX_Linux_move_to"><div class="panel-body">
+<p></p><p class="code-label">Terminal</p><p></p>
+<pre><code>$ cd Desktop
+</code></pre></div></div></div></sec>
+<sec data-title="Change current directory: Windows" data-id="windows_move_to" data-collapse="true"><div class="panel panel-default"><div class="panel-heading"><b>Change current directory: Windows<a class="pull-right section atTitle btn btn-default" target="windows_move_to"><span class="fa fa-angle-up"></span></a></b></div><div class="panel-collapse in" id="windows_move_to"><div class="panel-body">
+<p></p><p class="code-label">Terminal</p><p></p>
+<pre><code>&gt; cd Desktop
+</code></pre></div></div></div></sec>
+<p>Comprueba si realmente ha cambiado:</p>
+<sec data-title="Check if changed: OS X y Linux" data-id="OSX_Linux_pwd2" data-collapse="true"><div class="panel panel-default"><div class="panel-heading"><b>Check if changed: OS X y Linux<a class="pull-right section atTitle btn btn-default" target="OSX_Linux_pwd2"><span class="fa fa-angle-up"></span></a></b></div><div class="panel-collapse in" id="OSX_Linux_pwd2"><div class="panel-body">
+<p></p><p class="code-label">Terminal</p><p></p>
+<pre><code>$ pwd
+/Users/olasitarska/Desktop
+</code></pre></div></div></div></sec>
+<sec data-title="Check if changed: Windows" data-id="windows_cd2" data-collapse="true"><div class="panel panel-default"><div class="panel-heading"><b>Check if changed: Windows<a class="pull-right section atTitle btn btn-default" target="windows_cd2"><span class="fa fa-angle-up"></span></a></b></div><div class="panel-collapse in" id="windows_cd2"><div class="panel-body">
+<p></p><p class="code-label">Terminal</p><p></p>
+<pre><code>&gt; cd
+C:\Users\olasitarska\Desktop
+</code></pre></div></div></div></sec>
+<p>&#xA1;Aqu&#xED; est&#xE1;!</p>
+<blockquote>
+<p>Truco pro: si escribes <code>cd D</code> y luego pulsas <code>tab</code> en el teclado, la l&#xED;nea de comandos autom&#xE1;ticamente completar&#xE1; el resto del nombre para que puedas navegar m&#xE1;s r&#xE1;pido. Si hay m&#xE1;s de una carpeta que empiece con &quot;D&quot;, presiona el bot&#xF3;n <code>tab</code> dos veces para obtener una lista de opciones.</p>
+</blockquote>
+<hr>
+<h3 id="crear-directorio">Crear directorio</h3>
+<p>&#xBF;Qu&#xE9; tal si creamos un directorio de pr&#xE1;ctica en el escritorio? Lo puedes hacer de esta manera:</p>
+<sec data-title="Create directory: OS X y Linux" data-id="OSX_Linux_mkdir" data-collapse="true"><div class="panel panel-default"><div class="panel-heading"><b>Create directory: OS X y Linux<a class="pull-right section atTitle btn btn-default" target="OSX_Linux_mkdir"><span class="fa fa-angle-up"></span></a></b></div><div class="panel-collapse in" id="OSX_Linux_mkdir"><div class="panel-body">
+<p></p><p class="code-label">Terminal</p><p></p>
+<pre><code>$ mkdir practice
+</code></pre></div></div></div></sec>
+<sec data-title="Create directory: Windows" data-id="windows_mkdir" data-collapse="true"><div class="panel panel-default"><div class="panel-heading"><b>Create directory: Windows<a class="pull-right section atTitle btn btn-default" target="windows_mkdir"><span class="fa fa-angle-up"></span></a></b></div><div class="panel-collapse in" id="windows_mkdir"><div class="panel-body">
+<p></p><p class="code-label">Terminal</p><p></p>
+<pre><code>&gt; mkdir practice
+</code></pre></div></div></div></sec>
+<p>Este peque&#xF1;o comando crear&#xE1; una carpeta con el nombre <code>practice</code> en el escritorio. &#xA1;Puedes comprobar si est&#xE1; ah&#xED; mirando en el escritorio o ejecutando el comando <code>ls</code> o <code>dir</code>! Int&#xE9;ntalo :)</p>
+<blockquote>
+<p>Truco pro: Si no quieres escribir una y otra vez los mismos comandos, prueba pulsando la <code>flecha arriba</code> y la <code>flecha abajo</code> de tu teclado para ir pasando por los comandos utilizados recientemente.</p>
+</blockquote>
+<hr>
+<h3 id="&#xA1;ejercicios">&#xA1;Ejercicios!</h3>
+<p>Un peque&#xF1;o reto para ti: en el reci&#xE9;n creado directorio <code>practice</code> crea un directorio llamado <code>test</code>. Utiliza los comandos <code>cd</code> y <code>mkdir</code>.</p>
+<h4 id="soluci&#xF3;n">Soluci&#xF3;n:</h4>
+<sec data-title="Exercise solution: OS X y Linux" data-id="OSX_Linux_test_dir" data-collapse="true"><div class="panel panel-default"><div class="panel-heading"><b>Exercise solution: OS X y Linux<a class="pull-right section atTitle btn btn-default" target="OSX_Linux_test_dir"><span class="fa fa-angle-up"></span></a></b></div><div class="panel-collapse in" id="OSX_Linux_test_dir"><div class="panel-body">
+<p></p><p class="code-label">Terminal</p><p></p>
+<pre><code>$ cd practice
+$ mkdir test
+$ ls
+test
+</code></pre></div></div></div></sec>
+<sec data-title="Exercise solution: Windows" data-id="windows_test_dir" data-collapse="true"><div class="panel panel-default"><div class="panel-heading"><b>Exercise solution: Windows<a class="pull-right section atTitle btn btn-default" target="windows_test_dir"><span class="fa fa-angle-up"></span></a></b></div><div class="panel-collapse in" id="windows_test_dir"><div class="panel-body">
+<p></p><p class="code-label">Terminal</p><p></p>
+<pre><code>&gt; cd practice
+&gt; mkdir test
+&gt; dir
+05/08/2014 07:28 PM &lt;DIR&gt;      test
+</code></pre></div></div></div></sec>
+<p>&#xA1;Felicitaciones! :)</p>
+<hr>
+<h3 id="limpieza">Limpieza</h3>
+<p>No queremos dejar un l&#xED;o, as&#xED; que vamos a eliminar todo lo que hemos hecho hasta este momento.</p>
+<p>En primer lugar, tenemos que volver al escritorio:</p>
+<sec data-title="Clean up: OS X y Linux" data-id="OSX_Linux_back" data-collapse="true"><div class="panel panel-default"><div class="panel-heading"><b>Clean up: OS X y Linux<a class="pull-right section atTitle btn btn-default" target="OSX_Linux_back"><span class="fa fa-angle-up"></span></a></b></div><div class="panel-collapse in" id="OSX_Linux_back"><div class="panel-body">
+<p></p><p class="code-label">Terminal</p><p></p>
+<pre><code>$ cd ..
+</code></pre></div></div></div></sec>
+<sec data-title="Clean up: Windows" data-id="windows_back" data-collapse="true"><div class="panel panel-default"><div class="panel-heading"><b>Clean up: Windows<a class="pull-right section atTitle btn btn-default" target="windows_back"><span class="fa fa-angle-up"></span></a></b></div><div class="panel-collapse in" id="windows_back"><div class="panel-body">
+<p></p><p class="code-label">Terminal</p><p></p>
+<pre><code>&gt; cd ..
+</code></pre></div></div></div></sec>
+<p>Usar <code>..</code> con el comando <code>cd</code> har&#xE1; que cambie el directorio actual al directorio padre (es el que contiene el directorio actual).</p>
+<p>Revisa d&#xF3;nde est&#xE1;s:</p>
+<sec data-title="Check location: OS X y Linux" data-id="OSX_Linux_pwd3" data-collapse="true"><div class="panel panel-default"><div class="panel-heading"><b>Check location: OS X y Linux<a class="pull-right section atTitle btn btn-default" target="OSX_Linux_pwd3"><span class="fa fa-angle-up"></span></a></b></div><div class="panel-collapse in" id="OSX_Linux_pwd3"><div class="panel-body">
+<p></p><p class="code-label">Terminal</p><p></p>
+<pre><code>$ pwd
+/Users/olasitarska/Desktop
+</code></pre></div></div></div></sec>
+<sec data-title="Check location: Windows" data-id="windows_cd3" data-collapse="true"><div class="panel panel-default"><div class="panel-heading"><b>Check location: Windows<a class="pull-right section atTitle btn btn-default" target="windows_cd3"><span class="fa fa-angle-up"></span></a></b></div><div class="panel-collapse in" id="windows_cd3"><div class="panel-body">
+<p></p><p class="code-label">Terminal</p><p></p>
+<pre><code>&gt; cd
+C:\Users\olasitarska\Desktop
+</code></pre></div></div></div></sec>
+<p>Es el momento de eliminar el directorio <code>practice</code>:</p>
+<blockquote>
+<p><strong>Atenci&#xF3;n</strong>: Eliminar archivos utilizando <code>del</code>, <code>rmdir</code> o <code>rm</code> hace que no puedan recuperarse, lo que significa que los <em>archivos borrados desaparecer&#xE1;n para siempre</em>. As&#xED; que ten mucho cuidado con este comando.</p>
+</blockquote>
+<sec data-title="Delete directory: Windows Powershell, OS X y Linux" data-id="OSX_Linux_rm" data-collapse="true"><div class="panel panel-default"><div class="panel-heading"><b>Delete directory: Windows Powershell, OS X y Linux<a class="pull-right section atTitle btn btn-default" target="OSX_Linux_rm"><span class="fa fa-angle-up"></span></a></b></div><div class="panel-collapse in" id="OSX_Linux_rm"><div class="panel-body">
+<p></p><p class="code-label">Terminal</p><p></p>
+<pre><code>$ rm -r practice
+</code></pre></div></div></div></sec>
+<sec data-title="Delete directory: Windows Command Prompt" data-id="windows_rmdir" data-collapse="true"><div class="panel panel-default"><div class="panel-heading"><b>Delete directory: Windows Command Prompt<a class="pull-right section atTitle btn btn-default" target="windows_rmdir"><span class="fa fa-angle-up"></span></a></b></div><div class="panel-collapse in" id="windows_rmdir"><div class="panel-body">
+<p></p><p class="code-label">Terminal</p><p></p>
+<pre><code>&gt; rmdir /S practice
+practice, Are you sure &lt;Y/N&gt;? Y
+</code></pre></div></div></div></sec>
+<p>&#xA1;Hecho! Para asegurarnos de que realmente se ha eliminado, vamos a comprobarlo:</p>
+<sec data-title="Check deletion: OS X y Linux" data-id="OSX_Linux_ls2" data-collapse="true"><div class="panel panel-default"><div class="panel-heading"><b>Check deletion: OS X y Linux<a class="pull-right section atTitle btn btn-default" target="OSX_Linux_ls2"><span class="fa fa-angle-up"></span></a></b></div><div class="panel-collapse in" id="OSX_Linux_ls2"><div class="panel-body">
+<p></p><p class="code-label">Terminal</p><p></p>
+<pre><code>$ ls
+</code></pre></div></div></div></sec>
+<sec data-title="Check deletion: Windows" data-id="windows_dir2" data-collapse="true"><div class="panel panel-default"><div class="panel-heading"><b>Check deletion: Windows<a class="pull-right section atTitle btn btn-default" target="windows_dir2"><span class="fa fa-angle-up"></span></a></b></div><div class="panel-collapse in" id="windows_dir2"><div class="panel-body">
+<p></p><p class="code-label">Terminal</p><p></p>
+<pre><code>&gt; dir
+</code></pre></div></div></div></sec>
+<h3 id="salida">Salida</h3>
+<p>&#xA1;Esto es todo por ahora! Ya puedes cerrar la l&#xED;nea de comandos sin problema. Vamos a hacerlo al estilo hacker, &#xBF;vale?:)</p>
+<sec data-title="Exit: OS X y Linux" data-id="OSX_Linux_exit" data-collapse="true"><div class="panel panel-default"><div class="panel-heading"><b>Exit: OS X y Linux<a class="pull-right section atTitle btn btn-default" target="OSX_Linux_exit"><span class="fa fa-angle-up"></span></a></b></div><div class="panel-collapse in" id="OSX_Linux_exit"><div class="panel-body">
+<p></p><p class="code-label">Terminal</p><p></p>
+<pre><code>$ exit
+</code></pre></div></div></div></sec>
+<sec data-title="Exit: Windows" data-id="windows_exit" data-collapse="true"><div class="panel panel-default"><div class="panel-heading"><b>Exit: Windows<a class="pull-right section atTitle btn btn-default" target="windows_exit"><span class="fa fa-angle-up"></span></a></b></div><div class="panel-collapse in" id="windows_exit"><div class="panel-body">
+<p></p><p class="code-label">Terminal</p><p></p>
+<pre><code>&gt; exit
+</code></pre></div></div></div></sec>
+<p>Genial, &#xBF;no? :)</p>
+<h2 id="resumen">Resumen</h2>
+<p>Aqu&#xED; hay una lista de algunos comandos &#xFA;tiles:</p>
+<table>
+<thead>
+<tr>
+<th>Comando (Windows)</th>
+<th>Comando (Mac OS / Linux)</th>
+<th>Descripci&#xF3;n</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>exit</td>
+<td>exit</td>
+<td>Cierra la ventana</td>
+<td><strong>exit</strong></td>
+</tr>
+<tr>
+<td>cd</td>
+<td>cd</td>
+<td>Cambia el directorio</td>
+<td><strong>cd test</strong></td>
+</tr>
+<tr>
+<td>dir</td>
+<td>ls</td>
+<td>Lista directorios/archivos</td>
+<td><strong>dir</strong></td>
+</tr>
+<tr>
+<td>copy</td>
+<td>cp</td>
+<td>Copia de archivos</td>
+<td><strong>copy c:\test\test.txt c:\windows\test.txt</strong></td>
+</tr>
+<tr>
+<td>move</td>
+<td>mv</td>
+<td>Mueve archivos</td>
+<td><strong>move c:\test\test.txt c:\windows\test.txt</strong></td>
+</tr>
+<tr>
+<td>mkdir</td>
+<td>mkdir</td>
+<td>Crea un nuevo directorio</td>
+<td><strong>mkdir testdirectory</strong></td>
+</tr>
+<tr>
+<td>del</td>
+<td>rm</td>
+<td>Elimina archivos/directorios</td>
+<td><strong>del c:\test\test.txt</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Estos son s&#xF3;lo algunos de los comandos que puedes ejecutar en la l&#xED;nea de comandos pero hoy no vas a utilizar ninguno m&#xE1;s.</p>
+<p>Si tienes curiosidad, <a href="http://ss64.com" target="_blank">ss64.com</a> contiene una referencia completa de comandos para todos los sistemas operativos.</p>
+<h2 id="&#xBF;lista">&#xBF;Lista?</h2>
+<p>&#xA1;Vamos a sumergirnos en Python!</p>
+
+                                
+                                </section>
+                            
+    </div>
+    <div class="search-results">
+        <div class="has-results">
+            
+            <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+            <ul class="search-results-list"></ul>
+            
+        </div>
+        <div class="no-results">
+            
+            <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+            
+        </div>
+    </div>
+</div>
+
+                        </div>
+                    </div>
+                
+            </div>
+
+            
+                
+                <a href="../how_the_internet_works/" class="navigation navigation-prev " aria-label="Previous page: ¿Cómo funciona Internet?">
+                    <i class="fa fa-angle-left"></i>
+                </a>
+                
+                
+                <a href="../python_installation/" class="navigation navigation-next " aria-label="Next page: Instalación de Python">
+                    <i class="fa fa-angle-right"></i>
+                </a>
+                
+            
+        
+    </div>
+
+    <script>
+        var gitbook = gitbook || [];
+        gitbook.push(function() {
+            gitbook.page.hasChanged({"page":{"title":"Introducción a la línea de comandos","level":"1.3","depth":1,"next":{"title":"Instalación de Python","level":"1.4","depth":1,"path":"python_installation/README.md","ref":"python_installation/README.md","articles":[]},"previous":{"title":"¿Cómo funciona Internet?","level":"1.2","depth":1,"path":"how_the_internet_works/README.md","ref":"how_the_internet_works/README.md","articles":[]},"dir":"ltr"},"config":{"gitbook":">=3.2.0","theme":"default","variables":{},"plugins":["heading-anchors@1.0.3","richquotes@0.0.9","github@2.0.0","codeblock-label","sectionx"],"pluginsConfig":{"github":{"url":"https://github.com/humitos/tutorial/"},"codeblock-label":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"richquotes":{"default":false},"sectionx":{"tag":"b"},"heading-anchors":{},"highlight":{},"sharing":{"facebook":true,"twitter":true,"google":false,"weibo":false,"instapaper":false,"vk":false,"all":["facebook","google","twitter","weibo","instapaper"]},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"pdf":{"pageNumbers":true,"fontSize":16,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56}},"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"}},"file":{"path":"intro_to_command_line/README.md","mtime":"2018-03-13T03:00:51.043Z","type":"markdown"},"gitbook":{"version":"3.2.3","time":"2019-12-29T11:44:15.998Z"},"basePath":"..","book":{"language":""}});
+        });
+    </script>
+</div>
+
+        
+    <script src="../gitbook/gitbook.js"></script>
+    <script src="../gitbook/theme.js"></script>
+    
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/1.2.1/anchor.min.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-heading-anchors/anchor-style.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-github/plugin.js"></script>
+        
+    
+        
+        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-sectionx/sectionx.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-search/search-engine.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-search/search.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-lunr/lunr.min.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-lunr/search-lunr.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-sharing/buttons.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-fontsettings/fontsettings.js"></script>
+        
+    
+
+    </body>
+</html>
+

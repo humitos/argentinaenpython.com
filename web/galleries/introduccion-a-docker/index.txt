@@ -1,5 +1,5 @@
 .. title: Introducción a Docker
-.. previewimage: IMG_20171201_205832.jpg
+.. previewimage: IMG_20171201_205832.webp
 .. description: Mini Taller de Docker en la 10ma Meetup de Python Ecuador, Cuenca
 
 :Fecha: 1 y 8 de Diciembre de 2017

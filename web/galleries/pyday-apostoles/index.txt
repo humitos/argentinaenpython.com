@@ -1,5 +1,5 @@
 .. title: PyDay Apóstoles
-.. previewimage: IMG_20150507_085843.jpg
+.. previewimage: IMG_20150507_085843.webp
 .. description: Evento PyDay
 
 :Fecha: 7 de Mayo de 2015

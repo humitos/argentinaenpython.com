@@ -1,0 +1,705 @@
+
+<!DOCTYPE HTML>
+<html lang="" >
+    <head>
+        <meta charset="UTF-8">
+        <meta content="text/html; charset=utf-8" http-equiv="Content-Type">
+        <title>¡Tu primer proyecto en Django! · GitBook</title>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="description" content="">
+        <meta name="generator" content="GitBook 3.2.3">
+        
+        
+        
+    
+    <link rel="stylesheet" href="../gitbook/style.css">
+
+    
+            
+                
+                <link rel="stylesheet" href="../gitbook/gitbook-plugin-richquotes/plugin.css">
+                
+            
+                
+                <link rel="stylesheet" href="../gitbook/gitbook-plugin-codeblock-label/block.css">
+                
+            
+                
+                <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+                
+            
+                
+                <link rel="stylesheet" href="../gitbook/gitbook-plugin-sectionx/sectionx.css">
+                
+            
+                
+                <link rel="stylesheet" href="../gitbook/gitbook-plugin-highlight/website.css">
+                
+            
+                
+                <link rel="stylesheet" href="../gitbook/gitbook-plugin-search/search.css">
+                
+            
+                
+                <link rel="stylesheet" href="../gitbook/gitbook-plugin-fontsettings/website.css">
+                
+            
+        
+
+    
+
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+
+        
+    
+    
+    <meta name="HandheldFriendly" content="true"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="../gitbook/images/apple-touch-icon-precomposed-152.png">
+    <link rel="shortcut icon" href="../gitbook/images/favicon.ico" type="image/x-icon">
+
+    
+    <link rel="next" href="../django_models/" />
+    
+    
+    <link rel="prev" href="../django_installation/" />
+    
+
+    </head>
+    <body>
+        
+<div class="book">
+    <div class="book-summary">
+        
+            
+<div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search" />
+</div>
+
+            
+                <nav role="navigation">
+                
+
+
+<ul class="summary">
+    
+    
+
+    
+
+    
+        
+        
+    
+        <li class="chapter " data-level="1.1" data-path="../">
+            
+                <a href="../">
+            
+                    
+                    Introducción
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.2" data-path="../how_the_internet_works/">
+            
+                <a href="../how_the_internet_works/">
+            
+                    
+                    ¿Cómo funciona Internet?
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.3" data-path="../intro_to_command_line/">
+            
+                <a href="../intro_to_command_line/">
+            
+                    
+                    Introducción a la línea de comandos
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.4" data-path="../python_installation/">
+            
+                <a href="../python_installation/">
+            
+                    
+                    Instalación de Python
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.5" data-path="../code_editor/">
+            
+                <a href="../code_editor/">
+            
+                    
+                    Editor de código
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.6" data-path="../python_introduction/">
+            
+                <a href="../python_introduction/">
+            
+                    
+                    Introducción a Python
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.7" data-path="../django/">
+            
+                <a href="../django/">
+            
+                    
+                    ¿Qué es Django?
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.8" data-path="../django_installation/">
+            
+                <a href="../django_installation/">
+            
+                    
+                    Instalación de Django
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter active" data-level="1.9" data-path="./">
+            
+                <a href="./">
+            
+                    
+                    ¡Tu primer proyecto en Django!
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.10" data-path="../django_models/">
+            
+                <a href="../django_models/">
+            
+                    
+                    Modelos en Django
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.11" data-path="../django_admin/">
+            
+                <a href="../django_admin/">
+            
+                    
+                    Administrador de Django
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.12" data-path="../deploy/">
+            
+                <a href="../deploy/">
+            
+                    
+                    ¡Desplegar!
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.13" data-path="../django_urls/">
+            
+                <a href="../django_urls/">
+            
+                    
+                    URLs en Django
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.14" data-path="../django_views/">
+            
+                <a href="../django_views/">
+            
+                    
+                    Vistas de Django - ¡Es hora de crear!
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.15" data-path="../html/">
+            
+                <a href="../html/">
+            
+                    
+                    Introducción a HTML
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.16" data-path="../django_orm/">
+            
+                <a href="../django_orm/">
+            
+                    
+                    ORM de Django (Querysets)
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.17" data-path="../dynamic_data_in_templates/">
+            
+                <a href="../dynamic_data_in_templates/">
+            
+                    
+                    Datos dinámicos en plantillas
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.18" data-path="../django_templates/">
+            
+                <a href="../django_templates/">
+            
+                    
+                    Plantillas de Django
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.19" data-path="../css/">
+            
+                <a href="../css/">
+            
+                    
+                    CSS – Hazlo bonito
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.20" data-path="../template_extending/">
+            
+                <a href="../template_extending/">
+            
+                    
+                    Extender plantillas
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.21" data-path="../extend_your_application/">
+            
+                <a href="../extend_your_application/">
+            
+                    
+                    Extiende tu aplicación
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.22" data-path="../django_forms/">
+            
+                <a href="../django_forms/">
+            
+                    
+                    Formularios en Django
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.23" data-path="../whats_next/">
+            
+                <a href="../whats_next/">
+            
+                    
+                    ¿Qué sigue?
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.24" data-path="../installation/">
+            
+                <a href="../installation/">
+            
+                    
+                    Instalación
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.25" data-path="../chromebook_setup/">
+            
+                <a href="../chromebook_setup/">
+            
+                    
+                    Instalación (chromebook)
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+    
+
+    <li class="divider"></li>
+
+    <li>
+        <a href="https://www.gitbook.com" target="blank" class="gitbook-link">
+            Published with GitBook
+        </a>
+    </li>
+</ul>
+
+
+                </nav>
+            
+        
+    </div>
+
+    <div class="book-body">
+        
+            <div class="body-inner">
+                
+                    
+
+<div class="book-header" role="navigation">
+    
+
+    <!-- Title -->
+    <h1>
+        <i class="fa fa-circle-o-notch fa-spin"></i>
+        <a href=".." >¡Tu primer proyecto en Django!</a>
+    </h1>
+</div>
+
+
+
+
+                    <div class="page-wrapper" tabindex="-1" role="main">
+                        <div class="page-inner">
+                            
+<div id="book-search-results">
+    <div class="search-noresults">
+    
+                                <section class="normal markdown-section">
+                                
+                                <h1 id="&#xA1;tu-primer-proyecto-en-django">&#xA1;Tu primer proyecto en Django!</h1>
+<blockquote>
+<p>Parte de este cap&#xED;tulo est&#xE1; basado en los tutoriales de Geek Girls Carrots (<a href="http://django.carrots.pl/" target="_blank">http://django.carrots.pl/</a>).</p>
+<p>Parte de este cap&#xED;tulo est&#xE1; basado en el <a href="http://django-marcador.keimlink.de/" target="_blank"> tutorial django-marcador</a> bajo licencia de Creative Commons Attribution-ShareAlike 4.0 internacional. El tutorial de django-marcador tiene derechos de autor de Markus Zapke-G&#xFC;ndemann et al.</p>
+</blockquote>
+<p>&#xA1;Vamos a crear un blog sencillo!</p>
+<p>El primer paso es iniciar un nuevo proyecto de Django. B&#xE1;sicamente, significa que vamos a lanzar unos scripts proporcionados por Django que nos crear&#xE1;n el esqueleto de un proyecto de Django. Son solo un mont&#xF3;n de directorios y archivos que usaremos m&#xE1;s tarde.</p>
+<p>Los nombres de algunos archivos y directorios son muy importantes para Django. No deber&#xED;as renombrar los archivos que estamos a punto de crear. Moverlos a un lugar diferente tampoco es buena idea. Django necesita mantener una cierta estructura para poder encontrar cosas importantes.</p>
+<blockquote>
+<p>Recuerda ejecutar todo en el virtualenv. Si no ves un prefijo <code>(myvenv)</code> en tu consola necesitas activar tu virtualenv. Explicamos c&#xF3;mo hacerlo en el cap&#xED;tulo de <strong>Instalaci&#xF3;n de Django</strong> en la secci&#xF3;n <strong>Trabajar con virtualenv</strong>. Basta con escribir <code>myvenv\Scripts\activate</code> en Windows o <code>source myvenv/bin/activate</code> en Mac OS X o Linux.</p>
+</blockquote>
+<sec data-title="Create project: OS X or Linux" data-id="django_start_project_OSX_Linux" data-collapse="true"><div class="panel panel-default"><div class="panel-heading"><b>Create project: OS X or Linux<a class="pull-right section atTitle btn btn-default" target="django_start_project_OSX_Linux"><span class="fa fa-angle-up"></span></a></b></div><div class="panel-collapse in" id="django_start_project_OSX_Linux"><div class="panel-body">
+<p>En Mac OS X o Linux deber&#xED;as ejecutar el siguiente comando en la consola. <strong>&#xA1;No te olvides de agregar el punto <code>.</code> al final!</strong>:</p>
+<p></p><p class="code-label">Terminal</p><p></p>
+<pre><code>(myvenv) ~/djangogirls$ django-admin startproject mysite .
+</code></pre><blockquote>
+<p>El punto <code>.</code> es crucial porque le dice al script que instale Django en el directorio actual (para el cual el punto <code>.</code> sirve de abreviatura)</p>
+<p><strong>Nota</strong> Cuando escribas los comandos de arriba acu&#xE9;rdate de que s&#xF3;lo tienes que escribir la parte que empieza por <code>django-admin</code>. La parte <code>(myvenv) ~/djangogirls$</code> que mostramos aqu&#xED; es solo un ejemplo del mensaje que aparecer&#xE1; en tu l&#xED;nea de comandos.</p>
+</blockquote>
+</div></div></div></sec>
+<sec data-title="Create project: Windows" data-id="django_start_project_windows" data-collapse="true"><div class="panel panel-default"><div class="panel-heading"><b>Create project: Windows<a class="pull-right section atTitle btn btn-default" target="django_start_project_windows"><span class="fa fa-angle-up"></span></a></b></div><div class="panel-collapse in" id="django_start_project_windows"><div class="panel-body">
+<p>En Windows deber&#xED;as ejecutar el siguiente comando en la consola. <strong>&#xA1;No te olvides de agregar el punto <code>.</code> al final!</strong>:</p>
+<p></p><p class="code-label">Terminal</p><p></p>
+<pre><code>(myvenv) C:\Users\Name\djangogirls&gt; django-admin.exe startproject mysite .
+</code></pre><blockquote>
+<p>El punto <code>.</code> es crucial porque le dice al script que instale Django en el directorio actual (para el cual el punto <code>.</code> sirve de abreviatura)</p>
+<p><strong>Nota</strong> Cuando escribas los comandos de arriba acu&#xE9;rdate de que s&#xF3;lo tienes que escribir la parte que empieza por <code>django-admin</code>. La parte <code>(myvenv) C:\Users\Name\djangogirls&gt;</code> que mostramos aqu&#xED; es solo un ejemplo del mensaje que aparecer&#xE1; en tu l&#xED;nea de comandos.</p>
+</blockquote>
+</div></div></div></sec>
+<p><code>django-admin</code> es un script que crear&#xE1; los archivos y directorios para ti. Ahora deber&#xED;as tener una estructura de directorios parecida a esta:</p>
+<pre><code>djangogirls
+&#x251C;&#x2500;&#x2500;&#x2500;manage.py
+&#x2514;&#x2500;&#x2500;&#x2500;mysite
+        settings.py
+        urls.py
+        wsgi.py
+        __init__.py
+</code></pre><blockquote>
+<p><strong>Nota</strong>: en la estructura de tus directorios tambi&#xE9;n ver&#xE1;s un directorio llamado <code>venv</code> que creamos anteriormente.</p>
+</blockquote>
+<p><code>manage.py</code> es un script que ayuda con la administraci&#xF3;n del sitio. Con &#xE9;l podremos (entre otras cosas) iniciar un servidor web en nuestra computadora sin necesidad de instalar nada m&#xE1;s.</p>
+<p>El archivo <code>settings.py</code> contiene la configuraci&#xF3;n de tu sitio web.</p>
+<p>&#xBF;Recuerdas cuando hablamos de una cartera que deb&#xED;a comprobar d&#xF3;nde entregar una carta? El archivo <code>urls.py</code> contiene una lista de los patrones utilizados por <code>urlresolver</code>.</p>
+<p>Por ahora vamos a ignorar el resto de archivos porque no los vamos a cambiar. &#xA1;S&#xF3;lo acu&#xE9;rdate de no borrarlos accidentalmente!</p>
+<h2 id="cambiar-la-configuraci&#xF3;n">Cambiar la configuraci&#xF3;n</h2>
+<p>Vamos a hacer algunos cambios en <code>mysite/settings.py</code>. Abre el archivo usando el editor de c&#xF3;digo que has instalado anteriormente.</p>
+<blockquote>
+<p><strong>Nota</strong>: ten en cuenta que <code>settings.py</code> es un archivo regular, como cualquier otro. Puedes abrirlo desde el editor de c&#xF3;digo, usando las acciones del men&#xFA; &quot;Archivo -&gt; Abrir&quot;. Esto te deber&#xED;a mostrar una ventana en la que puedes navegar hacia tu archivo <code>settings.py</code> y seleccionarlo. Alternativamente, puedes abrir el archivo navegando a la carpeta de djangogirls en tu escritorio y haciendo bot&#xF3;n derecho en &#xE9;l. Luego, debes seleccionar tu editor de c&#xF3;digo de la lista de opciones. Seleccionar el editor de c&#xF3;digo es importante debido a que puedes tener otros programas instalados que pueden abrir el archivo, pero no te dejar&#xE1;n editarlo.</p>
+</blockquote>
+<p>Ser&#xED;a bueno tener el horario correcto en nuestro sitio web. Ve a la <a href="https://en.wikipedia.org/wiki/List_of_tz_database_time_zones" target="_blank">lista de husos horarios de Wikipedia</a> y copia tu zona horaria (TZ). (por ejemplo, <code>Europe/Berlin</code> )</p>
+<p>En <code>settings.py</code>, encuentra la l&#xED;nea que contiene <code>TIME_ZONE</code> y modif&#xED;cala para elegir tu zona horaria. Por ejemplo:</p>
+<p></p><p class="code-label">mysite/settings.py</p><p></p>
+<pre><code class="lang-python">TIME_ZONE = <span class="hljs-string">&apos;Europe/Berlin&apos;</span>
+</code></pre>
+<p>Un c&#xF3;digo de lenguaje consiste en el lenguaje (por ejemplo <code>en</code> es para ingl&#xE9;s or <code>de</code> para alem&#xE1;n) y en el c&#xF3;digo del pa&#xED;s (por ejemplo, <code>de</code> para alemania o <code>ch</code> para suiza). Querr&#xE1;s agregar esto si quieres que los botones y las notificaciones de Django est&#xE9;n en tu idioma. As&#xED; tendr&#xE1;s el bot&#xF3;n &quot;Cancel&quot; traducido al idioma definido aqu&#xED;. <a href="https://docs.djangoproject.com/en/1.11/ref/settings/#language-code" target="_blank">Django viene con un mont&#xF3;n de traducciones preparadas</a>.</p>
+<p>Cambia el c&#xF3;digo de lenguaje modificando la siguiente l&#xED;nea:</p>
+<p></p><p class="code-label">mysite/settings.py</p><p></p>
+<pre><code class="lang-python">LANGUAGE_CODE = <span class="hljs-string">&apos;de-ch&apos;</span>
+</code></pre>
+<p>Tambi&#xE9;n necesitaremos agregar una ruta para los archivos est&#xE1;ticos (aprenderemos todo sobre los archivos est&#xE1;ticos y CSS m&#xE1;s tarde en este tutorial). Ve hacia abajo hasta el <em>final</em> del archivo, y justo por debajo de la l&#xED;nea de <code>STATIC_URL</code>, agrega una nueva l&#xED;nea con <code>STATIC_ROOT</code>:</p>
+<p></p><p class="code-label">mysite/settings.py</p><p></p>
+<pre><code class="lang-python">STATIC_URL = <span class="hljs-string">&apos;/static/&apos;</span>
+STATIC_ROOT = os.path.join(BASE_DIR, <span class="hljs-string">&apos;static&apos;</span>)
+</code></pre>
+<p>Cuando <code>DEBUG</code> est&#xE1; en <code>True</code> y <code>ALLOWED_HOSTS</code> est&#xE1; vac&#xED;o, el host es validado entre <code>[&apos;localhost&apos;, &apos;127.0.0.1&apos;, &apos;[::1]&apos;]</code>. Esto no coincidir&#xE1; con nuestro nombre de host en PythonAnywhere una vez que despleguemos nuestra aplicaci&#xF3;n, as&#xED; cambi&#xE9;moslo a lo siguiente:</p>
+<p></p><p class="code-label">mysite/settings.py</p><p></p>
+<pre><code class="lang-python">ALLOWED_HOSTS = [<span class="hljs-string">&apos;127.0.0.1&apos;</span>, <span class="hljs-string">&apos;&lt;tu-usuario&gt;.pythonanywhere.com&apos;</span>]
+</code></pre>
+<blockquote>
+<p><strong>Nota</strong>: Si est&#xE1;s utilizando una Chromebook, agrega esta l&#xED;nea al final de tu archivo <code>settings.py</code>:
+<code>MESSAGE_STORAGE = &apos;django.contrib.messages.storage.session.SessionStorage&apos;</code></p>
+<p>Agrega tambi&#xE9;n <code>django-girls-&lt;tu-usuario&gt;.c9users.io</code> a ALLOWED_HOSTS si est&#xE1;s utilizando cloud9</p>
+</blockquote>
+<h2 id="configurar-una-base-de-datos">Configurar una base de datos</h2>
+<p>Hay una gran variedad de opciones de bases de datos para almacenar los datos de tu sitio. Utilizaremos la que viene por defecto, <code>sqlite3</code>.</p>
+<p>Esta ya est&#xE1; configurado en esta parte de tu archivo <code>mysite/settings.py</code>:</p>
+<p></p><p class="code-label">mysite/settings.py</p><p></p>
+<pre><code class="lang-python">DATABASES = {
+    <span class="hljs-string">&apos;default&apos;</span>: {
+        <span class="hljs-string">&apos;ENGINE&apos;</span>: <span class="hljs-string">&apos;django.db.backends.sqlite3&apos;</span>,
+        <span class="hljs-string">&apos;NAME&apos;</span>: os.path.join(BASE_DIR, <span class="hljs-string">&apos;db.sqlite3&apos;</span>),
+    }
+}
+</code></pre>
+<p>Para crear una base de datos para nuestro blog, ejecutemos lo siguiente en la consola: <code>python manage.py migrate</code> (necesitamos estar en el directorio de <code>djangogirls</code> que contiene el archivo <code>manage.py</code>). Si eso va bien, deber&#xED;as ver algo as&#xED;:</p>
+<p></p><p class="code-label">Terminal</p><p></p>
+<pre><code>(myvenv) ~/djangogirls$ python manage.py migrate
+Operations to perform:
+  Apply all migrations: auth, admin, contenttypes, sessions
+Running migrations:
+  Rendering model states... DONE
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying sessions.0001_initial... OK
+</code></pre><p>Y, &#xA1;terminamos! Es hora de iniciar el servidor web y ver si est&#xE1; funcionando nuestro sitio web!</p>
+<h2 id="iniciar-el-servidor-web">Iniciar el servidor web</h2>
+<p>Debes estar en el directorio que contiene el archivo <code>manage.py</code> (en la carpeta <code>djangogirls</code>). En la consola, podemos iniciar el servidor web ejecutando <code>python manage.py runserver</code>:</p>
+<p></p><p class="code-label">Terminal</p><p></p>
+<pre><code>(myvenv) ~/djangogirls$ python manage.py runserver
+</code></pre><p>Si est&#xE1;s en una Chromebook, usa este comando en cambio:</p>
+<p></p><p class="code-label">Cloud 9</p><p></p>
+<pre><code>(myvenv) ~/djangogirls$ python manage.py runserver 0.0.0.0:8080
+</code></pre><p>Si est&#xE1;s en Windows y te falla con un error <code>UnicodeDecodeError</code>, utiliza en su lugar este comando:</p>
+<p></p><p class="code-label">Terminal</p><p></p>
+<pre><code>(myvenv) ~/djangogirls$ python manage.py runserver 0:8000
+</code></pre><p>Ahora todo lo que necesitas hacer es comprobar que tu sitio se est&#xE9; ejecutando. Abre el navegador (Firefox, Chrome, Safari, Internet Explorer o el que utilices) y escribe la direcci&#xF3;n:</p>
+<p></p><p class="code-label">browser</p><p></p>
+<pre><code>http://127.0.0.1:8000/
+</code></pre><p>Si est&#xE1;s en una Chromebook, siempre deber&#xE1;s visituar tu servidor de pruebas accediendo as&#xED;:</p>
+<p></p><p class="code-label">browser</p><p></p>
+<pre><code>https://django-girls-&lt;your cloud9 username&gt;.c9users.io
+</code></pre><p>&#xA1;Felicitaciones! &#xA1;Has creado tu primer sitio web y lo has iniciado usando un servidor web! &#xBF;No es genial?</p>
+<p><img src="images/it_worked2.png" alt="It worked!"></p>
+<p>Mientras el servidor web est&#xE9; corriendo, no ver&#xE1;s un nuevo prompt en la l&#xED;nea de comandos para ingresar m&#xE1;s comandos. La terminal aceptar&#xE1; nuevo texto ingresado pero no ejecutar&#xE1; los comandos. Esto es porque el servidor web se ejecuta constantemente para escuchar nuevas las nuevas peticiones que ingresen.</p>
+<blockquote>
+<p>Hemos visto como funcionan los servidor web en el cap&#xED;tulo <b>&#xBF;C&#xF3;mo funciona internet?</b></p>
+</blockquote>
+<p>Para escribir m&#xE1;s comandos mientras el servidor web est&#xE1; funcionando, abre una nueva consola y activa el virtualenv. Para parar el servidor web, pasa a la ventana donde se est&#xE9; ejecutando y pulsa Ctrl+C, las teclas Control y C a la vez (en Windows puede que tengas que pulsar Ctrl+Pausa).</p>
+<p>&#xBF;Preparada para el pr&#xF3;ximo paso? &#xA1;Es momento de crear algo de contenido!</p>
+
+                                
+                                </section>
+                            
+    </div>
+    <div class="search-results">
+        <div class="has-results">
+            
+            <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+            <ul class="search-results-list"></ul>
+            
+        </div>
+        <div class="no-results">
+            
+            <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+            
+        </div>
+    </div>
+</div>
+
+                        </div>
+                    </div>
+                
+            </div>
+
+            
+                
+                <a href="../django_installation/" class="navigation navigation-prev " aria-label="Previous page: Instalación de Django">
+                    <i class="fa fa-angle-left"></i>
+                </a>
+                
+                
+                <a href="../django_models/" class="navigation navigation-next " aria-label="Next page: Modelos en Django">
+                    <i class="fa fa-angle-right"></i>
+                </a>
+                
+            
+        
+    </div>
+
+    <script>
+        var gitbook = gitbook || [];
+        gitbook.push(function() {
+            gitbook.page.hasChanged({"page":{"title":"¡Tu primer proyecto en Django!","level":"1.9","depth":1,"next":{"title":"Modelos en Django","level":"1.10","depth":1,"path":"django_models/README.md","ref":"django_models/README.md","articles":[]},"previous":{"title":"Instalación de Django","level":"1.8","depth":1,"path":"django_installation/README.md","ref":"django_installation/README.md","articles":[]},"dir":"ltr"},"config":{"gitbook":">=3.2.0","theme":"default","variables":{},"plugins":["heading-anchors@1.0.3","richquotes@0.0.9","github@2.0.0","codeblock-label","sectionx"],"pluginsConfig":{"github":{"url":"https://github.com/humitos/tutorial/"},"codeblock-label":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"richquotes":{"default":false},"sectionx":{"tag":"b"},"heading-anchors":{},"highlight":{},"sharing":{"facebook":true,"twitter":true,"google":false,"weibo":false,"instapaper":false,"vk":false,"all":["facebook","google","twitter","weibo","instapaper"]},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"pdf":{"pageNumbers":true,"fontSize":16,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56}},"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"}},"file":{"path":"django_start_project/README.md","mtime":"2018-03-13T03:00:51.042Z","type":"markdown"},"gitbook":{"version":"3.2.3","time":"2019-12-29T11:44:15.998Z"},"basePath":"..","book":{"language":""}});
+        });
+    </script>
+</div>
+
+        
+    <script src="../gitbook/gitbook.js"></script>
+    <script src="../gitbook/theme.js"></script>
+    
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/1.2.1/anchor.min.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-heading-anchors/anchor-style.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-github/plugin.js"></script>
+        
+    
+        
+        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-sectionx/sectionx.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-search/search-engine.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-search/search.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-lunr/lunr.min.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-lunr/search-lunr.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-sharing/buttons.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-fontsettings/fontsettings.js"></script>
+        
+    
+
+    </body>
+</html>
+

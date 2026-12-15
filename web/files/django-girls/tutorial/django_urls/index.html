@@ -1,0 +1,660 @@
+
+<!DOCTYPE HTML>
+<html lang="" >
+    <head>
+        <meta charset="UTF-8">
+        <meta content="text/html; charset=utf-8" http-equiv="Content-Type">
+        <title>URLs en Django · GitBook</title>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="description" content="">
+        <meta name="generator" content="GitBook 3.2.3">
+        
+        
+        
+    
+    <link rel="stylesheet" href="../gitbook/style.css">
+
+    
+            
+                
+                <link rel="stylesheet" href="../gitbook/gitbook-plugin-richquotes/plugin.css">
+                
+            
+                
+                <link rel="stylesheet" href="../gitbook/gitbook-plugin-codeblock-label/block.css">
+                
+            
+                
+                <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+                
+            
+                
+                <link rel="stylesheet" href="../gitbook/gitbook-plugin-sectionx/sectionx.css">
+                
+            
+                
+                <link rel="stylesheet" href="../gitbook/gitbook-plugin-highlight/website.css">
+                
+            
+                
+                <link rel="stylesheet" href="../gitbook/gitbook-plugin-search/search.css">
+                
+            
+                
+                <link rel="stylesheet" href="../gitbook/gitbook-plugin-fontsettings/website.css">
+                
+            
+        
+
+    
+
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+
+        
+    
+    
+    <meta name="HandheldFriendly" content="true"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="../gitbook/images/apple-touch-icon-precomposed-152.png">
+    <link rel="shortcut icon" href="../gitbook/images/favicon.ico" type="image/x-icon">
+
+    
+    <link rel="next" href="../django_views/" />
+    
+    
+    <link rel="prev" href="../deploy/" />
+    
+
+    </head>
+    <body>
+        
+<div class="book">
+    <div class="book-summary">
+        
+            
+<div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search" />
+</div>
+
+            
+                <nav role="navigation">
+                
+
+
+<ul class="summary">
+    
+    
+
+    
+
+    
+        
+        
+    
+        <li class="chapter " data-level="1.1" data-path="../">
+            
+                <a href="../">
+            
+                    
+                    Introducción
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.2" data-path="../how_the_internet_works/">
+            
+                <a href="../how_the_internet_works/">
+            
+                    
+                    ¿Cómo funciona Internet?
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.3" data-path="../intro_to_command_line/">
+            
+                <a href="../intro_to_command_line/">
+            
+                    
+                    Introducción a la línea de comandos
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.4" data-path="../python_installation/">
+            
+                <a href="../python_installation/">
+            
+                    
+                    Instalación de Python
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.5" data-path="../code_editor/">
+            
+                <a href="../code_editor/">
+            
+                    
+                    Editor de código
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.6" data-path="../python_introduction/">
+            
+                <a href="../python_introduction/">
+            
+                    
+                    Introducción a Python
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.7" data-path="../django/">
+            
+                <a href="../django/">
+            
+                    
+                    ¿Qué es Django?
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.8" data-path="../django_installation/">
+            
+                <a href="../django_installation/">
+            
+                    
+                    Instalación de Django
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.9" data-path="../django_start_project/">
+            
+                <a href="../django_start_project/">
+            
+                    
+                    ¡Tu primer proyecto en Django!
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.10" data-path="../django_models/">
+            
+                <a href="../django_models/">
+            
+                    
+                    Modelos en Django
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.11" data-path="../django_admin/">
+            
+                <a href="../django_admin/">
+            
+                    
+                    Administrador de Django
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.12" data-path="../deploy/">
+            
+                <a href="../deploy/">
+            
+                    
+                    ¡Desplegar!
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter active" data-level="1.13" data-path="./">
+            
+                <a href="./">
+            
+                    
+                    URLs en Django
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.14" data-path="../django_views/">
+            
+                <a href="../django_views/">
+            
+                    
+                    Vistas de Django - ¡Es hora de crear!
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.15" data-path="../html/">
+            
+                <a href="../html/">
+            
+                    
+                    Introducción a HTML
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.16" data-path="../django_orm/">
+            
+                <a href="../django_orm/">
+            
+                    
+                    ORM de Django (Querysets)
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.17" data-path="../dynamic_data_in_templates/">
+            
+                <a href="../dynamic_data_in_templates/">
+            
+                    
+                    Datos dinámicos en plantillas
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.18" data-path="../django_templates/">
+            
+                <a href="../django_templates/">
+            
+                    
+                    Plantillas de Django
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.19" data-path="../css/">
+            
+                <a href="../css/">
+            
+                    
+                    CSS – Hazlo bonito
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.20" data-path="../template_extending/">
+            
+                <a href="../template_extending/">
+            
+                    
+                    Extender plantillas
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.21" data-path="../extend_your_application/">
+            
+                <a href="../extend_your_application/">
+            
+                    
+                    Extiende tu aplicación
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.22" data-path="../django_forms/">
+            
+                <a href="../django_forms/">
+            
+                    
+                    Formularios en Django
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.23" data-path="../whats_next/">
+            
+                <a href="../whats_next/">
+            
+                    
+                    ¿Qué sigue?
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.24" data-path="../installation/">
+            
+                <a href="../installation/">
+            
+                    
+                    Instalación
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.25" data-path="../chromebook_setup/">
+            
+                <a href="../chromebook_setup/">
+            
+                    
+                    Instalación (chromebook)
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+    
+
+    <li class="divider"></li>
+
+    <li>
+        <a href="https://www.gitbook.com" target="blank" class="gitbook-link">
+            Published with GitBook
+        </a>
+    </li>
+</ul>
+
+
+                </nav>
+            
+        
+    </div>
+
+    <div class="book-body">
+        
+            <div class="body-inner">
+                
+                    
+
+<div class="book-header" role="navigation">
+    
+
+    <!-- Title -->
+    <h1>
+        <i class="fa fa-circle-o-notch fa-spin"></i>
+        <a href=".." >URLs en Django</a>
+    </h1>
+</div>
+
+
+
+
+                    <div class="page-wrapper" tabindex="-1" role="main">
+                        <div class="page-inner">
+                            
+<div id="book-search-results">
+    <div class="search-noresults">
+    
+                                <section class="normal markdown-section">
+                                
+                                <h1 id="urls-en-django">URLs en Django</h1>
+<p>Estamos a punto de construir nuestra primera p&#xE1;gina web: &#xA1;una p&#xE1;gina de inicio para el blog! Pero primero, vamos a aprender un poco acerca de las urls de Django.</p>
+<h2 id="&#xBF;qu&#xE9;-es-una-url">&#xBF;Qu&#xE9; es una URL?</h2>
+<p>Una URL es simplemente una direcci&#xF3;n web. Puedes ver una URL cada vez que visitas una p&#xE1;gina. Se ve en la barra de direcciones del navegador (&#xA1;s&#xED;! &#xA1;<code>127.0.0.1:8000</code> es una URL! Y <code>https://djangogirls.com</code> tambi&#xE9;n es una URL):</p>
+<p><img src="images/url.png" alt="URL"></p>
+<p>Cada p&#xE1;gina en Internet necesita su propia URL. De esta manera tu aplicaci&#xF3;n sabe lo que debe mostrar a un usuario que abre una URL. En Django utilizamos algo que se llama <code>URLconf</code> (configuraci&#xF3;n de URL). URLconf es un conjunto de patrones que Django intentar&#xE1; comparar con la URL recibida para encontrar la vista correcta.</p>
+<h2 id="&#xBF;c&#xF3;mo-funcionan-las-urls-en-django">&#xBF;C&#xF3;mo funcionan las URLs en Django?</h2>
+<p>Vamos a abrir el archivo <code>mysite/urls.py</code> en el editor de c&#xF3;digo de tu elecci&#xF3;n y veamos lo que tiene:</p>
+<p></p><p class="code-label">mysite/urls.py</p><p></p>
+<pre><code class="lang-python"><span class="hljs-string">&quot;&quot;&quot;mysite URL Configuration
+
+[...]
+&quot;&quot;&quot;</span>
+<span class="hljs-keyword">from</span> django.conf.urls <span class="hljs-keyword">import</span> url
+<span class="hljs-keyword">from</span> django.contrib <span class="hljs-keyword">import</span> admin
+
+urlpatterns = [
+    url(<span class="hljs-string">r&apos;^admin/&apos;</span>, admin.site.urls),
+]
+</code></pre>
+<p>Como puedes ver, Django ya puso algo aqu&#xED; por nosotras.</p>
+<p>Las l&#xED;neas que comienzan con <code>#</code> son comentarios. Significa que esas l&#xED;neas no ser&#xE1;n ejecutadas por Python. Muy &#xFA;til, &#xBF;no?</p>
+<p>La URL del admin, que visitaste en el cap&#xED;tulo anterior, ya est&#xE1; aqu&#xED;:</p>
+<p></p><p class="code-label">mysite/urls.py</p><p></p>
+<pre><code class="lang-python">    url(<span class="hljs-string">r&apos;^admin/&apos;</span>, admin.site.urls),
+</code></pre>
+<p>Esto significa que para cada URL que empieza con <code>admin/</code> Django encontrar&#xE1; su correspondiente <em>view</em>. En este caso estamos incluyendo muchas URLs del admin as&#xED; que est&#xE1; todo empaquetado en un peque&#xF1;o archivo. Es m&#xE1;s limpio y legible.</p>
+<h2 id="regex">Regex</h2>
+<p>&#xBF;Te preguntas c&#xF3;mo compara Django las direcciones URL con las vistas? Bueno, esta parte es complicada. Django usa <code>regex</code>, abreviatura de &quot;expresiones regulares&quot;. Regex tiene muchas normas (&#xA1;un mont&#xF3;n!) que forman un patr&#xF3;n de b&#xFA;squeda. Como las regex son un tema avanzado, no vamos a entrar en detalle de c&#xF3;mo funcionan.</p>
+<p>Si a&#xFA;n as&#xED; quieres entender c&#xF3;mo hemos creado los patrones, aqu&#xED; hay un ejemplo del proceso. S&#xF3;lo necesitaremos un grupo limitado de reglas para expresar el patr&#xF3;n que estamos buscando, en concreto:</p>
+<ul>
+<li><code>^</code> denota el principio del texto</li>
+<li><code>$</code> denota el final del texto</li>
+<li><code>\d</code> representa un d&#xED;gito</li>
+<li><code>+</code> indica que el &#xED;tem anterior deber&#xED;a ser repetido por lo menos una vez</li>
+<li><code>()</code> para encerrar una parte del patr&#xF3;n</li>
+</ul>
+<p>Cualquier otra cosa en la definici&#xF3;n de la URL ser&#xE1; tomada literalmente.</p>
+<p>Ahora imagina que tienes un sitio web con una direcci&#xF3;n como esta: <code>http://www.mysite.com/post/12345/</code>, donde <code>12345</code> es el n&#xFA;mero de post.</p>
+<p>Escribir vistas separadas para todos los n&#xFA;meros de post ser&#xED;a realmente molesto. Con las expresiones regulares podemos crear un patr&#xF3;n que coincidir&#xE1; la URL y extraer&#xE1; el n&#xFA;mero para nosotras: <code>^post/(\d+)/$</code>. Analicemos esta expresi&#xF3;n parte por parte para entender qu&#xE9; es lo que estamos haciendo aqu&#xED;:</p>
+<ul>
+<li><strong>^post/</strong> le est&#xE1; diciendo a Django que tome cualquier cosa que tenga <code>post/</code> al principio de la URL (justo antes de <code>^</code>)</li>
+<li><strong>(\d+)</strong> significa que habr&#xE1; un n&#xFA;mero (de uno o m&#xE1;s d&#xED;gitos) y que queremos que ese n&#xFA;mero sea capturado y extra&#xED;do</li>
+<li><strong>/</strong> le dice a Django que otro caracter <code>/</code> deber&#xED;a venir a continuaci&#xF3;n</li>
+<li><strong>$</strong> indica el final de la URL, lo que significa que s&#xF3;lo coincidir&#xE1;n con este patr&#xF3;n las cadenas que terminen en <code>/</code></li>
+</ul>
+<h2 id="&#xA1;tu-primera-url-de-django">&#xA1;Tu primera URL de Django!</h2>
+<p>&#xA1;Es hora de crear nuestra primera URL! Queremos que &apos;<a href="http://127.0.0.1:8000/" target="_blank">http://127.0.0.1:8000/</a>&apos; sea la p&#xE1;gina de inicio del blog y que muestre una lista de entradas.</p>
+<p>Tambi&#xE9;n queremos mantener limpio el archivo <code>mysite/urls.py</code>, as&#xED; que vamos a importar las URLs de nuestra aplicaci&#xF3;n <code>blog</code> en el archivo principal <code>mysite/urls.py</code>.</p>
+<p>Adelante, agrega la l&#xED;nea que importar&#xE1; <code>blog.urls</code>. Nota que estamos usando la funci&#xF3;n <code>include</code> aqu&#xED; as&#xED; que <strong>tendr&#xE1;s que agregar</strong> eso a la primera l&#xED;nea de import del archivo.</p>
+<p>El archivo <code>mysite/urls.py</code> deber&#xED;a verse ahora as&#xED;:</p>
+<p></p><p class="code-label">mysite/urls.py</p><p></p>
+<pre><code class="lang-python"><span class="hljs-keyword">from</span> django.conf.urls <span class="hljs-keyword">import</span> include, url
+<span class="hljs-keyword">from</span> django.contrib <span class="hljs-keyword">import</span> admin
+
+urlpatterns = [
+    url(<span class="hljs-string">r&apos;^admin/&apos;</span>, admin.site.urls),
+    url(<span class="hljs-string">r&apos;&apos;</span>, include(<span class="hljs-string">&apos;blog.urls&apos;</span>)),
+]
+</code></pre>
+<p>Ahora Django redirigir&#xE1; todo lo que entre a &apos;<a href="http://127.0.0.1:8000/" target="_blank">http://127.0.0.1:8000/</a>&apos; hacia <code>blog.urls</code> y buscar&#xE1; m&#xE1;s instrucciones all&#xED;.</p>
+<p>Cuando se escriben expresiones regulares en Python siempre se pone <code>r</code> delante de la cadena. Esto le da una pista a Python de que la cadena puede contener caracteres especiales que no son para Python en s&#xED;, sino para la expresi&#xF3;n regular.</p>
+<h2 id="blogurls">blog.urls</h2>
+<p>Crea un nuevo archivo vac&#xED;o <code>urls.py</code> en la carpeta <code>blog</code>. &#xA1;Muy bien! Agrega estas primeras dos l&#xED;neas:</p>
+<p></p><p class="code-label">blog/urls.py</p><p></p>
+<pre><code class="lang-python"><span class="hljs-keyword">from</span> django.conf.urls <span class="hljs-keyword">import</span> url
+<span class="hljs-keyword">from</span> . <span class="hljs-keyword">import</span> views
+</code></pre>
+<p>Aqu&#xED; s&#xF3;lo estamos importando la funci&#xF3;n <code>url</code> de Django y todas nuestras <code>vistas</code> de la aplicaci&#xF3;n <code>blog</code> (a&#xFA;n no tenemos ninguna, &#xA1;pero llegaremos a eso en un minuto!)</p>
+<p>Luego de esto, podemos agregar nuestro primer patr&#xF3;n URL:</p>
+<p></p><p class="code-label">blog/urls.py</p><p></p>
+<pre><code class="lang-python">urlpatterns = [
+    url(<span class="hljs-string">r&apos;^$&apos;</span>, views.post_list, name=<span class="hljs-string">&apos;post_list&apos;</span>),
+]
+</code></pre>
+<p>Como puedes ver, ahora estamos asignando una vista <code>view</code> llamada <code>post_list</code> a la URL <code>^$</code>. Esta expresi&#xF3;n regular coincidir&#xE1; con <code>^</code> (un inicio) seguido de <code>$</code> (un final), por lo tanto s&#xF3;lo una cadena vac&#xED;a coincidir&#xE1;. Es correcto, porque en el sistema de resoluci&#xF3;n de URL de Django, &apos;<a href="http://127.0.0.1:8000/" target="_blank">http://127.0.0.1:8000/</a>&apos; no forma parte de la URL. Este patr&#xF3;n le dir&#xE1; a Django que <code>views.post_list</code> es el lugar correcto al que ir si alguien entra a tu sitio web con la direcci&#xF3;n &apos;<a href="http://127.0.0.1:8000/" target="_blank">http://127.0.0.1:8000/</a>&apos;.</p>
+<p>La &#xFA;ltima parte <code>name=&apos;post_list&apos;</code> es el nombre de la URL que se utilizar&#xE1; para identificar a la vista. Puede coincidir con el nombre de la vista pero tambi&#xE9;n puede ser algo completamente distinto. Utilizaremos las URL con nombre m&#xE1;s delante en el proyecto as&#xED; que es importante darle un nombre a cada URL de la aplicaci&#xF3;n. Tambi&#xE9;n deber&#xED;amos intentar mantener los nombres de las URL &#xFA;nicos y f&#xE1;ciles de recordar.</p>
+<p>Si intentas visitar <a href="http://127.0.0.1:8000/" target="_blank">http://127.0.0.1:8000/</a> ahora, encontrar&#xE1;s una especie de mesaje diciendo &apos;p&#xE1;gina web no disponible&apos;. Esto es porque el servidor (recordaste escribir <code>runserveer</code>?) no est&#xE1; ejecut&#xE1;ndose m&#xE1;s. Mira en la ventana de la consola para ver porqu&#xE9;.</p>
+<p><img src="images/error1.png" alt="Error"></p>
+<p>Tu consola est&#xE1; mostrando un error, pero no te preocupes. De hecho, es de mucha ayuda: te est&#xE1; diciendo que no hay ning&#xFA;n <strong>atributo &apos;post_list&apos;</strong>. Ese es el nombre de la <em>vista</em> que Django est&#xE1; tratando de encontrar y usar, pero no la hemos creado a&#xFA;n. En este momento tu <code>/admin/</code> tampoco funcionar&#xE1;. No te preocupes, ya llegaremos a eso.</p>
+<blockquote>
+<p>Si quieres saber m&#xE1;s sobre Django URLconfs, mira la documentaci&#xF3;n oficial: <a href="https://docs.djangoproject.com/en/1.11/topics/http/urls/" target="_blank">https://docs.djangoproject.com/en/1.11/topics/http/urls/</a></p>
+</blockquote>
+
+                                
+                                </section>
+                            
+    </div>
+    <div class="search-results">
+        <div class="has-results">
+            
+            <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+            <ul class="search-results-list"></ul>
+            
+        </div>
+        <div class="no-results">
+            
+            <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+            
+        </div>
+    </div>
+</div>
+
+                        </div>
+                    </div>
+                
+            </div>
+
+            
+                
+                <a href="../deploy/" class="navigation navigation-prev " aria-label="Previous page: ¡Desplegar!">
+                    <i class="fa fa-angle-left"></i>
+                </a>
+                
+                
+                <a href="../django_views/" class="navigation navigation-next " aria-label="Next page: Vistas de Django - ¡Es hora de crear!">
+                    <i class="fa fa-angle-right"></i>
+                </a>
+                
+            
+        
+    </div>
+
+    <script>
+        var gitbook = gitbook || [];
+        gitbook.push(function() {
+            gitbook.page.hasChanged({"page":{"title":"URLs en Django","level":"1.13","depth":1,"next":{"title":"Vistas de Django - ¡Es hora de crear!","level":"1.14","depth":1,"path":"django_views/README.md","ref":"django_views/README.md","articles":[]},"previous":{"title":"¡Desplegar!","level":"1.12","depth":1,"path":"deploy/README.md","ref":"deploy/README.md","articles":[]},"dir":"ltr"},"config":{"gitbook":">=3.2.0","theme":"default","variables":{},"plugins":["heading-anchors@1.0.3","richquotes@0.0.9","github@2.0.0","codeblock-label","sectionx"],"pluginsConfig":{"github":{"url":"https://github.com/humitos/tutorial/"},"codeblock-label":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"richquotes":{"default":false},"sectionx":{"tag":"b"},"heading-anchors":{},"highlight":{},"sharing":{"facebook":true,"twitter":true,"google":false,"weibo":false,"instapaper":false,"vk":false,"all":["facebook","google","twitter","weibo","instapaper"]},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"pdf":{"pageNumbers":true,"fontSize":16,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56}},"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"}},"file":{"path":"django_urls/README.md","mtime":"2018-03-13T03:00:51.042Z","type":"markdown"},"gitbook":{"version":"3.2.3","time":"2019-12-29T11:44:15.998Z"},"basePath":"..","book":{"language":""}});
+        });
+    </script>
+</div>
+
+        
+    <script src="../gitbook/gitbook.js"></script>
+    <script src="../gitbook/theme.js"></script>
+    
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/1.2.1/anchor.min.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-heading-anchors/anchor-style.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-github/plugin.js"></script>
+        
+    
+        
+        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-sectionx/sectionx.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-search/search-engine.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-search/search.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-lunr/lunr.min.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-lunr/search-lunr.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-sharing/buttons.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-fontsettings/fontsettings.js"></script>
+        
+    
+
+    </body>
+</html>
+

@@ -1,5 +1,5 @@
 .. title: Taller Express
-.. previewimage: IMG_20150611_005633.jpg
+.. previewimage: IMG_20150611_005633.webp
 .. description: Taller improvisado de Python
 
 :Fecha: 10 de Junio de 2015

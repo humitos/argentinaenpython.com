@@ -1,0 +1,464 @@
+
+<!DOCTYPE HTML>
+<html lang="" >
+    <head>
+        <meta charset="UTF-8">
+        <meta content="text/html; charset=utf-8" http-equiv="Content-Type">
+        <title>Desplegar tu sitio web en Heroku · GitBook</title>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="description" content="">
+        <meta name="generator" content="GitBook 3.2.3">
+        
+        
+        
+    
+    <link rel="stylesheet" href="../gitbook/style.css">
+
+    
+            
+                
+                <link rel="stylesheet" href="../gitbook/gitbook-plugin-richquotes/plugin.css">
+                
+            
+                
+                <link rel="stylesheet" href="../gitbook/gitbook-plugin-codeblock-label/block.css">
+                
+            
+                
+                <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+                
+            
+                
+                <link rel="stylesheet" href="../gitbook/gitbook-plugin-sectionx/sectionx.css">
+                
+            
+                
+                <link rel="stylesheet" href="../gitbook/gitbook-plugin-highlight/website.css">
+                
+            
+                
+                <link rel="stylesheet" href="../gitbook/gitbook-plugin-search/search.css">
+                
+            
+                
+                <link rel="stylesheet" href="../gitbook/gitbook-plugin-fontsettings/website.css">
+                
+            
+        
+
+    
+
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+
+        
+    
+    
+    <meta name="HandheldFriendly" content="true"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="../gitbook/images/apple-touch-icon-precomposed-152.png">
+    <link rel="shortcut icon" href="../gitbook/images/favicon.ico" type="image/x-icon">
+
+    
+    
+    <link rel="prev" href="../domain/README.md" />
+    
+
+    </head>
+    <body>
+        
+<div class="book">
+    <div class="book-summary">
+        
+            
+<div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search" />
+</div>
+
+            
+                <nav role="navigation">
+                
+
+
+<ul class="summary">
+    
+    
+
+    
+
+    
+        
+        
+    
+        <li class="chapter " data-level="1.1" data-path="../">
+            
+                <a href="../">
+            
+                    
+                    Introducción
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.2" data-path="../homework/README.md">
+            
+                <span>
+            
+                    
+                    Deberes: ¡agrega más a tu sitio web!
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.3" data-path="../authentication_authorization/">
+            
+                <a href="../authentication_authorization/">
+            
+                    
+                    Deberes: asegurar tu sitio web
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.4" data-path="../homework_create_more_models/">
+            
+                <a href="../homework_create_more_models/">
+            
+                    
+                    Deberes: crear el model comentario
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.5" data-path="../optional_postgresql_installation/">
+            
+                <a href="../optional_postgresql_installation/">
+            
+                    
+                    Opcional: installación de PostgreSQL
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.6" data-path="../domain/README.md">
+            
+                <span>
+            
+                    
+                    Opcional: Dominio
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter active" data-level="1.7" data-path="./">
+            
+                <a href="./">
+            
+                    
+                    Desplegar tu sitio web en Heroku
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+    
+
+    <li class="divider"></li>
+
+    <li>
+        <a href="https://www.gitbook.com" target="blank" class="gitbook-link">
+            Published with GitBook
+        </a>
+    </li>
+</ul>
+
+
+                </nav>
+            
+        
+    </div>
+
+    <div class="book-body">
+        
+            <div class="body-inner">
+                
+                    
+
+<div class="book-header" role="navigation">
+    
+
+    <!-- Title -->
+    <h1>
+        <i class="fa fa-circle-o-notch fa-spin"></i>
+        <a href=".." >Desplegar tu sitio web en Heroku</a>
+    </h1>
+</div>
+
+
+
+
+                    <div class="page-wrapper" tabindex="-1" role="main">
+                        <div class="page-inner">
+                            
+<div id="book-search-results">
+    <div class="search-noresults">
+    
+                                <section class="normal markdown-section">
+                                
+                                <h1 id="despliegue-en-heroku-as&#xED;-como-en-pythonanyhere">Despliegue en Heroku (as&#xED; como en PythonAnyhere)</h1>
+<p>Siempre es bueno para un desarrollador tener un par de opciones diferentes de despliegue en su haber. &#xBF;Por qu&#xE9; no intentar desplegar tu sitio web en Heroku, as&#xED; como en PythonAnywhere?</p>
+<p><a href="http://heroku.com/" target="_blank">Heroku</a> es tambi&#xE9;n gratuito para peque&#xF1;as aplicaciones que no tienen muchas visitas, pero un poco m&#xE1;s complicado para desplegar.</p>
+<p>Seguiremos este tutorial: <a href="https://devcenter.heroku.com/articles/getting-started-with-django" target="_blank">https://devcenter.heroku.com/articles/getting-started-with-django</a>, pero lo pegamos aqu&#xED; por si es m&#xE1;s f&#xE1;cil para ti.</p>
+<h2 id="el-archivo-requirementstxt">El archivo <code>requirements.txt</code></h2>
+<p>Si no lo creaste antes, necesitamos crear ahora un archivo <code>requirements.txt</code> para decirle a Heroku qu&#xE9; paquetes de Python necesitan estar instalados en nuestro servidor.</p>
+<p>Pero primero, Heroku necesita que nosotros instalemos algunos paquetes nuevos. Ve a la consola con tu <code>virtualenv</code> (entorno virtual) activado y escribe lo siguiente:</p>
+<pre><code>(myvenv) $ pip install dj-database-url gunicorn whitenoise
+</code></pre><p>Cuando finalice la instalaci&#xF3;n, ve al directorio <code>djangogirls</code> y ejecuta este comando:</p>
+<pre><code>(myvenv) $ pip freeze &gt; requirements.txt
+</code></pre><p>Esto crear&#xE1; un archivo llamado <code>requirements.txt</code> con una lista de tus paquetes instalados (i.e. bibliotecas de Python que est&#xE1;s usando, por ejemplo Django :)).</p>
+<blockquote>
+<p><strong>Nota</strong>: <code>pip freeze</code> lista todas las bibliotecas Python instaladas en tu virtualenv, y el <code>&gt;</code> toma la salida de <code>pip freeze</code> y la pone en un archivo. &#xA1;Intenta ejecutar <code>pip freeze</code> sin el <code>&gt; requirements.txt</code> para ver qu&#xE9; pasa!</p>
+</blockquote>
+<p>Abre este archivo y a&#xF1;&#xE1;dele la siguiente l&#xED;nea al final:</p>
+<pre><code>psycopg2==2.5.4
+</code></pre><p>Esta l&#xED;nea se necesita para que tu aplicaci&#xF3;n funcione en Heroku.</p>
+<h2 id="procfile">Procfile</h2>
+<p>Otro archivo que Heroku necesita es el Procfile. &#xC9;ste le dice a Heroku qu&#xE9; comandos ejecutar para iniciar nuestro sitio web. Abre el editor de c&#xF3;digo, crea un archivo llamado <code>Procfile</code> en el directorio <code>djangogirls</code> y a&#xF1;ade esta l&#xED;nea:</p>
+<pre><code>web: gunicorn mysite.wsgi
+</code></pre><p>Esta l&#xED;nea significa que vamos a desplegar una aplicaci&#xF3;n <code>web</code>, y que lo haremos ejecutando el comando <code>gunicorn mysite.wsgi</code> (<code>gunicorn</code> es como una versi&#xF3;n m&#xE1;s potente del comando <code>runserver</code> de Django).</p>
+<p>Ahora gu&#xE1;rdalo. &#xA1;Hecho!</p>
+<h2 id="el-archivo-runtimetxt">El archivo <code>runtime.txt</code></h2>
+<p>Tambi&#xE9;n necesitamos decirle a Heroku qu&#xE9; versi&#xF3;n de Python queremos usar. Esto se hace creando un archivo <code>runtime.txt</code> en el directorio <code>djangogirls</code> usando el comando &quot;nuevo archivo&quot; de tu editor, y poniendo el siguiente texto (&#xA1;y nada m&#xE1;s!) dentro:</p>
+<pre><code>python-3.4.2
+</code></pre><h2 id="mysitelocalsettingspy"><code>mysite/local_settings.py</code></h2>
+<p>Como es m&#xE1;s restrictivo que PythonAnywhere, Heroku necesita usar una configuraci&#xF3;n diferente de la que usamos localmente (en nuestro ordenador). Por ejemplo, Heroku quiere usar Postgres mientras que nosotros usamos SQLite. Por eso necesitamos crear un archivo de configuraci&#xF3;n separado que estar&#xE1; s&#xF3;lo disponible para nuestro entorno local.</p>
+<p>Contin&#xFA;a y crea el archivo <code>mysite/local_settings.py</code>. Deber&#xED;a contener la configuraci&#xF3;n para <code>DATABASE</code> de tu archivo <code>mysite/settings.py</code>. As&#xED;:</p>
+<pre><code class="lang-python"><span class="hljs-keyword">import</span> os
+BASE_DIR = os.path.dirname(os.path.dirname(__file__))
+
+DATABASES = {
+    <span class="hljs-string">&apos;default&apos;</span>: {
+        <span class="hljs-string">&apos;ENGINE&apos;</span>: <span class="hljs-string">&apos;django.db.backends.sqlite3&apos;</span>,
+        <span class="hljs-string">&apos;NAME&apos;</span>: os.path.join(BASE_DIR, <span class="hljs-string">&apos;db.sqlite3&apos;</span>),
+    }
+}
+
+DEBUG = <span class="hljs-keyword">True</span>
+</code></pre>
+<p>Ahora &#xA1;s&#xF3;lo gu&#xE1;rdalo! :) </p>
+<h2 id="mysitesettingspy">mysite/settings.py</h2>
+<p>Otra cosa que necesitamos hacer es modificar el archivo <code>settings.py</code> de nuestro sitio web. Abre <code>mysite/settings.py</code> en tu editor y a&#xF1;ade las siguientes l&#xED;neas al final del archivo:</p>
+<pre><code class="lang-python"><span class="hljs-keyword">import</span> dj_database_url
+DATABASES[<span class="hljs-string">&apos;default&apos;</span>] = dj_database_url.config()
+
+SECURE_PROXY_SSL_HEADER = (<span class="hljs-string">&apos;HTTP_X_FORWARDED_PROTO&apos;</span>, <span class="hljs-string">&apos;https&apos;</span>)
+
+ALLOWED_HOSTS = [<span class="hljs-string">&apos;*&apos;</span>]
+
+DEBUG = <span class="hljs-keyword">False</span>
+
+<span class="hljs-keyword">try</span>:
+    <span class="hljs-keyword">from</span> .local_settings <span class="hljs-keyword">import</span> *
+<span class="hljs-keyword">except</span> ImportError:
+    <span class="hljs-keyword">pass</span>
+</code></pre>
+<p>Esto har&#xE1; la configuraci&#xF3;n necesaria para Heroku y tambi&#xE9;n importar&#xE1; tu configuraci&#xF3;n local si existe el archivo <code>mysite/local_settings.py</code>.</p>
+<p>Guarda el archivo.</p>
+<h2 id="mysitewsgipy">mysite/wsgi.py</h2>
+<p>Abre el archivo <code>mysite/wsgi.py</code> y a&#xF1;ade estas l&#xED;neas al final:</p>
+<pre><code class="lang-python"><span class="hljs-keyword">from</span> whitenoise.django <span class="hljs-keyword">import</span> DjangoWhiteNoise
+application = DjangoWhiteNoise(application)
+</code></pre>
+<p>&#xA1;Perfecto!</p>
+<h2 id="cuenta-en-heroku">Cuenta en Heroku</h2>
+<p>Necesitas instalar la herramienta Heroku <em>toolbelt</em> que puedes encontrar aqu&#xED; (puedes saltarte la instalaci&#xF3;n si ya lo has hecho durante la configuraci&#xF3;n inicial): <a href="https://toolbelt.heroku.com/" target="_blank">https://toolbelt.heroku.com/</a></p>
+<blockquote>
+<p>Si ejecutas el programa de instalaci&#xF3;n de Heroku <em>toolbelt</em> en Windows aseg&#xFA;rate de elegir &quot;Custom Installation&quot; cuando te pregunte qu&#xE9; componentes instalar. En la lista de componentes que aparece despu&#xE9;s a&#xF1;ade a la selecci&#xF3;n &quot;Git and SSH&quot;.</p>
+<p>En Windows tambi&#xE9;n debes ejecutar la siguiente instrucci&#xF3;n para a&#xF1;adir Git y SSH al <code>PATH</code> de tu ventana de comandos: <code>setx PATH &quot;%PATH%;C:\Program Files\Git\bin&quot;</code>. Reinicia tu ventana de comandos para habilitar el cambio.</p>
+<p>Despu&#xE9;s de reiniciar tu ventana de comandos, &#xA1;no olvides ir a tu carpeta <code>djangogirls</code> otra vez y activar tu entorno virtual! (Pista: <a href="../django_installation/README.md#working-with-virtualenv">Comprueba el cap&#xED;tulo de instalaci&#xF3;n de Django</a>)</p>
+</blockquote>
+<p>Crea tambi&#xE9;n, por favor, una cuenta gratuita de Heroku aqu&#xED;: <a href="https://id.heroku.com/signup/www-home-top" target="_blank">https://id.heroku.com/signup/www-home-top</a></p>
+<p>Luego autentica tu cuenta de Heroku en tu ordenador ejecutando el siguiente comando:</p>
+<pre><code>$ heroku login
+</code></pre><p>En caso de que no tengas una clave SSH, este comando generar&#xE1; una autom&#xE1;ticamente. Las claves SSH se necesitan para hacer <em>push</em> de c&#xF3;digo a Heroku, es decir, enviar tu c&#xF3;digo al servidor.</p>
+<h2 id="git-commit">Git commit</h2>
+<p>Heroku usa git para sus despliegues. A diferencia de PythonAnywhere, puedes hacer un <em>push</em> a Heroku directamente, sin utilizar Github como intermediario. Pero necesitamos hacer unas peque&#xF1;as modificaciones antes.</p>
+<p>Abre el archivo llamado <code>.gitignore</code> en tu directorio <code>djangogirls</code> y a&#xF1;ade <code>local_settings.py</code> al mismo. Queremos que git ignore <code>local_settings</code>, para que se quede en nuestro ordenador local y no sea subido a Heroku.</p>
+<pre><code>*.pyc
+db.sqlite3
+myvenv
+__pycache__
+local_settings.py
+</code></pre><p>Y hacemos un commit de nuestros cambios</p>
+<pre><code>$ git status
+$ git add -A .
+$ git commit -m &quot;archivos adicionales y cambios para Heroku&quot;
+</code></pre><h2 id="selecciona-un-nombre-para-la-aplicaci&#xF3;n">Selecciona un nombre para la aplicaci&#xF3;n</h2>
+<p>Estamos haciendo nuestro blog disponible en la Web en <code>[nombre de tu blog].herokuapp.com</code>, por lo que necesitamos seleccionar un nombre que nadie m&#xE1;s est&#xE9; usando. Este nombre no tiene que estar relacionado con nuestra aplicaci&#xF3;n <code>blog</code> de Django o con <code>mysite</code> ni con nada de lo que hemos creado hasta ahora. El nombre puede ser cualquier cosa que t&#xFA; quieras, pero Heroku es bastante estricto con respecto a los caracteres que puedes usar: s&#xF3;lo se permiten letras min&#xFA;sculas simples (no may&#xFA;sculas ni acentos), n&#xFA;meros y guiones (<code>-</code>).</p>
+<p>Una vez que hayas pensado en un nombre (quiz&#xE1;s algo con tu nombre o tu apodo), ejecuta este comando, reemplazando <code>djangogirlsblog</code> con el nombre seleccionado:</p>
+<pre><code>$ heroku create djangogirlsblog
+</code></pre><blockquote>
+<p><strong>Nota</strong>: Recuerda reemplazar <code>djangogirlsblog</code> con el nombre de tu aplicaci&#xF3;n en Heroku.</p>
+</blockquote>
+<p>Si no se te ocurre ning&#xFA;n nombre, tambi&#xE9;n puedes ejecutar simplemente:</p>
+<pre><code>$ heroku create
+</code></pre><p>y Heroku elegir&#xE1; un nombre no usado para ti (probablemente algo como <code>enigmatic-cove-2527</code>).</p>
+<p>Si en alg&#xFA;n momento te apetece cambiar el nombre de tu aplicaci&#xF3;n en Heroku, puedes hacerlo con este comando (reemplaza <code>nombre-nuevo</code> con el nuevo nombre que quieras usar):</p>
+<pre><code>$ heroku apps:rename nombre-nuevo
+</code></pre><blockquote>
+<p><strong>Nota</strong>: Recuerda que despu&#xE9;s de cambiar el nombre de la aplicaci&#xF3;n, tienes que visitar <code>[nombre-nuevo].herokuapp.com</code> para ver tu sitio web.</p>
+</blockquote>
+<h2 id="&#xA1;desplegar-en-heroku">&#xA1;Desplegar en Heroku!</h2>
+<p>Eso fue un mont&#xF3;n de configuraci&#xF3;n e instalaci&#xF3;n, &#xBF;verdad? &#xA1;Pero s&#xF3;lo necesitas hacerlo una vez! &#xA1;Ahora ya puedes desplegar!</p>
+<p>Cuando ejecutaste <code>heroku create</code>, autom&#xE1;ticamente se a&#xF1;adi&#xF3; el Heroku <em>remote</em> para la aplicaci&#xF3;n en nuestro repositorio. Ahora podemos hacer un simple git push para desplegar nuestra aplicaci&#xF3;n:</p>
+<pre><code>$ git push heroku master
+</code></pre><blockquote>
+<p><strong>Nota</strong>: Esto probablemente producir&#xE1; un <em>mont&#xF3;n</em> de salida por consola la primera vez que lo ejecutas, ya que Heroku compila e instala psycopg. Sabr&#xE1;s que has tenido &#xE9;xito si ves algo como <code>https://tunombredeaplicacion.herokuapp.com/  deployed to Heroku</code> hacia el final del texto.</p>
+</blockquote>
+<h2 id="visita-tu-aplicaci&#xF3;n">Visita tu aplicaci&#xF3;n</h2>
+<p>Has desplegado tu c&#xF3;digo en Heroku, y especificado el tipo de proceso en un <code>Procfile</code> (nosotros elegimos tipo de proceso <code>web</code>). Ahora podemos decirle a Heroku que inicie este <code>proceso web</code>.</p>
+<p>Para hacerlo, ejecuta el siguiente comando:</p>
+<pre><code>$ heroku ps:scale web=1
+</code></pre><p>Este comando le dice a Heroku que ejecute solamente una instancia de nuestro proceso <code>web</code>. Ya que nuestra aplicaci&#xF3;n de blog es bastante simple, no necesitamos demasiada potencia y por tanto est&#xE1; bien ejecutar solamente un proceso. Es posible pedirle a Heroku que ejecute m&#xE1;s procesos (por cierto, Heroku le llama a estos procesos &quot;Dynos&quot; as&#xED; que no te sorprendas si ves ese nombre) pero entonces dejar&#xED;a de ser gratuito.</p>
+<p>Ahora podemos visitar la aplicaci&#xF3;n en nuestro navegador con <code>heroku open</code>.</p>
+<pre><code>$ heroku open
+</code></pre><blockquote>
+<p><strong>Nota</strong>: &#xA1;Ver&#xE1;s una pagina de error! Hablaremos de eso en un minuto.</p>
+</blockquote>
+<p>Esto abrir&#xE1; una url como <a href="">https://djangogirlsblog.herokuapp.com/</a> en tu navegador, y al momento ver&#xE1;s probablemente una p&#xE1;gina de error.</p>
+<p>El error que ves es porque cuando desplegamos en Heroku creamos una nueva base de datos que est&#xE1; vac&#xED;a. Necesitamos ejecutar los comandos <code>migrate</code> y <code>createsuperuser</code>, tal como hicimos en PythonAnywhere. Esta vez, se ejecutan v&#xED;a una l&#xED;nea de comandos especial en nuestro ordenador, <code>heroku run</code>:</p>
+<pre><code>$ heroku run python manage.py migrate
+
+$ heroku run python manage.py createsuperuser
+</code></pre><p>Este comando te pedir&#xE1; que elijas un nombre de usuario y password otra vez. &#xC9;stas ser&#xE1;n tus credenciales en la p&#xE1;gina de administraci&#xF3;n de tu sitio web.</p>
+<p>Refresca tu navegador, y &#xA1;ah&#xED; est&#xE1;! Ahora ya sabes como desplegar en dos plataformas de hosting diferentes. Elige tu favorita :)</p>
+
+                                
+                                </section>
+                            
+    </div>
+    <div class="search-results">
+        <div class="has-results">
+            
+            <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+            <ul class="search-results-list"></ul>
+            
+        </div>
+        <div class="no-results">
+            
+            <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+            
+        </div>
+    </div>
+</div>
+
+                        </div>
+                    </div>
+                
+            </div>
+
+            
+                
+                <a href="../domain/README.md" class="navigation navigation-prev navigation-unique" aria-label="Previous page: Opcional: Dominio">
+                    <i class="fa fa-angle-left"></i>
+                </a>
+                
+                
+            
+        
+    </div>
+
+    <script>
+        var gitbook = gitbook || [];
+        gitbook.push(function() {
+            gitbook.page.hasChanged({"page":{"title":"Desplegar tu sitio web en Heroku","level":"1.7","depth":1,"previous":{"title":"Opcional: Dominio","level":"1.6","depth":1,"path":"domain/README.md","ref":"domain/README.md","articles":[]},"dir":"ltr"},"config":{"gitbook":">=3.2.0","theme":"default","variables":{},"plugins":["heading-anchors@1.0.3","richquotes@0.0.7","github@2.0.0","codeblock-label","sectionx"],"pluginsConfig":{"github":{"url":"https://github.com/PyAr/djangogirls-tutorial-extensions-es"},"codeblock-label":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"richquotes":{"default":false},"sectionx":{},"heading-anchors":{},"highlight":{},"sharing":{"facebook":true,"twitter":true,"google":false,"weibo":false,"instapaper":false,"vk":false,"all":["facebook","google","twitter","weibo","instapaper"]},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"pdf":{"pageNumbers":true,"fontSize":14,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56}},"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"}},"file":{"path":"heroku/README.md","mtime":"2017-04-23T03:34:48.000Z","type":"markdown"},"gitbook":{"version":"3.2.3","time":"2019-12-29T11:44:42.335Z"},"basePath":"..","book":{"language":""}});
+        });
+    </script>
+</div>
+
+        
+    <script src="../gitbook/gitbook.js"></script>
+    <script src="../gitbook/theme.js"></script>
+    
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/1.2.1/anchor.min.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-heading-anchors/anchor-style.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-github/plugin.js"></script>
+        
+    
+        
+        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-sectionx/sectionx.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-search/search-engine.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-search/search.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-lunr/lunr.min.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-lunr/search-lunr.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-sharing/buttons.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-fontsettings/fontsettings.js"></script>
+        
+    
+
+    </body>
+</html>
+

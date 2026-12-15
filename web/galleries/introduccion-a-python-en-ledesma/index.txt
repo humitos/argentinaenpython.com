@@ -1,5 +1,5 @@
 .. title: Python, Sofware Libre y realidad laboral
-.. previewimage: IMG_20150626_190731.jpg
+.. previewimage: IMG_20150626_190731.webp
 .. description: Charla improvisada sobre Python
 
 :Fecha: 26 de Junio de 2015

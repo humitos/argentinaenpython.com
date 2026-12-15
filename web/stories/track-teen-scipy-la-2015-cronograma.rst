@@ -108,12 +108,12 @@ Convención de Circo de Minga Guazú, Paraguay
 <http://www.circonvencionparaguay.com/>`_ que mostramos en el
 intervalo:
 
-.. media:: https://www.youtube.com/watch?v=z1a2GChExNI
+.. youtube:: z1a2GChExNI
 
 Además, les dejamos un video de agradecimiento de los disertantes y
 organizadores a todos los participantes y asistentes del Track Teen:
 
-.. media:: https://www.youtube.com/watch?v=CJ_1MYUpii0
+.. youtube:: CJ_1MYUpii0
 
 .. class:: align-center lead
 

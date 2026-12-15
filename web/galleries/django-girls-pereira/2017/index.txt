@@ -1,8 +1,8 @@
 .. title: 2017
-.. previewimage: _DSC0177.jpg
+.. previewimage: _DSC0177.webp
 .. description: Workshop Django Girls
 
 :Fecha: 9 de Diciembre de 2017
 :Lugar: Pereira, Risaralda, Colombia
 :Descripción: Taller de programación para mujeres con Django Girls
-:Web: https://argentinaenpython.com/django-girls/2017/12/pereira/
+:Web: `argentinaenpython.com/django-girls/2017/12/pereira </django-girls/2017/12/pereira/>`__

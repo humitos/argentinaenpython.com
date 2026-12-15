@@ -1,5 +1,5 @@
 .. title: Sprint Resistencia
-.. previewimage: DSCF2715.JPG
+.. previewimage: DSCF2715.webp
 .. description: Evento Sprint
 
 :Fecha: 17 de Enero de 2015

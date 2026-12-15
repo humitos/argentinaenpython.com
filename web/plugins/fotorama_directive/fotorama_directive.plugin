@@ -1,0 +1,12 @@
+[Core]
+Name = fotorama_directive
+Module = fotorama_directive
+
+[Nikola]
+MinVersion = 7.6.3
+
+[Documentation]
+Author = Manuel Kaufmann
+Version = 0.1
+Website = http://fotorama.io
+Description = Fotorama directive to display a slideshow using the http://fotorama.io jQuery plugin

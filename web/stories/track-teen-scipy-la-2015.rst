@@ -119,7 +119,7 @@ Contactos
 
 * Manuel
 
-  - Web: https://argentinaenpython.com
+  - Web: `argentinaenpython.com </>`__
   - Email: argentinaenpython@gmail.com
   - Twitter: `@argenpython <https://twitter.com/argenpython>`_
 

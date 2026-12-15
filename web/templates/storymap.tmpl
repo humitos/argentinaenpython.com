@@ -5,17 +5,23 @@
 <%inherit file="post.tmpl"/>
 
 <%block name="extra_head">
-   <link rel="stylesheet" href="/assets/css/leaflet.css" />
+   <link rel="stylesheet" href="${abs_link('/assets/css/leaflet.css')}" />
    <link href='//api.tiles.mapbox.com/mapbox.js/plugins/leaflet-fullscreen/v0.0.2/leaflet.fullscreen.css' rel='stylesheet' />
-   <link rel="stylesheet" href="/assets/css/leaflet-routing-machine.css" />
+   <link rel="stylesheet" href="${abs_link('/assets/css/leaflet-routing-machine.css')}" />
 </%block>
 
 <%block name="extra_js">
-   <script src="/assets/js/leaflet.js"></script>
-   <script src="/assets/js/leaflet-routing-machine.js"></script>
+   <%doc>
+   Site root ("/" in production, "/es/<pr>/" in a Read the Docs preview).
+   The map .js files build the assets/ URLs with it, because Nikola does not
+   rewrite "/..." paths inside .js files.
+   </%doc>
+   <script>var SITE_ROOT = "${abs_link('/')}";</script>
+   <script src="${abs_link('/assets/js/leaflet.js')}"></script>
+   <script src="${abs_link('/assets/js/leaflet-routing-machine.js')}"></script>
    <script src='//api.tiles.mapbox.com/mapbox.js/plugins/leaflet-fullscreen/v0.0.2/Leaflet.fullscreen.min.js'></script>
-   <script src="/assets/js/gpx.js"></script>
-   <script src="/assets/js/geolocation.js"></script>
+   <script src="${abs_link('/assets/js/gpx.js')}"></script>
+   <script src="${abs_link('/assets/js/geolocation.js')}"></script>
 </%block>
 
 <%block name="content">

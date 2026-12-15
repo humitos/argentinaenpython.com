@@ -1,9 +1,9 @@
 .. title: Django Girls Guayaquil
-.. previewimage: IMG_20160709_141619.jpg
+.. previewimage: IMG_20160709_141619.webp
 .. description: Workshop Django Girls
 
 :Fecha: 9 de Julio de 2016
 :Lugar: Guayaquil, Guayas, Ecuador
 :Descripción: Taller de programación para mujeres con Django Girls
-:Web: http://argentinaenpython.com/django-girls-guayaquil/
+:Web: `argentinaenpython.com/django-girls-guayaquil </django-girls-guayaquil/>`__
 

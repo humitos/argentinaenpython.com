@@ -1,5 +1,5 @@
 .. title: Django Girls Cuenca
-.. previewimage: 2017/IMG_4689.jpg
+.. previewimage: 2017/IMG_4689.webp
 .. description: Workshop Django Girls
 
 :Lugar: Cuenca, Azuay, Ecuador

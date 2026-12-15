@@ -1,0 +1,433 @@
+
+<!DOCTYPE HTML>
+<html lang="" >
+    <head>
+        <meta charset="UTF-8">
+        <meta content="text/html; charset=utf-8" http-equiv="Content-Type">
+        <title>Opcional: installación de PostgreSQL · GitBook</title>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="description" content="">
+        <meta name="generator" content="GitBook 3.2.3">
+        
+        
+        
+    
+    <link rel="stylesheet" href="../gitbook/style.css">
+
+    
+            
+                
+                <link rel="stylesheet" href="../gitbook/gitbook-plugin-richquotes/plugin.css">
+                
+            
+                
+                <link rel="stylesheet" href="../gitbook/gitbook-plugin-codeblock-label/block.css">
+                
+            
+                
+                <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+                
+            
+                
+                <link rel="stylesheet" href="../gitbook/gitbook-plugin-sectionx/sectionx.css">
+                
+            
+                
+                <link rel="stylesheet" href="../gitbook/gitbook-plugin-highlight/website.css">
+                
+            
+                
+                <link rel="stylesheet" href="../gitbook/gitbook-plugin-search/search.css">
+                
+            
+                
+                <link rel="stylesheet" href="../gitbook/gitbook-plugin-fontsettings/website.css">
+                
+            
+        
+
+    
+
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+
+        
+    
+    
+    <meta name="HandheldFriendly" content="true"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="../gitbook/images/apple-touch-icon-precomposed-152.png">
+    <link rel="shortcut icon" href="../gitbook/images/favicon.ico" type="image/x-icon">
+
+    
+    <link rel="next" href="../domain/README.md" />
+    
+    
+    <link rel="prev" href="../homework_create_more_models/" />
+    
+
+    </head>
+    <body>
+        
+<div class="book">
+    <div class="book-summary">
+        
+            
+<div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search" />
+</div>
+
+            
+                <nav role="navigation">
+                
+
+
+<ul class="summary">
+    
+    
+
+    
+
+    
+        
+        
+    
+        <li class="chapter " data-level="1.1" data-path="../">
+            
+                <a href="../">
+            
+                    
+                    Introducción
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.2" data-path="../homework/README.md">
+            
+                <span>
+            
+                    
+                    Deberes: ¡agrega más a tu sitio web!
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.3" data-path="../authentication_authorization/">
+            
+                <a href="../authentication_authorization/">
+            
+                    
+                    Deberes: asegurar tu sitio web
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.4" data-path="../homework_create_more_models/">
+            
+                <a href="../homework_create_more_models/">
+            
+                    
+                    Deberes: crear el model comentario
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter active" data-level="1.5" data-path="./">
+            
+                <a href="./">
+            
+                    
+                    Opcional: installación de PostgreSQL
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.6" data-path="../domain/README.md">
+            
+                <span>
+            
+                    
+                    Opcional: Dominio
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.7" data-path="../heroku/">
+            
+                <a href="../heroku/">
+            
+                    
+                    Desplegar tu sitio web en Heroku
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+    
+
+    <li class="divider"></li>
+
+    <li>
+        <a href="https://www.gitbook.com" target="blank" class="gitbook-link">
+            Published with GitBook
+        </a>
+    </li>
+</ul>
+
+
+                </nav>
+            
+        
+    </div>
+
+    <div class="book-body">
+        
+            <div class="body-inner">
+                
+                    
+
+<div class="book-header" role="navigation">
+    
+
+    <!-- Title -->
+    <h1>
+        <i class="fa fa-circle-o-notch fa-spin"></i>
+        <a href=".." >Opcional: installación de PostgreSQL</a>
+    </h1>
+</div>
+
+
+
+
+                    <div class="page-wrapper" tabindex="-1" role="main">
+                        <div class="page-inner">
+                            
+<div id="book-search-results">
+    <div class="search-noresults">
+    
+                                <section class="normal markdown-section">
+                                
+                                <h1 id="instalaci&#xF3;n-de-postgresql">Instalaci&#xF3;n de PostgreSQL</h1>
+<blockquote>
+<p>Parte de este cap&#xED;tulo est&#xE1; basado en los tutoriales de Geek Girls Carrots (<a href="http://django.carrots.pl/" target="_blank">http://django.carrots.pl/</a>).</p>
+<p>Parte de este cap&#xED;tulo esta basado en <a href="http://django-marcador.keimlink.de/" target="_blank">django-marcador
+tutorial</a> licenciado bajo Creative Commons
+Attribution-ShareAlike 4.0 International License. El tutorial django-marcador tiene derechos de autor de Markus Zapke-Gr&#xFC;ndemann et al.</p>
+</blockquote>
+<h2 id="windows">Windows</h2>
+<p>La forma mas f&#xE1;cil de instalar PostgreSQL en Windows es usando un programa que puedes encontrar aqu&#xED; <a href="http://www.enterprisedb.com/products-services-training/pgdownload#windows" target="_blank">http://www.enterprisedb.com/products-services-training/pgdownload#windows</a></p>
+<p>Elige la versi&#xF3;n mas nueva disponible para tu sistema operativo. Descarga el instalador, ejec&#xFA;talo y sigue las instrucciones disponibles aqu&#xED;: <a href="http://www.postgresqltutorial.com/install-postgresql/" target="_blank">http://www.postgresqltutorial.com/install-postgresql/</a>. Toma nota del directorio de instalaci&#xF3;n ya que lo necesitar&#xE1;s en el siguiente paso (usualmente es <code>C:\Program Files\PostgreSQL\9.3</code>).</p>
+<h2 id="mac-os-x">Mac OS X</h2>
+<p>La forma mas f&#xE1;cil es descargar <a href="http://postgresapp.com/" target="_blank">Postgres.app</a> e instalarla como cualquier otra aplicaci&#xF3;n en tu sistema operativo.</p>
+<p>Desc&#xE1;rgala, arr&#xE1;strala al directorio Aplicaciones y ejec&#xFA;tala con doble click. &#xA1;Eso es todo!</p>
+<p>Tambi&#xE9;n vas a tener que agregar las herramientas de l&#xED;nea de comandos de Postgres a tu variable <code>PATH</code>, que se explica <a href="http://postgresapp.com/documentation/cli-tools.html" target="_blank">aqu&#xED;</a>.</p>
+<h2 id="linux">Linux</h2>
+<p>Los pasos de instalaci&#xF3;n var&#xED;an de acuerdo a tu distribuci&#xF3;n. Abajo est&#xE1;n los comandos para Ubuntu y Fedora, pero si estas usando una distribuci&#xF3;n diferente <a href="https://wiki.postgresql.org/wiki/Detailed_installation_guides#General_Linux" target="_blank">revisa la documentaci&#xF3;n de PostgreSQL</a>.</p>
+<h3 id="ubuntu">Ubuntu</h3>
+<p>Ejecuta el siguiente comando:</p>
+<pre><code>sudo apt-get install postgresql postgresql-contrib
+</code></pre><h3 id="fedora">Fedora</h3>
+<p>Ejecuta el siguiente comando:</p>
+<pre><code>sudo yum install postgresql93-server
+</code></pre><h1 id="crear-la-base-de-datos">Crear la base de datos</h1>
+<p>A continuaci&#xF3;n, necesitamos crear nuestra primera base de datos y un usuario que pueda acceder a esa base de datos. PostgreSQL te permite crear tantas bases de datos y usuarios como gustes, as&#xED; que si estas corriendo mas de un sitio deber&#xED;as crear una base de datos para cada uno.</p>
+<h2 id="windows">Windows</h2>
+<p>Si est&#xE1;s usando Windows, hay algunos pasos m&#xE1;s que necesitamos completar. Por ahora no es importante que entiendas la configuraci&#xF3;n que estamos haciendo aqu&#xED;, pero si&#xE9;ntete libre de preguntarle al Gu&#xED;a si tienes curiosidad por saber qu&#xE9; est&#xE1; sucediendo.</p>
+<ol>
+<li>Abre el S&#xED;mbolo del Sistema (Men&#xFA; inicio &#x2192; Todos los programas &#x2192; Accesorios &#x2192; Simbolo del Sistema)</li>
+<li>Ejecuta los siguiente escribi&#xE9;ndolo y presionando la tecla <code>Enter</code>: <code>setx PATH &quot;%PATH%;C:\Program Files\PostgreSQL\9.3\bin&quot;</code>. Puedes pegar esto en el Simbolo del Sistema haciendo click derecho y seleccionando <code>Pegar</code>. Aseg&#xFA;rate de que la direcci&#xF3;n del directorio es igual a la que tomaste nota durante la instalaci&#xF3;n m&#xE1;s el agregado de <code>\bin</code> al final. Deber&#xED;as ver un mensaje similar a <code>&#xC9;XITO: El valor espec&#xED;fico fue guardado</code>.</li>
+<li>Cierra y vuelve a abrir el Simbolo de Sistema.</li>
+</ol>
+<h2 id="crear-la-base-de-datos">Crear la base de datos</h2>
+<p>Primero, vamos a lanzar la consola de Postgres ejecutando <code>psql</code>. &#xBF;Recuerdas como lanzar la consola?</p>
+<blockquote>
+<p>En Mac OS X puedes hacer esto lanzando la aplicaci&#xF3;n <code>Terminal</code> (est&#xE1; en Aplicaciones &#x2192; Utilidades). En Linux, est&#xE1; probablemente en Aplicaciones &#x2192; Accesorios &#x2192; Terminal. En Windows necesitas ir a Men&#xFA; inicio &#x2192; Todos los programas &#x2192; Accesorios &#x2192; Simbolo del Sistema. Adem&#xE1;s, en Windows, <code>psql</code> podr&#xED;a requerir iniciar sesi&#xF3;n usando el usuario y contrase&#xF1;a que elegiste durante la instalaci&#xF3;n. Si <code>psql</code> pregunta por tu contrase&#xF1;a y parece no funcionar, prueba <code>psql -U &lt;usuario&gt; -W</code> presiona Enter e ingresa tu contrase&#xF1;a.</p>
+</blockquote>
+<pre><code>$ psql
+psql (9.3.4)
+Type &quot;help&quot; for help.
+#
+</code></pre><p>Nuestro <code>$</code> ahora cambi&#xF3; a <code>#</code>, lo cual significa que ahora estamos enviando comandos a PostgreSQL. Vamos a crear un usuario:</p>
+<pre><code># CREATE USER name;
+CREATE ROLE
+</code></pre><p>Reemplaza <code>name</code> con tu propio nombre. No deber&#xED;as usar letras con acentos o espacios en blanco (ejemplo: <code>bo&#x17C;ena maria</code> es inv&#xE1;lido - necesitas convertirlo a <code>bozena_maria</code>).</p>
+<p>Ahora es tiempo de crear una base de datos para tu proyecto Django:</p>
+<pre><code># CREATE DATABASE djangogirls OWNER name;
+CREATE DATABASE
+</code></pre><p>Recuerda reemplazar <code>name</code> con el nombre que elegiste (ejemplo: <code>bozena_maria</code>).</p>
+<p>Genial - &#xA1;El tema bases de datos ya est&#xE1; listo!</p>
+<h1 id="actualizar-la-configuraci&#xF3;n-de-django">Actualizar la configuraci&#xF3;n de django</h1>
+<p>Encuentra esta parte en tu archivo <code>mysite/settings.py</code>:</p>
+<pre><code class="lang-python">DATABASES = {
+    <span class="hljs-string">&apos;default&apos;</span>: {
+        <span class="hljs-string">&apos;ENGINE&apos;</span>: <span class="hljs-string">&apos;django.db.backends.sqlite3&apos;</span>,
+        <span class="hljs-string">&apos;NAME&apos;</span>: os.path.join(BASE_DIR, <span class="hljs-string">&apos;db.sqlite3&apos;</span>),
+    }
+}
+</code></pre>
+<p>Y reempl&#xE1;zala con esto:</p>
+<pre><code class="lang-python">DATABASES = {
+    <span class="hljs-string">&apos;default&apos;</span>: {
+        <span class="hljs-string">&apos;ENGINE&apos;</span>: <span class="hljs-string">&apos;django.db.backends.postgresql_psycopg2&apos;</span>,
+        <span class="hljs-string">&apos;NAME&apos;</span>: <span class="hljs-string">&apos;djangogirls&apos;</span>,
+        <span class="hljs-string">&apos;USER&apos;</span>: <span class="hljs-string">&apos;name&apos;</span>,
+        <span class="hljs-string">&apos;PASSWORD&apos;</span>: <span class="hljs-string">&apos;&apos;</span>,
+        <span class="hljs-string">&apos;HOST&apos;</span>: <span class="hljs-string">&apos;localhost&apos;</span>,
+        <span class="hljs-string">&apos;PORT&apos;</span>: <span class="hljs-string">&apos;&apos;</span>,
+    }
+}
+</code></pre>
+<p>Recuerda cambiar <code>name</code> por el nombre de usuario que creaste anteriormente en este cap&#xED;tulo.</p>
+<h1 id="instalar-el-paquete-de-postgresql-para-python">Instalar el paquete de PostgreSQL para Python</h1>
+<p>Primero, instala Heroku Toolbelt desde <a href="https://toolbelt.heroku.com/" target="_blank">https://toolbelt.heroku.com/</a>. Vamos a necesitarlo para desplegar tu sitio mas adelante, esto incluye Git, lo que podr&#xED;a ser &#xFA;til ahora.</p>
+<p>Luego, necesitamos instalar un paquete que le permite a Python hablar con PostgreSQL - este se llama <code>psycopg2</code>. Las instrucciones de instalaci&#xF3;n difieren levemente entre Windows y Linux/OS X.</p>
+<h2 id="windows">Windows</h2>
+<p>Para Windows, descarga el archivo pre-construido desde <a href="http://www.stickpeople.com/projects/python/win-psycopg/" target="_blank">http://www.stickpeople.com/projects/python/win-psycopg/</a></p>
+<p>Aseg&#xFA;rate de obtener el archivo correspondiente a tu versi&#xF3;n de Python (3.4 deber&#xED;a ser la &#xFA;ltima linea) y la correcta arquitectura (32 bits en la columna izquierda o 64 bits en la columna derecha).</p>
+<p>Renombra el archivo descargado y mu&#xE9;velo de modo que este disponible en <code>C:\psycopg2.exe</code>.</p>
+<p>Una vez que este hecho, ingresa el siguiente comando en la terminal (aseg&#xFA;rate que tu <code>entorno virtual</code> este activado):</p>
+<pre><code>easy_install C:\psycopg2.exe
+</code></pre><h2 id="linux-y-os-x">Linux y OS X</h2>
+<p>Ejecuta el siguiente comando en tu consola:</p>
+<pre><code>(myvenv) ~/djangogirls$ pip install psycopg2
+</code></pre><p>Si todo va bien, ver&#xE1;s algo como esto</p>
+<pre><code>Downloading/unpacking psycopg2
+Installing collected packages: psycopg2
+Successfully installed psycopg2
+Cleaning up...
+</code></pre><hr>
+<p>Una vez que este completo, ejecuta <code>python -c &quot;import psycopg2&quot;</code>. Si no obtienes ning&#xFA;n error, todo esta instalado satisfactoriamente.</p>
+
+                                
+                                </section>
+                            
+    </div>
+    <div class="search-results">
+        <div class="has-results">
+            
+            <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+            <ul class="search-results-list"></ul>
+            
+        </div>
+        <div class="no-results">
+            
+            <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+            
+        </div>
+    </div>
+</div>
+
+                        </div>
+                    </div>
+                
+            </div>
+
+            
+                
+                <a href="../homework_create_more_models/" class="navigation navigation-prev " aria-label="Previous page: Deberes: crear el model comentario">
+                    <i class="fa fa-angle-left"></i>
+                </a>
+                
+                
+                <a href="../domain/README.md" class="navigation navigation-next " aria-label="Next page: Opcional: Dominio">
+                    <i class="fa fa-angle-right"></i>
+                </a>
+                
+            
+        
+    </div>
+
+    <script>
+        var gitbook = gitbook || [];
+        gitbook.push(function() {
+            gitbook.page.hasChanged({"page":{"title":"Opcional: installación de PostgreSQL","level":"1.5","depth":1,"next":{"title":"Opcional: Dominio","level":"1.6","depth":1,"path":"domain/README.md","ref":"domain/README.md","articles":[]},"previous":{"title":"Deberes: crear el model comentario","level":"1.4","depth":1,"path":"homework_create_more_models/README.md","ref":"homework_create_more_models/README.md","articles":[]},"dir":"ltr"},"config":{"gitbook":">=3.2.0","theme":"default","variables":{},"plugins":["heading-anchors@1.0.3","richquotes@0.0.7","github@2.0.0","codeblock-label","sectionx"],"pluginsConfig":{"github":{"url":"https://github.com/PyAr/djangogirls-tutorial-extensions-es"},"codeblock-label":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"richquotes":{"default":false},"sectionx":{},"heading-anchors":{},"highlight":{},"sharing":{"facebook":true,"twitter":true,"google":false,"weibo":false,"instapaper":false,"vk":false,"all":["facebook","google","twitter","weibo","instapaper"]},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"pdf":{"pageNumbers":true,"fontSize":14,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56}},"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"}},"file":{"path":"optional_postgresql_installation/README.md","mtime":"2017-04-23T03:34:48.000Z","type":"markdown"},"gitbook":{"version":"3.2.3","time":"2019-12-29T11:44:42.335Z"},"basePath":"..","book":{"language":""}});
+        });
+    </script>
+</div>
+
+        
+    <script src="../gitbook/gitbook.js"></script>
+    <script src="../gitbook/theme.js"></script>
+    
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/1.2.1/anchor.min.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-heading-anchors/anchor-style.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-github/plugin.js"></script>
+        
+    
+        
+        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-sectionx/sectionx.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-search/search-engine.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-search/search.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-lunr/lunr.min.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-lunr/search-lunr.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-sharing/buttons.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-fontsettings/fontsettings.js"></script>
+        
+    
+
+    </body>
+</html>
+

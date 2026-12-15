@@ -1,5 +1,5 @@
 .. title: PyDay Formosa
-.. previewimage: DSC_3979_01.jpg
+.. previewimage: DSC_3979_01.webp
 .. description: Evento PyDay
 
 :Fecha: 14 de Febrero de 2015

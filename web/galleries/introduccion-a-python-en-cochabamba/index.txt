@@ -1,5 +1,5 @@
 .. title: Introducción a Python en Cochabamba
-.. previewimage: DSC_9307_01.jpg
+.. previewimage: DSC_9307_01.webp
 .. description: Charla Introducción a Python
 
 :Fecha: 19 de Agosto de 2015

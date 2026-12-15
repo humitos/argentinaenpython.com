@@ -1,0 +1,712 @@
+
+<!DOCTYPE HTML>
+<html lang="" >
+    <head>
+        <meta charset="UTF-8">
+        <meta content="text/html; charset=utf-8" http-equiv="Content-Type">
+        <title>Modelos en Django · GitBook</title>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="description" content="">
+        <meta name="generator" content="GitBook 3.2.3">
+        
+        
+        
+    
+    <link rel="stylesheet" href="../gitbook/style.css">
+
+    
+            
+                
+                <link rel="stylesheet" href="../gitbook/gitbook-plugin-richquotes/plugin.css">
+                
+            
+                
+                <link rel="stylesheet" href="../gitbook/gitbook-plugin-codeblock-label/block.css">
+                
+            
+                
+                <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+                
+            
+                
+                <link rel="stylesheet" href="../gitbook/gitbook-plugin-sectionx/sectionx.css">
+                
+            
+                
+                <link rel="stylesheet" href="../gitbook/gitbook-plugin-highlight/website.css">
+                
+            
+                
+                <link rel="stylesheet" href="../gitbook/gitbook-plugin-search/search.css">
+                
+            
+                
+                <link rel="stylesheet" href="../gitbook/gitbook-plugin-fontsettings/website.css">
+                
+            
+        
+
+    
+
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+
+        
+    
+    
+    <meta name="HandheldFriendly" content="true"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="../gitbook/images/apple-touch-icon-precomposed-152.png">
+    <link rel="shortcut icon" href="../gitbook/images/favicon.ico" type="image/x-icon">
+
+    
+    <link rel="next" href="../django_admin/" />
+    
+    
+    <link rel="prev" href="../django_start_project/" />
+    
+
+    </head>
+    <body>
+        
+<div class="book">
+    <div class="book-summary">
+        
+            
+<div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search" />
+</div>
+
+            
+                <nav role="navigation">
+                
+
+
+<ul class="summary">
+    
+    
+
+    
+
+    
+        
+        
+    
+        <li class="chapter " data-level="1.1" data-path="../">
+            
+                <a href="../">
+            
+                    
+                    Introducción
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.2" data-path="../how_the_internet_works/">
+            
+                <a href="../how_the_internet_works/">
+            
+                    
+                    ¿Cómo funciona Internet?
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.3" data-path="../intro_to_command_line/">
+            
+                <a href="../intro_to_command_line/">
+            
+                    
+                    Introducción a la línea de comandos
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.4" data-path="../python_installation/">
+            
+                <a href="../python_installation/">
+            
+                    
+                    Instalación de Python
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.5" data-path="../code_editor/">
+            
+                <a href="../code_editor/">
+            
+                    
+                    Editor de código
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.6" data-path="../python_introduction/">
+            
+                <a href="../python_introduction/">
+            
+                    
+                    Introducción a Python
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.7" data-path="../django/">
+            
+                <a href="../django/">
+            
+                    
+                    ¿Qué es Django?
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.8" data-path="../django_installation/">
+            
+                <a href="../django_installation/">
+            
+                    
+                    Instalación de Django
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.9" data-path="../django_start_project/">
+            
+                <a href="../django_start_project/">
+            
+                    
+                    ¡Tu primer proyecto en Django!
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter active" data-level="1.10" data-path="./">
+            
+                <a href="./">
+            
+                    
+                    Modelos en Django
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.11" data-path="../django_admin/">
+            
+                <a href="../django_admin/">
+            
+                    
+                    Administrador de Django
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.12" data-path="../deploy/">
+            
+                <a href="../deploy/">
+            
+                    
+                    ¡Desplegar!
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.13" data-path="../django_urls/">
+            
+                <a href="../django_urls/">
+            
+                    
+                    URLs en Django
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.14" data-path="../django_views/">
+            
+                <a href="../django_views/">
+            
+                    
+                    Vistas de Django - ¡Es hora de crear!
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.15" data-path="../html/">
+            
+                <a href="../html/">
+            
+                    
+                    Introducción a HTML
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.16" data-path="../django_orm/">
+            
+                <a href="../django_orm/">
+            
+                    
+                    ORM de Django (Querysets)
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.17" data-path="../dynamic_data_in_templates/">
+            
+                <a href="../dynamic_data_in_templates/">
+            
+                    
+                    Datos dinámicos en plantillas
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.18" data-path="../django_templates/">
+            
+                <a href="../django_templates/">
+            
+                    
+                    Plantillas de Django
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.19" data-path="../css/">
+            
+                <a href="../css/">
+            
+                    
+                    CSS – Hazlo bonito
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.20" data-path="../template_extending/">
+            
+                <a href="../template_extending/">
+            
+                    
+                    Extender plantillas
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.21" data-path="../extend_your_application/">
+            
+                <a href="../extend_your_application/">
+            
+                    
+                    Extiende tu aplicación
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.22" data-path="../django_forms/">
+            
+                <a href="../django_forms/">
+            
+                    
+                    Formularios en Django
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.23" data-path="../whats_next/">
+            
+                <a href="../whats_next/">
+            
+                    
+                    ¿Qué sigue?
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.24" data-path="../installation/">
+            
+                <a href="../installation/">
+            
+                    
+                    Instalación
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.25" data-path="../chromebook_setup/">
+            
+                <a href="../chromebook_setup/">
+            
+                    
+                    Instalación (chromebook)
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+    
+
+    <li class="divider"></li>
+
+    <li>
+        <a href="https://www.gitbook.com" target="blank" class="gitbook-link">
+            Published with GitBook
+        </a>
+    </li>
+</ul>
+
+
+                </nav>
+            
+        
+    </div>
+
+    <div class="book-body">
+        
+            <div class="body-inner">
+                
+                    
+
+<div class="book-header" role="navigation">
+    
+
+    <!-- Title -->
+    <h1>
+        <i class="fa fa-circle-o-notch fa-spin"></i>
+        <a href=".." >Modelos en Django</a>
+    </h1>
+</div>
+
+
+
+
+                    <div class="page-wrapper" tabindex="-1" role="main">
+                        <div class="page-inner">
+                            
+<div id="book-search-results">
+    <div class="search-noresults">
+    
+                                <section class="normal markdown-section">
+                                
+                                <h1 id="modelos-en-django">Modelos en Django</h1>
+<p>Lo que queremos crear ahora es algo que almacene todas los posts de nuestro blog. Pero para poder hacerlo tenemos que hablar un poco sobre algo llamado <code>objetos</code>.</p>
+<h2 id="objetos">Objetos</h2>
+<p>Hay un concepto en el mundo de la programaci&#xF3;n llamado <code>programaci&#xF3;n orientada a objetos</code>. La idea es que en lugar de escribir todo como una aburrida secuencia de instrucciones de programaci&#xF3;n podemos modelar cosas y definir c&#xF3;mo interact&#xFA;an entre ellas.</p>
+<p>Entonces, &#xBF;qu&#xE9; es un objeto? Es un conjunto de propiedades y acciones. Suena raro, pero te daremos un ejemplo.</p>
+<p>Si queremos modelar un gato crearemos un objeto <code>Gato</code> que tiene algunas propiedades, como por ejemplo <code>color</code>, <code>edad</code>, <code>estado de &#xE1;nimo</code> (es decir, bueno, malo, con sue&#xF1;o ;)), <code>due&#xF1;o</code> (que es un objeto <code>Persona</code> o, tal vez, en el caso de que el gato sea callejero, esta propiedad estar&#xE1; vac&#xED;a).</p>
+<p>Adem&#xE1;s el <code>Gato</code> tiene algunas acciones: <code>ronronear</code>, <code>ara&#xF1;ar</code> o <code>alimentarse</code> (en la cual daremos al gato algo de <code>ComidaDeGato</code>, que podr&#xED;a ser un objeto independiente con propiedades, como por ejemplo, <code>sabor</code>).</p>
+<pre><code>Gato
+---------
+color
+edad
+humor
+due&#xF1;o
+ronronear()
+rasgu&#xF1;ar()
+alimentarse(comida_de_gato)
+</code></pre><pre><code>ComidaDeGato
+----------
+sabor
+</code></pre><p>B&#xE1;sicamente se trata de describir cosas reales en el c&#xF3;digo con propiedades (llamadas <code>propiedades del objeto</code>) y las acciones (llamadas <code>m&#xE9;todos</code>).</p>
+<p>Y ahora, &#xBF;c&#xF3;mo modelamos los posts en el blog? Queremos construir un blog, &#xBF;no?</p>
+<p>Necesitamos responder a la pregunta: &#xBF;Qu&#xE9; es un post de un blog? &#xBF;Qu&#xE9; propiedades deber&#xED;a tener?</p>
+<p>Bueno, seguro que nuestras posts necesitan un texto con su contenido y un t&#xED;tulo, &#xBF;cierto? Tambi&#xE9;n ser&#xED;a bueno saber qui&#xE9;n lo escribi&#xF3;, as&#xED; que necesitamos un autor. Por &#xFA;ltimo, queremos saber cu&#xE1;ndo se cre&#xF3; y public&#xF3; la entrada.</p>
+<pre><code>Post
+--------
+title
+text
+author
+created_date
+published_date
+</code></pre><p>&#xBF;Qu&#xE9; tipo de cosas podr&#xED;a hacerse con una entrada del blog? Ser&#xED;a bueno tener alg&#xFA;n <code>m&#xE9;todo</code> que publique la entrada, &#xBF;no?</p>
+<p>As&#xED; que vamos a necesitar el m&#xE9;todo <code>publish</code> (publicar en Ingl&#xE9;s).</p>
+<p>Puesto que ya sabemos lo que queremos lograr, &#xA1;podemos empezar a modelarlo en Django!</p>
+<h2 id="modelos-en-django">Modelos en Django</h2>
+<p>Sabiendo qu&#xE9; es un objeto, podemos crear un modelo en Django para nuestros posts en el blog.</p>
+<p>Un modelo en Django es un tipo especial de objeto que se guarda en la <code>base de datos</code>. Una base de datos es una colecci&#xF3;n de datos. Es un lugar en el cual almacenar&#xE1;s la informaci&#xF3;n sobre usuarios, tus entradas de blog, etc. Utilizaremos una base de datos SQLite para almacenar nuestros datos. Este es el adaptador de base de datos predeterminado en Django -- ser&#xE1; suficiente para nosotros por ahora.</p>
+<p>Puedes pensar el modelo en la base de datos como una hoja de c&#xE1;lculo con columnas (campos) y filas (datos).</p>
+<h3 id="crear-una-aplicaci&#xF3;n">Crear una aplicaci&#xF3;n</h3>
+<p>Para mantener todo en orden, crearemos una aplicaci&#xF3;n separada dentro de nuestro proyecto. Es muy bueno tener todo organizado desde el principio. Para crear una aplicaci&#xF3;n, necesitamos ejecutar el siguiente comando en la consola (dentro de la carpeta de <code>djangogirls</code> donde est&#xE1; el archivo <code>manage.py</code>):</p>
+<p></p><p class="code-label">Terminal</p><p></p>
+<pre><code>(myvenv) ~/djangogirls$ python manage.py startapp blog
+</code></pre><p>Vas a notar que se crea un nuevo directorio llamado <code>blog</code> que contiene una serie de archivos. Los directorios y archivos en nuestro proyecto deber&#xED;an parecerse a esto:</p>
+<pre><code>djangogirls
+&#x251C;&#x2500;&#x2500; blog
+&#x2502;   &#x251C;&#x2500;&#x2500; __init__.py
+&#x2502;   &#x251C;&#x2500;&#x2500; admin.py
+&#x2502;   &#x251C;&#x2500;&#x2500; apps.py
+&#x2502;   &#x251C;&#x2500;&#x2500; migrations
+&#x2502;   &#x2502;   &#x2514;&#x2500;&#x2500; __init__.py
+&#x2502;   &#x251C;&#x2500;&#x2500; models.py
+&#x2502;   &#x251C;&#x2500;&#x2500; tests.py
+&#x2502;   &#x2514;&#x2500;&#x2500; views.py
+&#x251C;&#x2500;&#x2500; db.sqlite3
+&#x251C;&#x2500;&#x2500; manage.py
+&#x2514;&#x2500;&#x2500; mysite
+    &#x251C;&#x2500;&#x2500; __init__.py
+    &#x251C;&#x2500;&#x2500; settings.py
+    &#x251C;&#x2500;&#x2500; urls.py
+    &#x2514;&#x2500;&#x2500; wsgi.py
+</code></pre><p>Despu&#xE9;s de crear una aplicaci&#xF3;n, tambi&#xE9;n necesitamos decirle a Django que debe utilizarla. Lo hacemos en el archivo <code>mysite/settings.py</code>. Tenemos que encontrar <code>INSTALLED_APPS</code> y agregar una l&#xED;nea que contiene <code>&apos;blog&apos;,</code> justo por encima de <code>]</code>. El producto final debe tener este aspecto:</p>
+<p></p><p class="code-label">mysite/settings.py</p><p></p>
+<pre><code class="lang-python">INSTALLED_APPS = [
+    <span class="hljs-string">&apos;django.contrib.admin&apos;</span>,
+    <span class="hljs-string">&apos;django.contrib.auth&apos;</span>,
+    <span class="hljs-string">&apos;django.contrib.contenttypes&apos;</span>,
+    <span class="hljs-string">&apos;django.contrib.sessions&apos;</span>,
+    <span class="hljs-string">&apos;django.contrib.messages&apos;</span>,
+    <span class="hljs-string">&apos;django.contrib.staticfiles&apos;</span>,
+    <span class="hljs-string">&apos;blog&apos;</span>,
+]
+</code></pre>
+<h3 id="crear-el-modelo-post">Crear el modelo Post</h3>
+<p>En el archivo <code>blog/models.py</code> definimos todos los objetos llamados <code>Models</code>. Este es un lugar en el cual definiremos nuestro post.</p>
+<p>Vamos abrir <code>blog/models.py</code>, borramos todo y escribimos un c&#xF3;digo como este:</p>
+<p></p><p class="code-label">blog/models.py</p><p></p>
+<pre><code class="lang-python"><span class="hljs-keyword">from</span> django.db <span class="hljs-keyword">import</span> models
+<span class="hljs-keyword">from</span> django.utils <span class="hljs-keyword">import</span> timezone
+
+
+<span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">Post</span><span class="hljs-params">(models.Model)</span>:</span>
+    author = models.ForeignKey(<span class="hljs-string">&apos;auth.User&apos;</span>)
+    title = models.CharField(max_length=<span class="hljs-number">200</span>)
+    text = models.TextField()
+    created_date = models.DateTimeField(
+            default=timezone.now)
+    published_date = models.DateTimeField(
+            blank=<span class="hljs-keyword">True</span>, null=<span class="hljs-keyword">True</span>)
+
+    <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">publish</span><span class="hljs-params">(self)</span>:</span>
+        self.published_date = timezone.now()
+        self.save()
+
+    <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">__str__</span><span class="hljs-params">(self)</span>:</span>
+        <span class="hljs-keyword">return</span> self.title
+</code></pre>
+<blockquote>
+<p>Comprueba que has usado dos guiones bajos (<code>_</code>) en cada lado del <code>str</code>. Esta convenci&#xF3;n se usa en Python con mucha frecuencia y a veces tambi&#xE9;n se llaman &quot;dunder&quot; (abreviatura de &quot;double-underscore&quot; o, en espa&#xF1;ol, &quot;doble gui&#xF3;n bajo&quot;).</p>
+</blockquote>
+<p>Da un poco de miedo, &#xBF;no? Pero no te preocupes, &#xA1;vamos a explicar qu&#xE9; significan estas l&#xED;neas!</p>
+<p>Todas las l&#xED;neas que comienzan con <code>from</code> o <code>import</code> son l&#xED;neas para agregar algo de otros archivos. As&#xED; que en vez de copiar y pegar las mismas cosas en cada archivo, podemos incluir algunas partes con <code>from... import ...</code>.</p>
+<p><code>class Post(models.Model):</code>, esta l&#xED;nea define nuestro modelo (es un <code>objeto</code>).</p>
+<ul>
+<li><code>class</code> es una palabra clave que indica que estamos definiendo un objeto.</li>
+<li><code>Post</code> es el nombre de nuestro modelo. Podemos darle un nombre diferente (pero debemos evitar espacios en blanco y caracteres especiales). Empieza siempre el nombre de una clase con una letra may&#xFA;scula.</li>
+<li><code>models.Model</code> significa que Post es un modelo de Django, as&#xED; Django sabe que debe guardarlo en la base de datos.</li>
+</ul>
+<p>Ahora definimos las propiedades de las que habl&#xE1;bamos: <code>title</code>, <code>text</code>, <code>created_date</code>, <code>published_date</code> y <code>author</code>. Para ello tenemos que definir un tipo de campo (&#xBF;es texto? &#xBF;un n&#xFA;mero? &#xBF;una fecha? &#xBF;una relaci&#xF3;n con otro objeto, es decir, un usuario?).</p>
+<ul>
+<li><code>models.CharField</code>, as&#xED; es como defines un texto con un n&#xFA;mero limitado de caracteres.</li>
+<li><code>models.TextField</code>, este es para texto largo sin l&#xED;mite. Suena perfecto para el contenido de la entrada del blog, &#xBF;no?</li>
+<li><code>models.DateTimeField</code>, este es una fecha y hora.</li>
+<li><code>modelos.ForeignKey</code>, este es una relaci&#xF3;n con otro modelo.</li>
+</ul>
+<p>No vamos a explicar aqu&#xED; cada pedacito de c&#xF3;digo porque nos tomar&#xED;a demasiado tiempo. Deber&#xED;as echar un vistazo a la documentaci&#xF3;n de Django si quieres saber m&#xE1;s sobre los campos de los Modelos y c&#xF3;mo definir cosas diferentes a las descritas anteriormente (<a href="https://docs.djangoproject.com/en/1.11/ref/models/fields/#field-types" target="_blank">https://docs.djangoproject.com/en/1.11/ref/models/fields/#field-types</a>).</p>
+<p>&#xBF;Y qu&#xE9; sobre <code>def publish(self):</code>? Es exactamente el m&#xE9;todo <code>publish</code> que mencion&#xE1;bamos antes. <code>def</code> significa que es una funci&#xF3;n/m&#xE9;todo y <code>publish</code> es el nombre del m&#xE9;todo. Puedes cambiar el nombre del m&#xE9;todo, si quieres. La regla de nomenclatura es utilizar min&#xFA;sculas y guiones bajos en lugar de espacios. Por ejemplo, un m&#xE9;todo que calcule el precio medio se podr&#xED;a llamar <code>calcular_precio_medio</code>.</p>
+<p>Los m&#xE9;todos suelen devolver (<code>return</code>, en ingl&#xE9;s) algo. Hay un ejemplo de esto en el m&#xE9;todo <code>__str__</code>. En este escenario, cuando llamemos a <code>__str__()</code> obtendremos un texto (<strong>string</strong>) con un t&#xED;tulo de Post.</p>
+<p>Nota tambi&#xE9;n que <code>def publish(self):</code> y <code>def __str__(self):</code> est&#xE1;n indentadas dentro de nuestra clase. Debido a que Python es sensible a los espacios en blanco, necesitamos indentar nuestros m&#xE9;todos dentro de las clases. De otra forma, el m&#xE9;todo no pertenecer&#xE1; a la clase, y puedes obtener un comportamiento inesperado.</p>
+<p>Si algo todav&#xED;a no est&#xE1; claro sobre modelos, &#xA1;no dudes en preguntar a tu gu&#xED;a! Sabemos que es complicado, sobre todo cuando aprendes lo que son funciones y objetos al mismo tiempo. Pero con suerte, &#xA1;todo tiene un poco m&#xE1;s de sentido para ti ahora!</p>
+<h3 id="crear-tablas-para-los-modelos-en-tu-base-de-datos">Crear tablas para los modelos en tu base de datos</h3>
+<p>El &#xFA;ltimo paso aqu&#xED; es agregar nuestro nuevo modelo a la base de datos. Primero tenemos que hacer saber a Django que hemos hecho cambios en nuestro modelo (&#xA1;lo acabamos de crear!). Escribe <code>python manage.py makemigrations blog</code>. Se ver&#xE1; as&#xED;:</p>
+<p></p><p class="code-label">Terminal</p><p></p>
+<pre><code>(myvenv) ~/djangogirls$ python manage.py makemigrations blog
+Migrations for &apos;blog&apos;:
+  blog/migrations/0001_initial.py:
+  - Create model Post
+</code></pre><p><strong>Nota:</strong> Recuerda guardar los archivos que edites. De lo contrario, tu computadora ejecutar&#xE1; la versi&#xF3;n anterior lo cu&#xE1;l quiz&#xE1;s te muestre mensajes inesperados.</p>
+<p>Django prepar&#xF3; un archivo de migraci&#xF3;n que ahora tenemos que aplicar a nuestra base de datos. Escribe <code>python manage.py migrate blog</code> y el resultado deber&#xED;a ser:</p>
+<p></p><p class="code-label">Terminal</p><p></p>
+<pre><code>(myvenv) ~/djangogirls$ python manage.py migrate blog
+Operations to perform:
+  Apply all migrations: blog
+Running migrations:
+  Rendering model states... DONE
+  Applying blog.0001_initial... OK
+</code></pre><p>&#xA1;Hurra! &#xA1;Nuestro modelo Post ya est&#xE1; en nuestra base de datos! Estar&#xED;a bien verlo, &#xBF;no? &#xA1;Salta al siguiente cap&#xED;tulo para ver qu&#xE9; aspecto tiene tu Post!</p>
+
+                                
+                                </section>
+                            
+    </div>
+    <div class="search-results">
+        <div class="has-results">
+            
+            <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+            <ul class="search-results-list"></ul>
+            
+        </div>
+        <div class="no-results">
+            
+            <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+            
+        </div>
+    </div>
+</div>
+
+                        </div>
+                    </div>
+                
+            </div>
+
+            
+                
+                <a href="../django_start_project/" class="navigation navigation-prev " aria-label="Previous page: ¡Tu primer proyecto en Django!">
+                    <i class="fa fa-angle-left"></i>
+                </a>
+                
+                
+                <a href="../django_admin/" class="navigation navigation-next " aria-label="Next page: Administrador de Django">
+                    <i class="fa fa-angle-right"></i>
+                </a>
+                
+            
+        
+    </div>
+
+    <script>
+        var gitbook = gitbook || [];
+        gitbook.push(function() {
+            gitbook.page.hasChanged({"page":{"title":"Modelos en Django","level":"1.10","depth":1,"next":{"title":"Administrador de Django","level":"1.11","depth":1,"path":"django_admin/README.md","ref":"django_admin/README.md","articles":[]},"previous":{"title":"¡Tu primer proyecto en Django!","level":"1.9","depth":1,"path":"django_start_project/README.md","ref":"django_start_project/README.md","articles":[]},"dir":"ltr"},"config":{"gitbook":">=3.2.0","theme":"default","variables":{},"plugins":["heading-anchors@1.0.3","richquotes@0.0.9","github@2.0.0","codeblock-label","sectionx"],"pluginsConfig":{"github":{"url":"https://github.com/humitos/tutorial/"},"codeblock-label":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"richquotes":{"default":false},"sectionx":{"tag":"b"},"heading-anchors":{},"highlight":{},"sharing":{"facebook":true,"twitter":true,"google":false,"weibo":false,"instapaper":false,"vk":false,"all":["facebook","google","twitter","weibo","instapaper"]},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"pdf":{"pageNumbers":true,"fontSize":16,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56}},"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"}},"file":{"path":"django_models/README.md","mtime":"2018-03-13T03:00:51.042Z","type":"markdown"},"gitbook":{"version":"3.2.3","time":"2019-12-29T11:44:15.998Z"},"basePath":"..","book":{"language":""}});
+        });
+    </script>
+</div>
+
+        
+    <script src="../gitbook/gitbook.js"></script>
+    <script src="../gitbook/theme.js"></script>
+    
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/1.2.1/anchor.min.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-heading-anchors/anchor-style.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-github/plugin.js"></script>
+        
+    
+        
+        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-sectionx/sectionx.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-search/search-engine.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-search/search.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-lunr/lunr.min.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-lunr/search-lunr.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-sharing/buttons.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-fontsettings/fontsettings.js"></script>
+        
+    
+
+    </body>
+</html>
+

@@ -1,5 +1,5 @@
 .. title: PyDay Asunción
-.. previewimage: IMG_20150328_114419.jpg
+.. previewimage: IMG_20150328_114419.webp
 .. description: Evento PyDay
 
 :Fecha: 28 de Marzo de 2015

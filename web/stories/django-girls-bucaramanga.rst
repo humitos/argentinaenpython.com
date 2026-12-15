@@ -1,5 +1,5 @@
 .. title: Taller Django Girls en Bucaramanga, Colombia
-.. slug: django-girls/2017/04/bucaramanga 
+.. slug: django-girls/2017/04/bucaramanga
 .. date: 2017-02-27 00:11:23 UTC-05:00
 .. tags: eventos, django girls, django, taller, python, bucaramanga, programación, colombia
 .. category: 

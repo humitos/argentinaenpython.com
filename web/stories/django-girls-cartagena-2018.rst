@@ -1,5 +1,5 @@
 .. title: Taller Django Girls en Cartagena
-.. slug: django-girls/2018/10/cartagena 
+.. slug: django-girls/2018/10/cartagena
 .. date: 2018-08-06 14:41:30 UTC-05:00
 .. tags: eventos, django girls, django, taller, python, cartagena, programación, colombia
 .. category: 

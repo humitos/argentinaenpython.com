@@ -1,5 +1,5 @@
 .. title: Taller Django Girls en Barranquilla
-.. slug: django-girls/2017/07/barranquilla 
+.. slug: django-girls/2017/07/barranquilla
 .. date: 2017-04-24 17:53:00 UTC-05:00
 .. tags: eventos, django girls, django, taller, python, barranquilla, programación, colombia
 .. category: 

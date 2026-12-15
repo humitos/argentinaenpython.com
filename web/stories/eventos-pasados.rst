@@ -1,7 +1,7 @@
 .. title: Eventos pasados
 .. slug: 
 .. date: 2015-05-10 11:06:10 UTC-03:00
-.. tags: draft
+.. status: draft
 .. link: 
 .. description: 
 .. type: text

@@ -1,3 +1,7 @@
+// Raíz del sitio, definida en templates/storymap.tmpl (cambia en los
+// previews de Read the Docs, que viven bajo /es/<pr>/).
+var siteRoot = window.SITE_ROOT || '/';
+
 // This script is really ugly, but I don't have time right now to
 // improve it and I just wanted it to work with OSM and avoid Google
 // Maps :)
@@ -10,13 +14,13 @@ $(document).ready(function() {
 
     var gpxData = [
 	// http://osrm.at/acG
-	{url: '/assets/data/0-etapa.gpx', name: 'zero', colorLine: 'green'},
+	{url: siteRoot + 'assets/data/0-etapa.gpx', name: 'zero', colorLine: 'green'},
 	// http://osrm.at/acH
-	{url: '/assets/data/primera-etapa.gpx', name: 'first', colorLine: 'blue'},
+	{url: siteRoot + 'assets/data/primera-etapa.gpx', name: 'first', colorLine: 'blue'},
 	// http://osrm.at/acF
-	{url: '/assets/data/segunda-etapa.gpx', name: 'second', colorLine: 'yellow'},
+	{url: siteRoot + 'assets/data/segunda-etapa.gpx', name: 'second', colorLine: 'yellow'},
 	// http://bit.ly/argenpython-gpx-tercera-etapa
-	{url: '/assets/data/tercera-etapa.gpx', name: 'third', colorLine: 'red'}
+	{url: siteRoot + 'assets/data/tercera-etapa.gpx', name: 'third', colorLine: 'red'}
     ];
 
     maps = [];
@@ -33,9 +37,9 @@ $(document).ready(function() {
 	layer = new L.GPX(gpx.url, {
 	    async: false,
 	    marker_options: {
-		startIconUrl: '/assets/img/no-icon.png',
-		endIconUrl: '/assets/img/no-icon.png',
-		shadowUrl: '/assets/img/no-icon.png'
+		startIconUrl: siteRoot + 'assets/img/no-icon.png',
+		endIconUrl: siteRoot + 'assets/img/no-icon.png',
+		shadowUrl: siteRoot + 'assets/img/no-icon.png'
 	    },
 	    polyline_options: {
 		color: gpx.colorLine,

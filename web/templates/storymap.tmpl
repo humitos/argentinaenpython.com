@@ -11,6 +11,12 @@
 </%block>
 
 <%block name="extra_js">
+   <%doc>
+   Raíz del sitio ("/" en producción, "/es/<pr>/" en un preview de Read the
+   Docs). Los .js de los mapas arman las URLs de assets/ con esto, porque
+   Nikola no reescribe las rutas "/..." que están dentro de los .js.
+   </%doc>
+   <script>var SITE_ROOT = "${abs_link('/')}";</script>
    <script src="${abs_link('/assets/js/leaflet.js')}"></script>
    <script src="${abs_link('/assets/js/leaflet-routing-machine.js')}"></script>
    <script src='//api.tiles.mapbox.com/mapbox.js/plugins/leaflet-fullscreen/v0.0.2/Leaflet.fullscreen.min.js'></script>

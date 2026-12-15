@@ -1,3 +1,7 @@
+// Raíz del sitio, definida en templates/storymap.tmpl (cambia en los
+// previews de Read the Docs, que viven bajo /es/<pr>/).
+var siteRoot = window.SITE_ROOT || '/';
+
 var map;
 var osmLayer;
 var layerControl;
@@ -6,7 +10,7 @@ var layerControl;
 function route_destiny() {
     var waypoints = [];
 
-    $.getJSON('/assets/data/cities.json', function(data) {
+    $.getJSON(siteRoot + 'assets/data/cities.json', function(data) {
 	$.each(data.next, function(i, city) {
 	    waypoints.push({latLng: L.latLng(city.lat, city.lng)});
 	});
@@ -27,7 +31,7 @@ function route_destiny() {
 	    }
 	});
 
-	$.getJSON('/assets/data/my-position.json', function(data) {
+	$.getJSON(siteRoot + 'assets/data/my-position.json', function(data) {
 	    var router = L.Routing.osrm();
 	    waypoints = [{latLng: L.latLng(data[0], data[1])}, waypoints[0]];
 	    router.route(waypoints, function(err, routes) {
@@ -69,11 +73,11 @@ $(document).ready(function (){
 	layerControl = L.control.layers(null, null, {collapsed: false});
 	layerControl.addTo(map);
 
-        $.getJSON('/assets/data/cities.json', function(data) {
+        $.getJSON(siteRoot + 'assets/data/cities.json', function(data) {
             var layers = {};
             var redIcon = new L.Icon({
-                iconUrl: '/assets/img/marker-icon-red.png',
-                shadowUrl: '/assets/img/marker-icon-shadow.png',
+                iconUrl: siteRoot + 'assets/img/marker-icon-red.png',
+                shadowUrl: siteRoot + 'assets/img/marker-icon-shadow.png',
                 iconSize:     [25, 41], // size of the icon
                 shadowSize:   [41, 41], // size of the shadow
                 iconAnchor:   [12, 41],  // point of the icon which will correspond to marker's location
@@ -82,8 +86,8 @@ $(document).ready(function (){
             });
 
 	    var greenIcon = new L.Icon({
-		iconUrl: '/assets/img/marker-icon-green.png',
-		shadowUrl: '/assets/img/marker-icon-shadow.png',
+		iconUrl: siteRoot + 'assets/img/marker-icon-green.png',
+		shadowUrl: siteRoot + 'assets/img/marker-icon-shadow.png',
 		iconSize:     [25, 41], // size of the icon
 		shadowSize:   [41, 41], // size of the shadow
 		iconAnchor:   [12, 41],  // point of the icon which will correspond to marker's location
@@ -107,16 +111,16 @@ $(document).ready(function (){
 	    // 	'Map': osmLayer
 	    // };
 
-	    name = "<img src='/assets/img/marker-icon-red.png' /> <span>Próximos Destinos</span>";
+	    name = "<img src='" + siteRoot + "assets/img/marker-icon-red.png' /> <span>Próximos Destinos</span>";
 	    layerControl.addOverlay(layers['next'], name);
-	    name = "<img src='/assets/img/marker-icon-green.png' /> <span>Ciudades Visitadas</span>";
+	    name = "<img src='" + siteRoot + "assets/img/marker-icon-green.png' /> <span>Ciudades Visitadas</span>";
 	    layerControl.addOverlay(layers['previous'], name);
 	});
 
-	$.getJSON("/assets/data/my-position.json", function(point){
+	$.getJSON(siteRoot + "assets/data/my-position.json", function(point){
 	    var icon = L.icon({
-		iconUrl: '/assets/img/marker-car.png',
-		shadowUrl: '/assets/img/marker-car-shadow.png',
+		iconUrl: siteRoot + 'assets/img/marker-car.png',
+		shadowUrl: siteRoot + 'assets/img/marker-car-shadow.png',
 
 		iconSize:     [64, 36], // size of the icon
 		shadowSize:   [82, 49], // size of the shadow

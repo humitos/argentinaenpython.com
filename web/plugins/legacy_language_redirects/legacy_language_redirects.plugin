@@ -1,0 +1,12 @@
+[Core]
+Name = legacy_language_redirects
+Module = legacy_language_redirects
+
+[Nikola]
+MinVersion = 7.8.0
+PluginCategory = LateTask
+
+[Documentation]
+Author = Manuel Kaufmann
+Version = 0.1
+Description = Redirect the URLs of languages removed from the site to the default language

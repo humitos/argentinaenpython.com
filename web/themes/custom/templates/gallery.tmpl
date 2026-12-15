@@ -91,6 +91,16 @@ var jsonContent = ${photo_array_json};
 // independent of THUMBNAIL_SIZE
 var thumbnailSize = 180;
 renderGallery(jsonContent, thumbnailSize);
-window.addEventListener('resize', function(){renderGallery(jsonContent, thumbnailSize)});
+// Render again only when the width changes: a resize that only changes the
+// height (for example, the address bar of a mobile browser while scrolling)
+// would empty the gallery until the photos load again
+var galleryWidth = document.getElementById('gallery_container').offsetWidth;
+window.addEventListener('resize', function() {
+    var width = document.getElementById('gallery_container').offsetWidth;
+    if (width !== galleryWidth) {
+        galleryWidth = width;
+        renderGallery(jsonContent, thumbnailSize);
+    }
+});
 </script>
 </%block>
